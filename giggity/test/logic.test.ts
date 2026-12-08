@@ -373,3 +373,22 @@ test("Done with gig flow: none -> No open gigs; one -> closing photo; more than 
   assert.deepEqual(out("avg"), [">ads"]);
   assert.equal(f.nodes.find((n) => n.id === "none")!.label, "No open gigs");
 });
+
+test("shop & deliver estimate: items × min/item + drop-offs × min/drop-off + drive; defaults 2 min/item, 5 min/drop-off, 1 drop-off; empty item count falls back to 25; Delivery 8, Roadie 15 unchanged", () => {
+  assert.equal(L.SHOP_MIN_PER_ITEM_START, 2);
+  assert.equal(L.SHOP_MIN_PER_DROP_START, 5);
+  assert.equal(L.SHOP_DROP_COUNT_DEFAULT, 1);
+  const drive = (12 / 25) * 60;
+  close(L.guessMinutes(12, "Favor", 10), drive + 10 * 2 + 1 * 5); // defaults: 2/item, 1 drop-off × 5
+  close(L.guessMinutes(12, "Favor", 10, 3, 2, 4), drive + 30 + 8);
+  close(L.guessMinutes(12, "Instacart", 5, 2, 3, 2), drive + 10 + 6);
+  close(L.guessMinutes(12, "Favor", 0), drive + 25, 1e-9); // empty item count: old flat 25
+  close(L.guessMinutes(12, "Favor"), drive + 25, 1e-9);
+  close(L.guessMinutes(12, "DoorDash", 10, 2, 2, 2), drive + 8, 1e-9);
+  close(L.guessMinutes(12, "Roadie", 10, 2, 2, 2), drive + 15, 1e-9);
+  const r = L.chooseJobMinutes(0, 0, 12, "Favor", 10);
+  assert.equal(r.source, "estimate"); close(r.minutes, drive + 25);
+  assert.equal(L.chooseJobMinutes(0, 0, 12, "Favor", 0).source, "estimate");
+  assert.equal(L.chooseJobMinutes(30, 0, 12, "Favor", 10).minutes, 30, "app time still first");
+  assert.equal(L.chooseJobMinutes(0, 41, 12, "Favor", 10).minutes, 41, "average still second");
+});

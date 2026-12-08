@@ -3853,14 +3853,27 @@ export const GUESS_HANDLING_DEFAULT_MIN = 10; // job types not listed above
 // Job types in the app mapped to the guess categories above.
 export const JOB_TYPE_GUESS_CATEGORY: Record<string, string> = { DoorDash: "Delivery", Uber: "Delivery", Grubhub: "Delivery", "Walmart Spark": "Delivery", "Amazon Flex": "Delivery", Favor: "Shop & deliver", Instacart: "Shop & deliver", Roadie: "Roadie" };
 export type TimeSource = "app time" | "your average" | "estimate";
-export function guessMinutes(miles: number, jobType: string): number {
-  const handling = GUESS_HANDLING_MIN[JOB_TYPE_GUESS_CATEGORY[jobType] ?? jobType] ?? GUESS_HANDLING_DEFAULT_MIN;
+// Shop & deliver estimate: handling = items × min per item + drop-offs × min per drop-off.
+// Min per item starts at 2 and min per drop-off at 5; both are adjustable; the driver's own tracked averages replace them later.
+// Drop-off count defaults to 1. With no item count, the old flat handling (25 min) is used.
+export const SHOP_MIN_PER_ITEM_START = 2;
+export const SHOP_MIN_PER_DROP_START = 5;
+export const SHOP_DROP_COUNT_DEFAULT = 1;
+export function isShopAndDeliver(jobType: string): boolean {
+  return (JOB_TYPE_GUESS_CATEGORY[jobType] ?? jobType) === "Shop & deliver";
+}
+// Drive time (miles ÷ 25 mph) covers the drive to the pickup, between stops and the return; handling is added on top.
+export function guessMinutes(miles: number, jobType: string, itemCount = 0, minPerItem = SHOP_MIN_PER_ITEM_START, dropCount = SHOP_DROP_COUNT_DEFAULT, minPerDrop = SHOP_MIN_PER_DROP_START): number {
+  let handling = GUESS_HANDLING_MIN[JOB_TYPE_GUESS_CATEGORY[jobType] ?? jobType] ?? GUESS_HANDLING_DEFAULT_MIN;
+  if (isShopAndDeliver(jobType) && itemCount > 0) {
+    handling = itemCount * (minPerItem > 0 ? minPerItem : SHOP_MIN_PER_ITEM_START) + dropCount * (minPerDrop > 0 ? minPerDrop : SHOP_MIN_PER_DROP_START);
+  }
   return (miles > 0 ? (miles / GUESS_AVG_SPEED_MPH) * 60 : 0) + handling;
 }
-export function chooseJobMinutes(appMin: number, avgMin: number, miles: number, jobType: string): { minutes: number; source: TimeSource } {
+export function chooseJobMinutes(appMin: number, avgMin: number, miles: number, jobType: string, itemCount = 0, minPerItem = SHOP_MIN_PER_ITEM_START, dropCount = SHOP_DROP_COUNT_DEFAULT, minPerDrop = SHOP_MIN_PER_DROP_START): { minutes: number; source: TimeSource } {
   if (appMin > 0) return { minutes: appMin, source: "app time" };
   if (avgMin > 0) return { minutes: avgMin, source: "your average" };
-  return { minutes: guessMinutes(miles, jobType), source: "estimate" };
+  return { minutes: guessMinutes(miles, jobType, itemCount, minPerItem, dropCount, minPerDrop), source: "estimate" };
 }
 // Done with gig flow: decision on how many open gigs match (open and met at pickup).
 export const DONE_FLOW: { nodes: { id: string; label: string; kind?: "box" | "decision" | "terminal" }[]; edges: { from: string; to: string; label?: string }[] } = {

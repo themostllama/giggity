@@ -3854,14 +3854,27 @@ const GUESS_HANDLING_DEFAULT_MIN = 10; // job types not listed above
 // Job types in the app mapped to the guess categories above.
 const JOB_TYPE_GUESS_CATEGORY: Record<string, string> = { DoorDash: "Delivery", Uber: "Delivery", Grubhub: "Delivery", "Walmart Spark": "Delivery", "Amazon Flex": "Delivery", Favor: "Shop & deliver", Instacart: "Shop & deliver", Roadie: "Roadie" };
 type TimeSource = "app time" | "your average" | "estimate";
-function guessMinutes(miles: number, jobType: string): number {
-  const handling = GUESS_HANDLING_MIN[JOB_TYPE_GUESS_CATEGORY[jobType] ?? jobType] ?? GUESS_HANDLING_DEFAULT_MIN;
+// Shop & deliver estimate: handling = items × min per item + drop-offs × min per drop-off.
+// Min per item starts at 2 and min per drop-off at 5; both are adjustable; the driver's own tracked averages replace them later.
+// Drop-off count defaults to 1. With no item count, the old flat handling (25 min) is used.
+const SHOP_MIN_PER_ITEM_START = 2;
+const SHOP_MIN_PER_DROP_START = 5;
+const SHOP_DROP_COUNT_DEFAULT = 1;
+function isShopAndDeliver(jobType: string): boolean {
+  return (JOB_TYPE_GUESS_CATEGORY[jobType] ?? jobType) === "Shop & deliver";
+}
+// Drive time (miles ÷ 25 mph) covers the drive to the pickup, between stops and the return; handling is added on top.
+function guessMinutes(miles: number, jobType: string, itemCount = 0, minPerItem = SHOP_MIN_PER_ITEM_START, dropCount = SHOP_DROP_COUNT_DEFAULT, minPerDrop = SHOP_MIN_PER_DROP_START): number {
+  let handling = GUESS_HANDLING_MIN[JOB_TYPE_GUESS_CATEGORY[jobType] ?? jobType] ?? GUESS_HANDLING_DEFAULT_MIN;
+  if (isShopAndDeliver(jobType) && itemCount > 0) {
+    handling = itemCount * (minPerItem > 0 ? minPerItem : SHOP_MIN_PER_ITEM_START) + dropCount * (minPerDrop > 0 ? minPerDrop : SHOP_MIN_PER_DROP_START);
+  }
   return (miles > 0 ? (miles / GUESS_AVG_SPEED_MPH) * 60 : 0) + handling;
 }
-function chooseJobMinutes(appMin: number, avgMin: number, miles: number, jobType: string): { minutes: number; source: TimeSource } {
+function chooseJobMinutes(appMin: number, avgMin: number, miles: number, jobType: string, itemCount = 0, minPerItem = SHOP_MIN_PER_ITEM_START, dropCount = SHOP_DROP_COUNT_DEFAULT, minPerDrop = SHOP_MIN_PER_DROP_START): { minutes: number; source: TimeSource } {
   if (appMin > 0) return { minutes: appMin, source: "app time" };
   if (avgMin > 0) return { minutes: avgMin, source: "your average" };
-  return { minutes: guessMinutes(miles, jobType), source: "estimate" };
+  return { minutes: guessMinutes(miles, jobType, itemCount, minPerItem, dropCount, minPerDrop), source: "estimate" };
 }
 // Done with gig flow: decision on how many open gigs match (open and met at pickup).
 const DONE_FLOW: { nodes: { id: string; label: string; kind?: "box" | "decision" | "terminal" }[]; edges: { from: string; to: string; label?: string }[] } = {
@@ -3928,6 +3941,10 @@ export default function App() {
   const [payout, setPayout] = useState<string>("");
   const [miles, setMiles] = useState<string>("");
   const [minutes, setMinutes] = useState<string | null>(null);
+  const [itemCount, setItemCount] = useState<string>("");
+  const [minPerItem, setMinPerItem] = useState<string>(String(SHOP_MIN_PER_ITEM_START));
+  const [dropCount, setDropCount] = useState<string>(String(SHOP_DROP_COUNT_DEFAULT));
+  const [minPerDrop, setMinPerDrop] = useState<string>(String(SHOP_MIN_PER_DROP_START));
   const [jobType, setJobType] = useState<string>("Roadie");
   const [runs, setRuns] = useState<RunAvg[]>(SAMPLE_RUNS);
   const [loop, setLoop] = useState<Loop>(LOOP_START);
@@ -3975,7 +3992,8 @@ export default function App() {
   const o = overheadPerHour(vDay, g, milesDay, h);
   const avgMin = avgMinutesFor(runs, jobType);
   const appMinStr = minutes ?? "";
-  const jobTime = chooseJobMinutes(parseNum(appMinStr), avgMin, parseNum(miles), jobType);
+  // An emptied drop-off count means the default of 1.
+  const jobTime = chooseJobMinutes(parseNum(appMinStr), avgMin, parseNum(miles), jobType, parseNum(itemCount), parseNum(minPerItem), dropCount.trim() === "" ? SHOP_DROP_COUNT_DEFAULT : parseNum(dropCount), parseNum(minPerDrop));
   const minutesStr = jobTime.minutes > 0 ? String(Math.round(jobTime.minutes * 10) / 10) : "";
   const payTotal = payoutWithPromo(parseNum(payout), parseNum(promo));
   const pm = perMilePay(payTotal, parseNum(miles), g);
@@ -4281,6 +4299,15 @@ export default function App() {
               <Select label="Job type" options={runs.map((x: RunAvg) => x.type)} value={jobType} onChange={(v: string) => { setJobType(v); setMinutes(null); }} />
               <Input label="App says __ min" value={appMinStr} onChange={(v: string) => setMinutes(v)} />
             </div>
+            {isShopAndDeliver(jobType) && (
+              <div style={row} data-shop-items="">
+                <Input label="Item count" value={itemCount} onChange={(v: string) => setItemCount(v)} />
+                <Input label="Minutes per item" value={minPerItem} onChange={(v: string) => setMinPerItem(v)} />
+                <Input label="Drop-off count" value={dropCount} onChange={(v: string) => setDropCount(v)} />
+                <Input label="Minutes per drop-off" value={minPerDrop} onChange={(v: string) => setMinPerDrop(v)} />
+              </div>
+            )}
+            <p style={small} data-estimate-starts="">{`App's initial estimate until your real trip data replaces it: ${SHOP_MIN_PER_ITEM_START} min per item, ${SHOP_MIN_PER_DROP_START} min per drop-off, drive time at ${GUESS_AVG_SPEED_MPH} mph.`}</p>
           </div>
           <Metrics metrics={[
             { value: pm === null ? "—" : `${money(pm)}/mi`, label: "Per-mile pay", detail: "(payout + promo) ÷ miles − g" },
