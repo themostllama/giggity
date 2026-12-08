@@ -3,7 +3,7 @@ import { Page, Section, Text, Button, Input, Select, Grid, Metrics, Table, Callo
 // ==== GIGGITY LOGIC START ====
 type SampleCar = { year: number; make: string; model: string; mpg: number; tco5: number | null; fuel5: number | null };
 // Car table: EPA combined mpg (fueleconomy.gov) and Edmunds 5-year cost to own with its fuel part. The 43 full-data cars keep their Edmunds numbers;
-// cars with tco5 null are "MPG only" (no Edmunds cost to own), so m is blank and the driver enters it.
+// cars with tco5 null are "MPG only" (no Edmunds cost to own). Edmunds numbers are kept as data only; m uses the YourMechanic odometer brackets.
 const SAMPLE_CARS: SampleCar[] = [
   { year: 2020, make: "Chevrolet", model: "Equinox", mpg: 28, tco5: 38251, fuel5: 11184 },
   { year: 2025, make: "Chevrolet", model: "Equinox", mpg: 27, tco5: 47186, fuel5: 11601 },
@@ -3557,9 +3557,6 @@ const EV_CARS: EvCar[] = [
   { year: 2022, make: "Volvo", model: "XC40 (electric)", kwhPerMile: 0.3944 },
   { year: 2021, make: "Volvo", model: "XC40 (electric)", kwhPerMile: 0.4281 },
 ];
-const EDMUNDS_MILES = 75000;
-const MR_SHARE = 0.1013;
-const MILES_PER_YEAR = 15000;
 const MONTH_DAYS = 30;
 const WEEK_DAYS = 7;
 
@@ -3573,27 +3570,26 @@ function findCar(year: number, make: string, model: string): SampleCar | null {
   const k = (s: string) => s.trim().toLowerCase();
   return SAMPLE_CARS.find((c: SampleCar) => c.year === year && k(c.make) === k(make) && k(c.model) === k(model)) ?? null;
 }
-function fleetCurve(age: number): number {
-  const a = Math.min(Math.max(age, 1), 15);
-  return 0.07 + ((0.315 - 0.07) * (a - 1)) / 14;
+// m: maintenance per mile from YourMechanic odometer brackets, used as-is with no scaling (decided by Thomas, Dec 8, 2026).
+// Source: YourMechanic, "How Much Do Car Maintenance Costs Increase with Mileage?" (Maddy Martin, 2016), cost per 25,000-mile band:
+//   https://www.yourmechanic.com/article/how-much-do-maintenance-costs-increase-by-mileage-by-maddy-martin
+//   0–25k $1,400, 25–50k $2,200 → 0–50k $3,600 ÷ 50,000 = 7.2¢/mi
+//   50–75k $3,000, 75–100k $3,900 → 50–100k $6,900 ÷ 50,000 = 13.8¢/mi
+//   100–125k $4,100, 125–150k $4,400 → 100–150k $8,500 ÷ 50,000 = 17.0¢/mi
+//   150–175k $4,800, 175–200k $5,000 → 150k+ $9,800 ÷ 50,000 = 19.6¢/mi
+// Plain steps, no interpolation. A bracket boundary belongs to the lower bracket (exactly 50,000 → 7.2¢).
+// A blank or partial odometer (value 0) uses the 0–50k bracket. No Edmunds total cost to own, no age curve and no annual-mileage assumption.
+const MAINT_BRACKETS: { upTo: number; perMile: number; label: string }[] = [
+  { upTo: 50000, perMile: 0.072, label: "0–50k mi" },
+  { upTo: 100000, perMile: 0.138, label: "50–100k mi" },
+  { upTo: 150000, perMile: 0.17, label: "100–150k mi" },
+  { upTo: Infinity, perMile: 0.196, label: "150k+ mi" },
+];
+function maintBracket(odometer: number): { upTo: number; perMile: number; label: string } {
+  return MAINT_BRACKETS.find((b) => odometer <= b.upTo) ?? MAINT_BRACKETS[MAINT_BRACKETS.length - 1];
 }
-// f: age/mileage factor. Effective age is the older of calendar age and odometer ÷ 15,000 miles a year; 1.00 = a 3-year-old car.
-function ageMileageFactor(year: number, odometer: number, nowYear: number): number {
-  const age = Math.max(nowYear - year, 1);
-  const milesAge = odometer > 0 ? odometer / MILES_PER_YEAR : 0;
-  return fleetCurve(Math.max(age, milesAge)) / fleetCurve(3);
-}
-// m = (Edmunds 5-year cost to own − fuel) ÷ 75,000 + 0.1013 × (f − 1)
-function maintPerMile(car: SampleCar, f: number): number {
-  if (car.tco5 === null || car.fuel5 === null) return 0;
-  return (car.tco5 - car.fuel5) / EDMUNDS_MILES + MR_SHARE * (f - 1);
-}
-// Base m: Edmunds part only, f = 1 (a typical 3-year-old car), before any age/odometer adjustment. null when there is no Edmunds data.
-function baseMaintPerMile(car: SampleCar): number | null {
-  return car.tco5 === null || car.fuel5 === null ? null : (car.tco5 - car.fuel5) / EDMUNDS_MILES;
-}
-function hasEdmunds(car: SampleCar | null): boolean {
-  return car !== null && car.tco5 !== null && car.fuel5 !== null;
+function maintPerMile(odometer: number): number {
+  return maintBracket(odometer).perMile;
 }
 // Electric: g ($/mile) = (¢/kWh ÷ 100) × kWh/mile
 function electricPerMile(centsPerKwh: number, kwhPerMile: number): number {
@@ -3866,7 +3862,7 @@ const SHOP_DROP_COUNT_DEFAULT = 1;
 function isShopAndDeliver(jobType: string): boolean {
   return (JOB_TYPE_GUESS_CATEGORY[jobType] ?? jobType) === "Shop & deliver";
 }
-// Drive time (miles ÷ 25 mph) covers the drive to the pickup, between stops and the return; handling is added on top.
+// Drive time (miles ÷ 25 mph) covers the drive to the pickup and between stops; the return drive is excluded. Handling is added on top.
 function guessMinutes(miles: number, jobType: string, itemCount = 0, minPerItem = SHOP_MIN_PER_ITEM_START, dropCount = SHOP_DROP_COUNT_DEFAULT, minPerDrop = SHOP_MIN_PER_DROP_START): number {
   let handling = GUESS_HANDLING_MIN[JOB_TYPE_GUESS_CATEGORY[jobType] ?? jobType] ?? GUESS_HANDLING_DEFAULT_MIN;
   if (isShopAndDeliver(jobType) && itemCount > 0) {
@@ -3973,11 +3969,8 @@ export default function App() {
   const electric = pickedCar !== null && pickedCar.electric;
   const car: SampleCar | null = pickedCar && !pickedCar.electric ? { year: pickedCar.year, make: pickedCar.make, model: pickedCar.model, mpg: pickedCar.mpg as number, tco5: pickedCar.tco5, fuel5: pickedCar.fuel5 } : null;
   const odoRead = odometerFromDigits(odoDigits);
-  const f = pickedCar ? ageMileageFactor(pickedCar.year, odoRead.value, new Date().getFullYear()) : 1;
-  const edmunds = hasEdmunds(car);
-  const mAuto = car && edmunds ? maintPerMile(car, f) : 0;
+  const mAuto = pickedCar ? maintPerMile(odoRead.value) : 0;
   const m = mEdit !== null ? parseNum(mEdit) : mAuto;
-  const mMissing = mEdit === null && pickedCar !== null && !edmunds;
   const mpg = mpgEdit !== null ? parseNum(mpgEdit) : car ? car.mpg : 0;
   const effGas = effectiveGasPrice(parseNum(gas), parseNum(gasDisc));
   const cons = consEdit !== null ? parseNum(consEdit) : pickedCar && pickedCar.electric ? (pickedCar.kwhPerMile as number) : 0;
@@ -4115,8 +4108,7 @@ export default function App() {
         )}
         {!makeOk && make.trim() !== "" && <p style={small}>No make matches. Check the spelling or pick from the list.</p>}
       </div>
-      {withM && mMissing && <p style={small}>m: enter your own</p>}
-      {withM && car && edmunds && mEdit === null && <p style={small}>{`m = (${(car.tco5 as number).toLocaleString()} − ${(car.fuel5 as number).toLocaleString()}) ÷ 75,000 + 0.1013 × (f − 1), f = ${f.toFixed(3)}${odoRead.state === "full" ? "" : " (age only)"}`}</p>}
+      {withM && pickedCar && mEdit === null && <p style={small}>{`m = ${(mAuto * 100).toFixed(1)}¢/mi, YourMechanic odometer bracket ${maintBracket(odoRead.value).label}${odoRead.state === "full" ? "" : " (no odometer entered: 0–50k bracket)"}.`}</p>}
     </div>
     );
   };
@@ -4134,23 +4126,21 @@ export default function App() {
               <Select label="Sort by" options={[{ value: "make", label: "Make" }, { value: "year", label: "Year (newest)" }, { value: "mpg", label: "MPG (highest)" }]} value={tableSort} onChange={(v: "make" | "year" | "mpg") => setTableSort(v)} />
             </div>
             <Table
-              columns={["Make", "Model", "Year", "MPG", "kWh/mile", "m base ¢/mi", "Data"]}
+              columns={["Make", "Model", "Year", "MPG", "kWh/mile", "Data"]}
               rows={tableRows.map((x: CatalogCar) => {
-                const base = x.electric ? null : baseMaintPerMile({ year: x.year, make: x.make, model: x.model, mpg: x.mpg as number, tco5: x.tco5, fuel5: x.fuel5 });
                 return [
                   cell(x, x.make, true), cell(x, x.model), cell(x, String(x.year)),
                   cell(x, x.mpg !== null ? String(x.mpg) : "—"),
                   cell(x, x.kwhPerMile !== null ? x.kwhPerMile.toFixed(3) : "—"),
-                  cell(x, base !== null ? (base * 100).toFixed(1) : "—"),
                   cell(x, carDataLabel(x)),
                 ];
               })}
             />
-            <p style={small}>{`${tableRows.length} cars. m base is (Edmunds 5-year cost to own − fuel) ÷ 75,000, before the age adjustment. Tap a row to fill in make, model and year.`}</p>
+            <p style={small}>{`${tableRows.length} cars. m comes from the YourMechanic odometer brackets: 7.2¢/mi (0–50k), 13.8¢ (50–100k), 17.0¢ (100–150k), 19.6¢ (150k+); no odometer uses 0–50k. Tap a row to fill in make, model and year.`}</p>
           </div>
         )}
       <div style={row}>
-        {withM && <Input label="m ($/mile, editable)" value={mEdit !== null ? mEdit : edmunds ? mAuto.toFixed(4) : ""} onChange={(v: string) => setMEdit(v)} />}
+        {withM && <Input label="m ($/mile, editable)" value={mEdit !== null ? mEdit : pickedCar ? mAuto.toFixed(4) : ""} onChange={(v: string) => setMEdit(v)} />}
         {!electric && <Input label="mpg (editable)" value={mpgEdit !== null ? mpgEdit : car ? String(car.mpg) : ""} onChange={(v: string) => setMpgEdit(v)} />}
         {electric && <Input label="Consumption kWh/mile" value={consEdit !== null ? consEdit : cons > 0 ? String(cons) : ""} onChange={(v: string) => setConsEdit(v)} />}
       </div>
@@ -4314,7 +4304,7 @@ export default function App() {
           </div>
           <Metrics metrics={[
             { value: pm === null ? "—" : `${money(pm)}/mi`, label: "Per-mile pay", detail: "(payout + promo) ÷ miles − g" },
-            { value: branch === "own" && mMissing ? "needs m" : ph === null ? "—" : `${money(ph)}/hr`, label: "Per-hour pay", detail: `(payout + promo) ÷ job hours − o · ${minutesStr || "—"} min (${jobTime.source})` },
+            { value: ph === null ? "—" : `${money(ph)}/hr`, label: "Per-hour pay", detail: `(payout + promo) ÷ job hours − o · ${minutesStr || "—"} min (${jobTime.source})` },
           ]} />
           <p style={small}>{`g = ${cents(g)}/mi · o = ${money(o)}/hr. The two readouts are separate; they share only g. Job time: the app's stated time first, then your ${jobType} rolling average, then an estimate (miles ÷ ${GUESS_AVG_SPEED_MPH} mph + handling).`}</p>
           <Table columns={["Job type", "Runs", "Avg min", "Odo runs", "Avg mi"]} rows={runs.map((x: RunAvg) => [x.type, String(x.runs), x.avgMin.toFixed(1), String(x.mileRuns), x.mileRuns > 0 ? x.avgMiles.toFixed(1) : "—"])} />

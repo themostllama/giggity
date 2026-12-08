@@ -83,8 +83,8 @@ test("own branch: m, g, c and o on screen", async () => {
   await pickCar("Nissan", "Sentra", "2025", "37218");
   await type("$g", "3.09"); await type("Miles per day", "150"); await type("w weekly hours", "40"); await type("days/week", "5");
   const t = await text();
-  assert.match(t, /33\.2¢/, "m"); assert.match(t, /9\.1¢/, "g"); assert.match(t, /42\.3¢/, "c");
-  assert.match(t, /\$7\.93/, "o = c×150/8");
+  assert.match(t, /7\.2¢/, "m"); assert.match(t, /9\.1¢/, "g"); assert.match(t, /16\.3¢/, "c");
+  assert.match(t, /\$3\.05/, "o = c×150/8");
   assert.doesNotMatch(t, /payment|insurance/i);
   await type("Payout $", "25"); await type("Miles", "12");
   assert.equal(await metric("Per-mile pay"), "$1.99/mi");
@@ -156,8 +156,8 @@ test("vehicle entry dropdowns on both tabs: Make, Model, Year after both, Odomet
     assert.equal(await p.$eval('input[aria-label="mpg (editable)"]', (e) => e.value), "34", `${tab}: mpg filled`);
     assert.match(t, /9\.1¢/, `${tab}: g = 3.09/34`);
     if (tab === "Own or Finance") {
-      assert.equal(await p.$eval('input[aria-label="m ($/mile, editable)"]', (e) => e.value), "0.3318", "m filled");
-      assert.match(t, /33\.2¢/, "m chip"); assert.match(t, /42\.3¢/, "c chip");
+      assert.equal(await p.$eval('input[aria-label="m ($/mile, editable)"]', (e) => e.value), "0.0720", "m filled: 37,218 mi → YourMechanic 0–50k bracket 7.2¢");
+      assert.match(t, /7\.2¢/, "m chip"); assert.match(t, /16\.3¢/, "c chip");
     }
   }
   assert.deepEqual(errs, []);
@@ -247,8 +247,8 @@ test("EV pick auto-switches to ¢/kWh and prefills kWh/mile; gas cars unchanged;
     await type("Electricity ¢/kWh", "15");
     assert.match(await text(), /3\.7¢/, "g = 0.15 × 0.2464");
     if (tab === "Own or Finance") {
-      assert.equal(await p.$eval('input[aria-label="m ($/mile, editable)"]', (e) => e.value), "", "EV m blank, driver-entered");
-      assert.match(await text(), /m: enter your own/);
+      assert.equal(await p.$eval('input[aria-label="m ($/mile, editable)"]', (e) => e.value), "0.0720", "EV: same YourMechanic bracket (blank odometer → 0–50k)");
+      assert.match(await text(), /YourMechanic odometer bracket 0–50k mi/);
     }
     // switch to a gas car: back to gas inputs
     await pickCar("Nissan", "Sentra", "2025");
@@ -274,10 +274,11 @@ test("odometer boxes: digit advances; letters and symbols rejected; partial igno
   assert.equal(await odoVals(), "1", "letters/symbols not entered");
   assert.equal(await focusIdx(), 1, "letters/symbols don't advance");
   assert.match(await p.$eval("[data-odometer-boxes]", (e) => e.innerText), /enter all 6 digits/);
-  assert.equal(await mval(), blankM, "partial entry ignored: age only");
+  assert.equal(await mval(), blankM, "partial entry ignored: 0–50k bracket");
+  assert.equal(blankM, "0.0720", "blank odometer → 0–50k bracket");
   for (const k of "50000") await p.keyboard.press(k);
   assert.equal(await odoVals(), "150000");
-  assert.ok(parseFloat(await mval()) > parseFloat(blankM), "full high reading raises m");
+  assert.equal(await mval(), "0.1700", "full 150,000 → YourMechanic 100–150k bracket 17.0¢");
   // backspace moves back
   await p.click('[data-odo-digit="5"]');
   await p.keyboard.press("Backspace");
@@ -336,5 +337,21 @@ test("shop & deliver: item/drop-off inputs with starting values 2 and 5, drop-of
   assert.equal(await p.$eval('input[aria-label="Minutes per item"]', (e) => e.value), "2");
   assert.equal(await p.$eval('input[aria-label="Drop-off count"]', (e) => e.value), "1");
   assert.equal(await p.$eval('input[aria-label="Minutes per drop-off"]', (e) => e.value), "5");
+  assert.deepEqual(errs, []);
+});
+
+test("maintenance: YourMechanic odometer brackets on Own; Rent tab hides the m line", async () => {
+  await p.reload(); await click("Own or Finance");
+  await pickCar("Nissan", "Sentra", "2025", "037218");
+  let t = await text();
+  assert.match(t, /m = 7\.2¢\/mi, YourMechanic odometer bracket 0–50k mi\./);
+  await p.reload(); await click("Own or Finance");
+  await pickCar("Nissan", "Sentra", "2020", "120000");
+  t = await text();
+  assert.match(t, /m = 17\.0¢\/mi, YourMechanic odometer bracket 100–150k mi\./);
+  await p.reload(); await click("Rent or Lease");
+  await pickCar("Nissan", "Sentra", "2025", "037218");
+  assert.equal((await p.$$('input[aria-label="m ($/mile, editable)"]')).length, 0, "rent hides m input");
+  assert.doesNotMatch(await text(), /YourMechanic odometer bracket/, "rent hides m line");
   assert.deepEqual(errs, []);
 });

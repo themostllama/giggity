@@ -4,15 +4,39 @@ import * as L from "../giggity-logic.ts";
 
 const close = (a: number | null, b: number, eps = 1e-9) => assert.ok(a !== null && Math.abs(a - b) < eps, `${a} != ${b}`);
 
-test("1a own: m from year, make, model, odometer (EXAMPLE table)", () => {
-  const car = L.findCar(2025, " nissan ", "SENTRA");
-  assert.ok(car, "Sentra in sample table");
-  const f = L.ageMileageFactor(2025, 37218, 2026); // effective age = 37218 / 15000 = 2.4812 years
-  const curve = (a: number) => 0.07 + (0.245 * (a - 1)) / 14;
-  close(f, curve(37218 / 15000) / curve(3));
-  close(L.maintPerMile(car!, f), (34747 - 9202) / 75000 + 0.1013 * (f - 1));
-  close(L.maintPerMile(car!, f), 0.331841, 1e-6);
-  assert.equal(L.findCar(2010, "Kia", "Rio"), null);
+test("1a own: m = YourMechanic odometer bracket, plain steps; blank odometer → 0–50k bracket", () => {
+  // Hertz Sentra at 37,218 mi → 0–50k → 7.2¢
+  close(L.maintPerMile(37218), 0.072);
+  // boundaries belong to the lower bracket
+  close(L.maintPerMile(49999), 0.072);
+  close(L.maintPerMile(50000), 0.072);
+  close(L.maintPerMile(50001), 0.138);
+  close(L.maintPerMile(100000), 0.138);
+  close(L.maintPerMile(100001), 0.17);
+  close(L.maintPerMile(150000), 0.17);
+  close(L.maintPerMile(150001), 0.196);
+  close(L.maintPerMile(240000), 0.196);
+  // blank / partial odometer
+  close(L.maintPerMile(L.odometerFromDigits(["", "", "", "", "", ""]).value), 0.072);
+  close(L.maintPerMile(L.odometerFromDigits(["1", "2", "", "", "", ""]).value), 0.072);
+  // matches the source: 25k-band costs combined into 50k brackets
+  close(L.maintPerMile(10000), (1400 + 2200) / 50000);
+  close(L.maintPerMile(60000), (3000 + 3900) / 50000);
+  close(L.maintPerMile(120000), (4100 + 4400) / 50000);
+  close(L.maintPerMile(180000), (4800 + 5000) / 50000);
+  assert.equal(L.maintBracket(37218).label, "0–50k mi");
+});
+
+test("no Edmunds, CarEdge, fleet curve or annual-mileage assumption in the maintenance code path", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../app.canvas.tsx", import.meta.url), "utf8");
+  for (const k of ["MILES_PER_YEAR", "fleetCurve", "ageMileageFactor", "CAREDGE_CURVES", "caredgeAgeFactor", "calendarCarYear", "AAA_MAINT_PER_MILE", "MR_SHARE", "EDMUNDS_MILES"]) {
+    assert.ok(!(k in L), `${k} removed`);
+  }
+  assert.doesNotMatch(src, /MILES_PER_YEAR|milesAge|15,000 miles a year|miles a year|ageMileageFactor|fleetCurve|caredgeAgeFactor|CAREDGE_CURVES|AAA_MAINT_PER_MILE|MR_SHARE/);
+  const logic = src.split("// ==== GIGGITY LOGIC START ====")[1].split("// ==== GIGGITY LOGIC END ====")[0];
+  const fn = logic.slice(logic.indexOf("function maintPerMile("), logic.indexOf("\n}", logic.indexOf("function maintPerMile(")));
+  assert.doesNotMatch(fn, /tco5|fuel5|year/i, "maintPerMile uses only the odometer");
 });
 
 test("1b own: c = m + g where g = $g ÷ mpg", () => {
@@ -241,9 +265,7 @@ test("every gas car in the table has mpg; full-data cars have the Edmunds number
     assert.ok(!keys.has(k), `duplicate ${k}`); keys.add(k);
     assert.ok(car.mpg > 0, `${k} mpg`);
     if (car.tco5 !== null || car.fuel5 !== null) assert.ok((car.tco5 ?? 0) > 0 && (car.fuel5 ?? 0) > 0 && (car.tco5 ?? 0) > (car.fuel5 ?? 0), `${k} Edmunds`);
-    const m = L.maintPerMile(car, L.ageMileageFactor(car.year, 0, 2026));
-    if (car.tco5 !== null) assert.ok(m > 0 && isFinite(m), `${k} m`);
-    else assert.equal(L.baseMaintPerMile(car), null, `${k} MPG only: no base m`);
+    assert.ok(L.maintPerMile(37218) > 0, `${k} m`);
     assert.ok(L.carYears(car.make, car.model).includes(String(car.year)));
   }
   for (const [y, mk, md] of [[2025, "Nissan", "Sentra"], [2025, "Toyota", "Corolla"], [2025, "Toyota", "Camry (hybrid)"], [2025, "Honda", "Civic"], [2020, "Honda", "Civic"], [2020, "Toyota", "Corolla"]] as const) {
@@ -325,17 +347,14 @@ test("electric g = ¢/kWh ÷ 100 × kWh/mile: 15¢ × 0.25 = 3.75¢/mi", () => {
   close(L.perMilePay(25, 12, g)!, 25 / 12 - 0.0375);
 });
 
-test("odometer six digits: only a full entry counts; empty or partial = age only", () => {
+test("odometer six digits: only a full entry counts; a full reading sets the YourMechanic bracket", () => {
   assert.deepEqual(L.odometerFromDigits(["", "", "", "", "", ""]), { value: 0, state: "empty" });
-  assert.deepEqual(L.odometerFromDigits(["0", "3", "7", "", "", ""]), { value: 0, state: "partial" });
   assert.deepEqual(L.odometerFromDigits(["0", "3", "7", "2", "1", "8"]), { value: 37218, state: "full" });
-  const car = L.findCar(2020, "Nissan", "Sentra")!;
-  const ageOnly = L.ageMileageFactor(2020, 0, 2026);
   const partial = L.odometerFromDigits(["1", "5", "0", "", "", ""]);
-  close(L.maintPerMile(car, L.ageMileageFactor(2020, partial.value, 2026)), L.maintPerMile(car, ageOnly));
-  assert.ok(L.maintPerMile(car, ageOnly) > 0, "blank odometer still gives m");
+  assert.equal(partial.state, "partial");
+  close(L.maintPerMile(partial.value), 0.072, 1e-9); // partial ignored → 0–50k
   const full = L.odometerFromDigits(["1", "5", "0", "0", "0", "0"]);
-  assert.ok(L.maintPerMile(car, L.ageMileageFactor(2020, full.value, 2026)) > L.maintPerMile(car, ageOnly), "high odometer raises m");
+  close(L.maintPerMile(full.value), 0.17); // 150,000 → 100–150k bracket
 });
 
 test("job time priority: app time > rolling average > estimate; source label", () => {

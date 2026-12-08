@@ -2,7 +2,7 @@
 
 export type SampleCar = { year: number; make: string; model: string; mpg: number; tco5: number | null; fuel5: number | null };
 // Car table: EPA combined mpg (fueleconomy.gov) and Edmunds 5-year cost to own with its fuel part. The 43 full-data cars keep their Edmunds numbers;
-// cars with tco5 null are "MPG only" (no Edmunds cost to own), so m is blank and the driver enters it.
+// cars with tco5 null are "MPG only" (no Edmunds cost to own). Edmunds numbers are kept as data only; m uses the YourMechanic odometer brackets.
 export const SAMPLE_CARS: SampleCar[] = [
   { year: 2020, make: "Chevrolet", model: "Equinox", mpg: 28, tco5: 38251, fuel5: 11184 },
   { year: 2025, make: "Chevrolet", model: "Equinox", mpg: 27, tco5: 47186, fuel5: 11601 },
@@ -3556,9 +3556,6 @@ export const EV_CARS: EvCar[] = [
   { year: 2022, make: "Volvo", model: "XC40 (electric)", kwhPerMile: 0.3944 },
   { year: 2021, make: "Volvo", model: "XC40 (electric)", kwhPerMile: 0.4281 },
 ];
-export const EDMUNDS_MILES = 75000;
-export const MR_SHARE = 0.1013;
-export const MILES_PER_YEAR = 15000;
 export const MONTH_DAYS = 30;
 export const WEEK_DAYS = 7;
 
@@ -3572,27 +3569,26 @@ export function findCar(year: number, make: string, model: string): SampleCar | 
   const k = (s: string) => s.trim().toLowerCase();
   return SAMPLE_CARS.find((c: SampleCar) => c.year === year && k(c.make) === k(make) && k(c.model) === k(model)) ?? null;
 }
-export function fleetCurve(age: number): number {
-  const a = Math.min(Math.max(age, 1), 15);
-  return 0.07 + ((0.315 - 0.07) * (a - 1)) / 14;
+// m: maintenance per mile from YourMechanic odometer brackets, used as-is with no scaling (decided by Thomas, Dec 8, 2026).
+// Source: YourMechanic, "How Much Do Car Maintenance Costs Increase with Mileage?" (Maddy Martin, 2016), cost per 25,000-mile band:
+//   https://www.yourmechanic.com/article/how-much-do-maintenance-costs-increase-by-mileage-by-maddy-martin
+//   0–25k $1,400, 25–50k $2,200 → 0–50k $3,600 ÷ 50,000 = 7.2¢/mi
+//   50–75k $3,000, 75–100k $3,900 → 50–100k $6,900 ÷ 50,000 = 13.8¢/mi
+//   100–125k $4,100, 125–150k $4,400 → 100–150k $8,500 ÷ 50,000 = 17.0¢/mi
+//   150–175k $4,800, 175–200k $5,000 → 150k+ $9,800 ÷ 50,000 = 19.6¢/mi
+// Plain steps, no interpolation. A bracket boundary belongs to the lower bracket (exactly 50,000 → 7.2¢).
+// A blank or partial odometer (value 0) uses the 0–50k bracket. No Edmunds total cost to own, no age curve and no annual-mileage assumption.
+export const MAINT_BRACKETS: { upTo: number; perMile: number; label: string }[] = [
+  { upTo: 50000, perMile: 0.072, label: "0–50k mi" },
+  { upTo: 100000, perMile: 0.138, label: "50–100k mi" },
+  { upTo: 150000, perMile: 0.17, label: "100–150k mi" },
+  { upTo: Infinity, perMile: 0.196, label: "150k+ mi" },
+];
+export function maintBracket(odometer: number): { upTo: number; perMile: number; label: string } {
+  return MAINT_BRACKETS.find((b) => odometer <= b.upTo) ?? MAINT_BRACKETS[MAINT_BRACKETS.length - 1];
 }
-// f: age/mileage factor. Effective age is the older of calendar age and odometer ÷ 15,000 miles a year; 1.00 = a 3-year-old car.
-export function ageMileageFactor(year: number, odometer: number, nowYear: number): number {
-  const age = Math.max(nowYear - year, 1);
-  const milesAge = odometer > 0 ? odometer / MILES_PER_YEAR : 0;
-  return fleetCurve(Math.max(age, milesAge)) / fleetCurve(3);
-}
-// m = (Edmunds 5-year cost to own − fuel) ÷ 75,000 + 0.1013 × (f − 1)
-export function maintPerMile(car: SampleCar, f: number): number {
-  if (car.tco5 === null || car.fuel5 === null) return 0;
-  return (car.tco5 - car.fuel5) / EDMUNDS_MILES + MR_SHARE * (f - 1);
-}
-// Base m: Edmunds part only, f = 1 (a typical 3-year-old car), before any age/odometer adjustment. null when there is no Edmunds data.
-export function baseMaintPerMile(car: SampleCar): number | null {
-  return car.tco5 === null || car.fuel5 === null ? null : (car.tco5 - car.fuel5) / EDMUNDS_MILES;
-}
-export function hasEdmunds(car: SampleCar | null): boolean {
-  return car !== null && car.tco5 !== null && car.fuel5 !== null;
+export function maintPerMile(odometer: number): number {
+  return maintBracket(odometer).perMile;
 }
 // Electric: g ($/mile) = (¢/kWh ÷ 100) × kWh/mile
 export function electricPerMile(centsPerKwh: number, kwhPerMile: number): number {
@@ -3865,7 +3861,7 @@ export const SHOP_DROP_COUNT_DEFAULT = 1;
 export function isShopAndDeliver(jobType: string): boolean {
   return (JOB_TYPE_GUESS_CATEGORY[jobType] ?? jobType) === "Shop & deliver";
 }
-// Drive time (miles ÷ 25 mph) covers the drive to the pickup, between stops and the return; handling is added on top.
+// Drive time (miles ÷ 25 mph) covers the drive to the pickup and between stops; the return drive is excluded. Handling is added on top.
 export function guessMinutes(miles: number, jobType: string, itemCount = 0, minPerItem = SHOP_MIN_PER_ITEM_START, dropCount = SHOP_DROP_COUNT_DEFAULT, minPerDrop = SHOP_MIN_PER_DROP_START): number {
   let handling = GUESS_HANDLING_MIN[JOB_TYPE_GUESS_CATEGORY[jobType] ?? jobType] ?? GUESS_HANDLING_DEFAULT_MIN;
   if (isShopAndDeliver(jobType) && itemCount > 0) {
