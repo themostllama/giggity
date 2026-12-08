@@ -118,17 +118,38 @@ test("6 photo loop: activate, done list, close-out, stale skip, auto-start", () 
   assert.equal(L.doneList(s).length, 0);
 });
 
-test("7 ad-free reward granted on photo submit, expires at exactly 2 hours", () => {
-  const t0 = 1_000_000;
-  let s = L.loopReduce(L.LOOP_START, { kind: "activate", gig: "A", type: "Roadie", now: t0, odo: null });
-  assert.equal(s.adFreeUntil, null, "no photo, no reward");
-  s = L.loopReduce(L.LOOP_START, { kind: "activate", gig: "A", type: "Roadie", now: t0, odo: 37218 });
-  assert.equal(s.adFreeUntil, t0 + 7_200_000);
-  assert.equal(L.isAdFree(s.adFreeUntil, t0), true);
-  assert.equal(L.isAdFree(s.adFreeUntil, t0 + 7_199_999), true);
-  assert.equal(L.isAdFree(s.adFreeUntil, t0 + 7_200_000), false);
-  assert.equal(L.countdown(s.adFreeUntil, t0), "2:00:00");
-  assert.equal(L.countdown(s.adFreeUntil, t0 + 7_200_000), "0:00:00");
+test("7 ad-free reward: one completed odometer pair gives ad-free until the end of the calendar day", () => {
+  const t0 = new Date(2026, 11, 8, 10, 30, 0).getTime();
+  const midnight = new Date(2026, 11, 9, 0, 0, 0).getTime();
+  let s = L.loopReduce(L.LOOP_START, { kind: "activate", gig: "A", type: "Roadie", now: t0, odo: 37218 });
+  assert.equal(s.adFreeUntil, null, "start photo alone doesn't count");
+  s = L.loopReduce(s, { kind: "met", id: 1 });
+  s = L.loopReduce(s, { kind: "pick", id: 1 });
+  const bad = L.loopReduce(s, { kind: "closePhoto", now: t0 + 60_000, odo: 37200 });
+  assert.equal(bad.adFreeUntil, null, "rejected lower reading doesn't count");
+  s = L.loopReduce(bad, { kind: "closePhoto", now: t0 + 120_000, odo: 37230 });
+  assert.equal(s.timers[0].miles, 12);
+  assert.equal(s.adFreeUntil, midnight, "pair gives ad-free until local midnight");
+  assert.equal(L.isAdFree(s.adFreeUntil, midnight - 1), true);
+  assert.equal(L.isAdFree(s.adFreeUntil, midnight), false);
+  assert.equal(L.endOfDay(new Date(2026, 11, 31, 23, 59).getTime()), new Date(2027, 0, 1).getTime(), "month rollover");
+  // A closing reading with no starting reading is not a pair.
+  let n = L.loopReduce(L.LOOP_START, { kind: "nextGig", gig: "B", type: "Favor", now: t0 });
+  n = L.loopReduce(n, { kind: "met", id: 1 });
+  n = L.loopReduce(n, { kind: "pick", id: 1 });
+  n = L.loopReduce(n, { kind: "closePhoto", now: t0, odo: 100 });
+  assert.equal(n.adFreeUntil, null, "no start reading, no pair");
+});
+
+test("Activate notice text is exact; no 2-hour or 2:00:00 wording remains", async () => {
+  assert.equal(L.ACTIVATE_NOTICE, "Snap your odometer at the start and end of a gig to remove ads for the day. You only need to do it once per day. Doing it more often improves the accuracy of your numbers over time.");
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../app.canvas.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(src, /2 hours/i);
+  assert.doesNotMatch(src, /2:00:00/);
+  assert.doesNotMatch(src, /countdown/i);
+  assert.match(src, /Ad-free today/);
+  assert.match(src, /<p data-activate-notice="" style=\{small\}>\{ACTIVATE_NOTICE\}<\/p>/);
 });
 
 test("8 disclaimer text is exact", () => {

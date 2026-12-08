@@ -85,16 +85,19 @@ test("own branch: m, g, c and o on screen", async () => {
   assert.equal(await metric("Per-mile pay"), "$1.99/mi", "m does not move per-mile pay");
 });
 
-test("odometer photo loop UI and ad-free countdown", async () => {
+test("odometer photo loop UI and ad-free today", async () => {
   await p.reload();
   assert.match(await text(), /Ad slot/);
   await click("Rent or Lease");
   await click("Activate"); assert.match(await text(), /Camera/);
+  const notice = await p.$eval("[data-activate-notice]", (e) => e.textContent);
+  assert.equal(notice, "Snap your odometer at the start and end of a gig to remove ads for the day. You only need to do it once per day. Doing it more often improves the accuracy of your numbers over time.");
   await type("Starting odometer reading (mock)", "37218");
   await click("Snap odometer photo");
   let t = await text();
   assert.match(t, /37,218/, "starting odometer recorded");
-  assert.doesNotMatch(t, /Ad slot/); assert.match(t, /Ads off · (2:00:00|1:59:5\d) left/);
+  assert.match(t, /Ad slot/, "start photo alone doesn't remove ads");
+  assert.doesNotMatch(t, /Ad-free today/);
   await click("Done with gig");
   assert.match(await text(), /Only gigs where you met up at the pickup spot show here/);
   await click("Met (screenshot)");
@@ -110,6 +113,9 @@ test("odometer photo loop UI and ad-free countdown", async () => {
   assert.match(t, /Closed/); assert.match(t, /Gigs with odometer miles: 1/);
   assert.doesNotMatch(t, /lower than the starting/);
   assert.match(t, /Roadie\s+13\s+48\.3\s+1\s+12\.0/, "rolling avg: minutes (12×48+52)/13 and 12 odometer miles");
+  assert.match(t, /Ad-free today/, "completed pair removes ads for the day");
+  assert.doesNotMatch(t, /Ad slot/);
+  assert.doesNotMatch(t, /2:00:00|2 hours/i);
   await click("Activate");
   await type("Starting odometer reading (mock)", "37230");
   await click("Snap odometer photo");

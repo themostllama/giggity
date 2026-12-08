@@ -53,7 +53,6 @@ const MR_SHARE = 0.1013;
 const MILES_PER_YEAR = 15000;
 const MONTH_DAYS = 30;
 const WEEK_DAYS = 7;
-const AD_FREE_MS = 2 * 60 * 60 * 1000;
 
 function parseNum(s: string): number {
   const t = String(s ?? "").trim().replace(/[$,\s]/g, "").replace(/\/?(gallons?|gal)$/i, "");
@@ -160,18 +159,15 @@ type LoopAction =
   | { kind: "nextGig"; gig: string; type: string; now: number };
 const LOOP_START: Loop = { timers: [], nextId: 1, pickId: null, adFreeUntil: null, closeError: null };
 
-function grantAdFree(now: number): number {
-  return now + AD_FREE_MS;
+// A completed odometer start/end pair removes ads until the end of that calendar day (local midnight, exclusive).
+function endOfDay(now: number): number {
+  const d = new Date(now);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0, 0).getTime();
 }
 function isAdFree(until: number | null, now: number): boolean {
   return until !== null && now < until;
 }
-function countdown(until: number | null, now: number): string {
-  const ms = until === null ? 0 : Math.min(Math.max(until - now, 0), AD_FREE_MS);
-  const s = Math.ceil(ms / 1000);
-  const p = (n: number) => String(n).padStart(2, "0");
-  return `${Math.floor(s / 3600)}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`;
-}
+const ACTIVATE_NOTICE = "Snap your odometer at the start and end of a gig to remove ads for the day. You only need to do it once per day. Doing it more often improves the accuracy of your numbers over time.";
 // Done list: open timers where the driver met up at the pickup spot (read from the screenshot).
 function doneList(s: Loop): Timer[] {
   return s.timers.filter((t: Timer) => t.status === "open" && t.metAtPickup);
@@ -189,8 +185,8 @@ function newTimer(s: Loop, gig: string, type: string, now: number, odo: number |
 }
 function loopReduce(s: Loop, a: LoopAction): Loop {
   if (a.kind === "activate") {
-    const photo = a.odo !== null;
-    return { ...s, timers: [...s.timers, newTimer(s, a.gig, a.type, a.now, a.odo)], nextId: s.nextId + 1, adFreeUntil: photo ? grantAdFree(a.now) : s.adFreeUntil, closeError: null };
+    // A start reading alone doesn't earn ad-free; the pair has to be completed at close-out.
+    return { ...s, timers: [...s.timers, newTimer(s, a.gig, a.type, a.now, a.odo)], nextId: s.nextId + 1, closeError: null };
   }
   if (a.kind === "met") {
     return { ...s, timers: s.timers.map((t: Timer) => (t.id === a.id ? { ...t, metAtPickup: true } : t)) };
@@ -206,7 +202,7 @@ function loopReduce(s: Loop, a: LoopAction): Loop {
     if (a.odo === null) return { ...s, closeError: "Enter the closing odometer reading." };
     if (t0.startOdo !== null && a.odo < t0.startOdo) return { ...s, closeError: `Closing odometer ${a.odo} is lower than the starting ${t0.startOdo}. Check the photo.` };
     const miles = gigMilesFromOdo(t0.startOdo, a.odo);
-    return { ...s, pickId: null, closeError: null, adFreeUntil: grantAdFree(a.now), timers: s.timers.map((t: Timer) => (t.id === id ? { ...t, status: "closed", closedAt: a.now, endOdo: a.odo, miles } : t)) };
+    return { ...s, pickId: null, closeError: null, adFreeUntil: miles !== null ? endOfDay(a.now) : s.adFreeUntil, timers: s.timers.map((t: Timer) => (t.id === id ? { ...t, status: "closed", closedAt: a.now, endOdo: a.odo, miles } : t)) };
   }
   // nextGig: open timers whose Done tap was skipped go stale (no closing odometer photo, left out of the miles data); the next gig's timer starts on its own.
   const aged: Timer[] = s.timers.map((t: Timer) => (t.status === "open" ? { ...t, status: "stale" } : t));
@@ -426,8 +422,8 @@ export default function App() {
     <Page title="Giggity" summary="Offer calculator prototype for gig drivers: set up your car once, then see per-mile and per-hour pay on every offer." width="column">
       <Section id="start" heading="Start">
         {adFree
-          ? <p style={{ ...small, margin: 0 }}>{`Ads off · ${countdown(loop.adFreeUntil, now)} left`}</p>
-          : <div style={{ border: `2px dashed ${theme.border.default}`, borderRadius: 12, padding: 14, textAlign: "center", color: theme.text.tertiary, fontSize: theme.font.label.fontSize }}>Ad slot · send odometer photos to hide ads for 2 hours</div>}
+          ? <p style={{ ...small, margin: 0 }}>Ad-free today</p>
+          : <div style={{ border: `2px dashed ${theme.border.default}`, borderRadius: 12, padding: 14, textAlign: "center", color: theme.text.tertiary, fontSize: theme.font.label.fontSize }}>Ad slot · snap your odometer at the start and end of a gig to remove ads for the day</div>}
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 16 }}>
           {tile("own", "Own or Finance", "Your own car")}
           {tile("rent", "Rent or Lease", "Rental covers upkeep")}
@@ -547,7 +543,7 @@ export default function App() {
       )}
 
       <Section id="photos" heading="Odometer photo loop">
-        <Text>Accurate odometer readings help everyone see real miles per gig. Keep sending odometer photos for ad-free time, or pay to remove ads.</Text>
+        <Text>Accurate odometer readings help everyone see real miles per gig. Complete one odometer start and end pair for a day without ads, or pay to remove ads.</Text>
         <div style={{ ...row, marginTop: 12 }}>
           <Select label="Next gig (from screenshot)" options={MOCK_GIGS.map((x: { gig: string }, i: number) => ({ value: String(i), label: x.gig }))} value={String(gigIdx)} onChange={(v: string) => setGigIdx(parseInt(v, 10))} />
           <Button label="Activate" variant="primary" onClick={() => { setCamera("start"); setDoneOpen(false); }} />
@@ -555,6 +551,7 @@ export default function App() {
         {camera === "start" && box(
           <div>
             <div style={{ height: 120, borderRadius: 8, background: theme.bg.subtle, display: "flex", alignItems: "center", justifyContent: "center", color: theme.text.tertiary }}>Camera · odometer (mock)</div>
+            <p data-activate-notice="" style={small}>{ACTIVATE_NOTICE}</p>
             <div style={{ marginTop: 12 }}>
               <Input label="Starting odometer reading (mock)" placeholder="37218" value={startOdo} onChange={(v: string) => setStartOdo(v)} />
             </div>

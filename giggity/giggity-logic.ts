@@ -52,7 +52,6 @@ export const MR_SHARE = 0.1013;
 export const MILES_PER_YEAR = 15000;
 export const MONTH_DAYS = 30;
 export const WEEK_DAYS = 7;
-export const AD_FREE_MS = 2 * 60 * 60 * 1000;
 
 export function parseNum(s: string): number {
   const t = String(s ?? "").trim().replace(/[$,\s]/g, "").replace(/\/?(gallons?|gal)$/i, "");
@@ -159,18 +158,15 @@ export type LoopAction =
   | { kind: "nextGig"; gig: string; type: string; now: number };
 export const LOOP_START: Loop = { timers: [], nextId: 1, pickId: null, adFreeUntil: null, closeError: null };
 
-export function grantAdFree(now: number): number {
-  return now + AD_FREE_MS;
+// A completed odometer start/end pair removes ads until the end of that calendar day (local midnight, exclusive).
+export function endOfDay(now: number): number {
+  const d = new Date(now);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0, 0).getTime();
 }
 export function isAdFree(until: number | null, now: number): boolean {
   return until !== null && now < until;
 }
-export function countdown(until: number | null, now: number): string {
-  const ms = until === null ? 0 : Math.min(Math.max(until - now, 0), AD_FREE_MS);
-  const s = Math.ceil(ms / 1000);
-  const p = (n: number) => String(n).padStart(2, "0");
-  return `${Math.floor(s / 3600)}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`;
-}
+export const ACTIVATE_NOTICE = "Snap your odometer at the start and end of a gig to remove ads for the day. You only need to do it once per day. Doing it more often improves the accuracy of your numbers over time.";
 // Done list: open timers where the driver met up at the pickup spot (read from the screenshot).
 export function doneList(s: Loop): Timer[] {
   return s.timers.filter((t: Timer) => t.status === "open" && t.metAtPickup);
@@ -188,8 +184,8 @@ export function newTimer(s: Loop, gig: string, type: string, now: number, odo: n
 }
 export function loopReduce(s: Loop, a: LoopAction): Loop {
   if (a.kind === "activate") {
-    const photo = a.odo !== null;
-    return { ...s, timers: [...s.timers, newTimer(s, a.gig, a.type, a.now, a.odo)], nextId: s.nextId + 1, adFreeUntil: photo ? grantAdFree(a.now) : s.adFreeUntil, closeError: null };
+    // A start reading alone doesn't earn ad-free; the pair has to be completed at close-out.
+    return { ...s, timers: [...s.timers, newTimer(s, a.gig, a.type, a.now, a.odo)], nextId: s.nextId + 1, closeError: null };
   }
   if (a.kind === "met") {
     return { ...s, timers: s.timers.map((t: Timer) => (t.id === a.id ? { ...t, metAtPickup: true } : t)) };
@@ -205,7 +201,7 @@ export function loopReduce(s: Loop, a: LoopAction): Loop {
     if (a.odo === null) return { ...s, closeError: "Enter the closing odometer reading." };
     if (t0.startOdo !== null && a.odo < t0.startOdo) return { ...s, closeError: `Closing odometer ${a.odo} is lower than the starting ${t0.startOdo}. Check the photo.` };
     const miles = gigMilesFromOdo(t0.startOdo, a.odo);
-    return { ...s, pickId: null, closeError: null, adFreeUntil: grantAdFree(a.now), timers: s.timers.map((t: Timer) => (t.id === id ? { ...t, status: "closed", closedAt: a.now, endOdo: a.odo, miles } : t)) };
+    return { ...s, pickId: null, closeError: null, adFreeUntil: miles !== null ? endOfDay(a.now) : s.adFreeUntil, timers: s.timers.map((t: Timer) => (t.id === id ? { ...t, status: "closed", closedAt: a.now, endOdo: a.odo, miles } : t)) };
   }
   // nextGig: open timers whose Done tap was skipped go stale (no closing odometer photo, left out of the miles data); the next gig's timer starts on its own.
   const aged: Timer[] = s.timers.map((t: Timer) => (t.status === "open" ? { ...t, status: "stale" } : t));
