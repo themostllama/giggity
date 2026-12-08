@@ -22,7 +22,13 @@ const click = async (t, nth = 0) => { const ok = await p.evaluate((t, nth) => { 
 const type = async (label, v) => { const sel = `input[aria-label="${label}"]`; await p.click(sel); await p.keyboard.down("Control"); await p.keyboard.press("A"); await p.keyboard.up("Control"); await p.keyboard.press("Backspace"); await p.type(sel, v); };
 const sel = async (label, v) => { await p.select(`select[aria-label="${label}"]`, v); };
 // Vehicle entry: Make, then Model, then Year, then Odometer.
-const pickCar = async (make, model, year, odo) => { await sel("Make", make); await sel("Model", model); await sel("Year", year); if (odo) await type("Odometer", odo); };
+// Odometer: six one-digit boxes, right-aligned (37218 -> 037218).
+const typeOdo = async (reading) => {
+  const digits = String(reading).padStart(6, "0").slice(-6);
+  for (let i = 0; i < 6; i++) { const box = `[data-odo-digit="${i}"]`; await p.click(box); await p.keyboard.press(digits[i]); }
+};
+// Car picker cascade: type into Make, type into Model, pick Year.
+const pickCar = async (make, model, year, odo) => { await type("make", make); await type("model", model); await sel("Year", year); if (odo) await typeOdo(odo); };
 const entryOrder = () => p.evaluate(() => { const box = document.querySelector("[data-vehicle-entry]"); return box ? [...box.querySelectorAll("select,input")].map((e) => ({ label: e.getAttribute("aria-label"), value: e.value })) : null; });
 const text = () => p.evaluate(() => document.body.innerText);
 const metric = (l) => p.evaluate((l) => document.querySelector(`[data-metric="${l}"] b`)?.textContent, l);
@@ -57,7 +63,8 @@ test("rent branch end to end, disclaimer pop-up with Close and I got it", async 
   assert.equal(await p.$("[role=dialog]"), null, "I got it hides it");
   // offer: per-mile = 25/12 − g = 1.99; minutes prefilled 48 (Roadie avg) → 25/0.8 − 5.98 = 25.27
   await type("Payout $", "25"); await type("Miles", "12");
-  assert.equal(await p.$eval('input[aria-label="Minutes"]', (e) => e.value), "48");
+  assert.equal(await p.$eval('input[aria-label="App says __ min"]', (e) => e.value), "", "App says is empty by default");
+  assert.match(await p.$eval('[data-metric="Per-hour pay"] small', (e) => e.textContent), /48 min \(your average\)/, "rolling average used");
   assert.equal(await metric("Per-mile pay"), "$1.99/mi");
   assert.equal(await metric("Per-hour pay"), "$25.27/hr");
   // changing r leaves per-mile alone
@@ -99,11 +106,10 @@ test("odometer photo loop UI and ad-free today", async () => {
   assert.match(t, /Ad slot/, "start photo alone doesn't remove ads");
   assert.doesNotMatch(t, /Ad-free today/);
   await click("Done with gig");
-  assert.match(await text(), /Only gigs where you met up at the pickup spot show here/);
+  assert.match(await text(), /No open gigs\./, "zero matches");
   await click("Met (screenshot)");
   await click("Done with gig");
-  await click("Sample Roadie gig");
-  assert.match(await text(), /Close out: Sample Roadie gig/);
+  assert.match(await text(), /Close out: Sample Roadie gig/, "one match goes straight to the closing photo");
   await type("Closing odometer reading (mock)", "37200");
   await click("Snap closing odometer photo");
   assert.match(await text(), /lower than the starting 37218/, "lower reading rejected");
@@ -132,20 +138,19 @@ test("vehicle entry dropdowns on both tabs: Make, Model, Year after both, Odomet
     await p.reload();
     await click(tab);
     assert.equal((await p.$$("[data-vehicle-entry]")).length, 1, `${tab}: one vehicle entry`);
-    assert.deepEqual(await entryOrder(), [{ label: "Make", value: "" }], `${tab}: only Make first, empty`);
+    assert.deepEqual(await entryOrder(), [{ label: "make", value: "" }], `${tab}: only Make first, empty`);
     assert.doesNotMatch(await text(), /example data covers/i, `${tab}: banner gone`);
-    await sel("Make", "Nissan");
-    assert.deepEqual((await entryOrder()).map((e) => e.label), ["Make", "Model"], `${tab}: Model after Make`);
-    const modelOpts = await p.$$eval('select[aria-label="Model"] option', (os) => os.map((o) => o.value).filter(Boolean));
+    await type("make", "Nissan");
+    assert.deepEqual((await entryOrder()).map((e) => e.label), ["make", "model"], `${tab}: Model after Make`);
+    const modelOpts = await p.$$eval('#giggity-models option', (os) => os.map((o) => o.value).filter(Boolean));
     assert.ok(modelOpts.includes("Sentra") && !modelOpts.includes("Civic"), `${tab}: models filtered by make`);
-    await sel("Model", "Sentra");
-    assert.deepEqual((await entryOrder()).map((e) => e.label), ["Make", "Model", "Year"], `${tab}: Year after Make and Model`);
+    await type("model", "Sentra");
+    assert.deepEqual((await entryOrder()).map((e) => e.label), ["make", "model", "Year", ...[0, 1, 2, 3, 4, 5].map((i) => `Odometer digit ${i + 1}`)], `${tab}: Year and the six odometer boxes after Make and Model`);
     const yearOpts = await p.$$eval('select[aria-label="Year"] option', (os) => os.map((o) => o.value).filter(Boolean));
-    assert.deepEqual(yearOpts, ["2025", "2020"], `${tab}: years available for Nissan Sentra`);
-    assert.ok((await entryOrder()).every((e) => e.value === "" || e.label === "Make" || e.label === "Model"), "nothing prefilled");
+    assert.deepEqual(yearOpts, ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016"], `${tab}: years available for Nissan Sentra`);
+    assert.ok((await entryOrder()).every((e) => e.value === "" || e.label === "make" || e.label === "model"), "nothing prefilled");
     await sel("Year", "2025");
-    assert.deepEqual((await entryOrder()).map((e) => e.label), ["Make", "Model", "Year", "Odometer"], `${tab}: Odometer last`);
-    await type("Odometer", "37218");
+    await typeOdo("37218");
     await type("$g", "3.09");
     const t = await text();
     assert.equal(await p.$eval('input[aria-label="mpg (editable)"]', (e) => e.value), "34", `${tab}: mpg filled`);
@@ -165,7 +170,7 @@ test("promotions UI on both tabs: gas discount lowers g, per-mile and o; promo r
     await pickCar("Nissan", "Sentra", "2025", "37218");
     await type("$g", "3.09"); await type("Miles per day", "150"); await type("hrs/day", "8"); await type("days/week", "5");
     if (tab === "Rent or Lease") { await type("Total cost $", "239.46"); await type("weeks", "1"); }
-    await type("Payout $", "25"); await type("Miles", "12"); await type("Minutes", "45");
+    await type("Payout $", "25"); await type("Miles", "12"); await type("App says __ min", "45");
     const read = async () => (await text());
     const base = { pm: await metric("Per-mile pay"), ph: await metric("Per-hour pay"), t: await read() };
     const go = (t) => (t.match(/o = \$[\d.]+\/hr/) || [""])[0];
@@ -187,5 +192,136 @@ test("promotions UI on both tabs: gas discount lowers g, per-mile and o; promo r
     const pm2 = num(await metric("Per-mile pay"));
     assert.ok(Math.abs(pm2 - pm1 - 5 / 12) < 0.011, `promo adds 5/12 per mile (${pm1} -> ${pm2}, tab ${tab})`);
   }
+  assert.deepEqual(errs, []);
+});
+
+const controls = () => p.evaluate(() => [...document.querySelectorAll("input,select")].map((e) => e.getAttribute("aria-label") || e.tagName));
+const odoVals = () => p.$$eval("[data-odo-digit]", (es) => es.map((e) => e.value).join(""));
+const focusIdx = () => p.evaluate(() => [...document.querySelectorAll("[data-odo-digit]")].indexOf(document.activeElement));
+
+test("cascade: no model before make, no year/odometer before model; placeholder exactly 'make'; odometer shows with year", async () => {
+  for (const tab of ["Own or Finance", "Rent or Lease"]) {
+    await p.reload(); await click(tab);
+    assert.equal(await p.$eval('[data-cascade="make"]', (e) => e.placeholder), "make");
+    assert.equal(await p.$eval('[data-cascade="make"]', (e) => e.value), "", "make blank");
+    let c = await controls();
+    assert.ok(!c.includes("model") && !c.includes("Year") && !c.some((x) => /Odometer digit/.test(x)), `${tab}: only make at start`);
+    await type("make", "Nis");
+    assert.ok(await p.$('[data-suggest="make"] button[data-suggest-option="Nissan"]'), "auto-suggest");
+    await click("Nissan");
+    c = await controls();
+    assert.ok(c.includes("model") && !c.includes("Year") && !c.some((x) => /Odometer digit/.test(x)), `${tab}: model after make, no year yet`);
+    const models = await p.$$eval("#giggity-models option", (os) => os.map((o) => o.value));
+    assert.ok(models.includes("Sentra") && models.includes("Leaf") && !models.includes("Civic"), "Nissan models incl. electric Leaf");
+    await type("model", "Sentra");
+    c = await controls();
+    assert.ok(c.includes("Year"), "year after model");
+    assert.equal(c.filter((x) => /Odometer digit/.test(x)).length, 6, "six odometer boxes appear with year");
+    const years = await p.$$eval('select[aria-label="Year"] option', (os) => os.map((o) => o.value).filter(Boolean));
+    assert.deepEqual(years, ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016"]);
+  }
+  assert.deepEqual(errs, []);
+});
+
+test("rent tab: the field right after the year/odometer step is the gas price", async () => {
+  await p.reload(); await click("Rent or Lease");
+  await pickCar("Nissan", "Sentra", "2025");
+  const c = await controls();
+  const lastOdo = c.lastIndexOf("Odometer digit 6");
+  assert.ok(lastOdo > c.indexOf("Year"));
+  assert.equal(c[lastOdo + 1], "$g", `after odometer: ${c[lastOdo + 1]}`);
+  const secs = await p.evaluate(() => [...document.querySelectorAll("section[data-id]")].map((s) => s.dataset.id));
+  assert.deepEqual(secs.slice(0, 7), ["start", "rent-car", "rent-gas", "rent-cost", "rent-hours", "rent-miles", "rent-overhead"]);
+});
+
+test("EV pick auto-switches to ¢/kWh and prefills kWh/mile; gas cars unchanged; no checkbox", async () => {
+  for (const tab of ["Own or Finance", "Rent or Lease"]) {
+    await p.reload(); await click(tab);
+    assert.equal((await p.$$('input[type="checkbox"],[role="checkbox"],[role="switch"]')).length, 0, "no checkbox");
+    await pickCar("Tesla", "Model 3", "2025");
+    assert.equal((await p.$$('input[aria-label="$g"]')).length, 0, "no $g for EV");
+    assert.equal((await p.$$('input[aria-label="mpg (editable)"]')).length, 0, "no mpg for EV");
+    assert.equal((await p.$$('input[aria-label="Gas discount ¢/gallon (optional)"]')).length, 0, "no gas discount for EV");
+    assert.ok(await p.$('input[aria-label="Electricity ¢/kWh"]'), "¢/kWh shown");
+    assert.equal(await p.$eval('input[aria-label="Consumption kWh/mile"]', (e) => e.value), "0.2464", "EPA kWh/mile prefilled");
+    await type("Electricity ¢/kWh", "15");
+    assert.match(await text(), /3\.7¢/, "g = 0.15 × 0.2464");
+    if (tab === "Own or Finance") {
+      assert.equal(await p.$eval('input[aria-label="m ($/mile, editable)"]', (e) => e.value), "", "EV m blank, driver-entered");
+      assert.match(await text(), /m: enter your own/);
+    }
+    // switch to a gas car: back to gas inputs
+    await pickCar("Nissan", "Sentra", "2025");
+    assert.ok(await p.$('input[aria-label="$g"]'), "gas car: $g back");
+    assert.equal(await p.$eval('input[aria-label="mpg (editable)"]', (e) => e.value), "34");
+    assert.equal((await p.$$('input[aria-label="Electricity ¢/kWh"]')).length, 0);
+  }
+  assert.deepEqual(errs, []);
+});
+
+test("odometer boxes: digit advances; letters and symbols rejected; partial ignored; full counts; empty skips", async () => {
+  await p.reload(); await click("Own or Finance");
+  await pickCar("Nissan", "Sentra", "2020");
+  assert.equal((await p.$$("[data-odo-digit]")).length, 6);
+  assert.equal(await p.$eval("[data-odo-digit]", (e) => e.getAttribute("inputmode")), "numeric");
+  const mval = () => p.$eval('input[aria-label="m ($/mile, editable)"]', (e) => e.value);
+  const blankM = await mval();
+  assert.ok(parseFloat(blankM) > 0, "blank odometer still gives m");
+  await p.click('[data-odo-digit="0"]');
+  await p.keyboard.press("1");
+  assert.equal(await focusIdx(), 1, "digit advances");
+  await p.keyboard.press("a"); await p.keyboard.press("-"); await p.keyboard.press(".");
+  assert.equal(await odoVals(), "1", "letters/symbols not entered");
+  assert.equal(await focusIdx(), 1, "letters/symbols don't advance");
+  assert.match(await p.$eval("[data-odometer-boxes]", (e) => e.innerText), /enter all 6 digits/);
+  assert.equal(await mval(), blankM, "partial entry ignored: age only");
+  for (const k of "50000") await p.keyboard.press(k);
+  assert.equal(await odoVals(), "150000");
+  assert.ok(parseFloat(await mval()) > parseFloat(blankM), "full high reading raises m");
+  // backspace moves back
+  await p.click('[data-odo-digit="5"]');
+  await p.keyboard.press("Backspace");
+  assert.equal(await odoVals(), "15000");
+  await p.keyboard.press("Backspace");
+  assert.equal(await focusIdx(), 4, "backspace on empty box moves back");
+  assert.equal(await odoVals(), "1500");
+  assert.deepEqual(errs, []);
+});
+
+test("job time: app time beats average; average beats estimate; estimate when both missing; label", async () => {
+  await p.reload(); await click("Rent or Lease");
+  await type("Payout $", "25"); await type("Miles", "12");
+  const detail = () => p.$eval('[data-metric="Per-hour pay"] small', (e) => e.textContent);
+  assert.match(await detail(), /48 min \(your average\)/);
+  await type("App says __ min", "30");
+  assert.match(await detail(), /30 min \(app time\)/);
+  await type("App says __ min", "");
+  assert.match(await detail(), /48 min \(your average\)/, "clearing app time falls back to the average");
+});
+
+test("Done with gig: one match skips the list and opens the closing photo; several matches show the list first", async () => {
+  await p.reload();
+  // one open gig, met at pickup
+  await click("Activate"); await type("Starting odometer reading (mock)", "1000"); await click("Snap odometer photo");
+  await click("Met (screenshot)");
+  await click("Done with gig");
+  let t = await text();
+  assert.match(t, /Close out: Sample Roadie gig/, "one match: straight to closing photo");
+  assert.doesNotMatch(t, /Open timers, met at pickup/, "one match: no candidate list");
+  // close it
+  await type("Closing odometer reading (mock)", "1010"); await click("Snap closing odometer photo");
+  // two open gigs, both met
+  await click("Activate"); await type("Starting odometer reading (mock)", "1010"); await click("Snap odometer photo");
+  await click("Activate"); await type("Starting odometer reading (mock)", "1015"); await click("Snap odometer photo");
+  const mets = await p.$$eval("button", (bs) => bs.filter((b) => b.innerText.trim() === "Met (screenshot)").length);
+  for (let i = 0; i < mets; i++) await click("Met (screenshot)");
+  await click("Done with gig");
+  t = await text();
+  assert.match(t, /Open timers, met at pickup/, "several matches: list first");
+  assert.doesNotMatch(t, /Close out:/, "photo prompt not yet");
+  const cands = await p.evaluate(() => { const h = [...document.querySelectorAll("div")].find((d) => d.innerText.trim() === "Open timers, met at pickup"); return h ? [...h.parentElement.querySelectorAll("button")].map((b) => b.innerText.trim()) : []; });
+  assert.ok(cands.length >= 2, `candidates ${cands.length}`);
+  await click(cands[0]);
+  assert.match(await text(), /Close out:/, "after picking, photo prompt");
   assert.deepEqual(errs, []);
 });

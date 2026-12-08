@@ -12,7 +12,7 @@ test("1a own: m from year, make, model, odometer (EXAMPLE table)", () => {
   close(f, curve(37218 / 15000) / curve(3));
   close(L.maintPerMile(car!, f), (34747 - 9202) / 75000 + 0.1013 * (f - 1));
   close(L.maintPerMile(car!, f), 0.331841, 1e-6);
-  assert.equal(L.findCar(2019, "Kia", "Rio"), null);
+  assert.equal(L.findCar(2010, "Kia", "Rio"), null);
 });
 
 test("1b own: c = m + g where g = $g ÷ mpg", () => {
@@ -229,20 +229,21 @@ test("vehicle dropdowns: makes, models by make, years by make and model", () => 
   assert.deepEqual([...makes].sort(), makes);
   const nm = L.carModels("Nissan");
   assert.ok(nm.includes("Sentra") && !nm.includes("Civic"));
-  assert.deepEqual(L.carYears("Nissan", "Sentra"), ["2025", "2020"]);
-  assert.deepEqual(L.carYears("Honda", "Civic"), ["2025", "2023", "2021", "2020"]);
+  assert.deepEqual(L.carYears("Nissan", "Sentra"), ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016"]);
+  assert.deepEqual(L.carYears("Honda", "Civic"), ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016"]);
 });
 
-test("every car in the table has mpg and the Edmunds numbers, so m is filled for each make, model and year", () => {
+test("every gas car in the table has mpg; full-data cars have the Edmunds numbers, MPG-only cars have none", () => {
   assert.ok(L.SAMPLE_CARS.length >= 43, `cars: ${L.SAMPLE_CARS.length}`);
   const keys = new Set<string>();
   for (const car of L.SAMPLE_CARS) {
     const k = `${car.year} ${car.make} ${car.model}`;
     assert.ok(!keys.has(k), `duplicate ${k}`); keys.add(k);
     assert.ok(car.mpg > 0, `${k} mpg`);
-    assert.ok(car.tco5 > 0 && car.fuel5 > 0 && car.tco5 > car.fuel5, `${k} Edmunds`);
+    if (car.tco5 !== null || car.fuel5 !== null) assert.ok((car.tco5 ?? 0) > 0 && (car.fuel5 ?? 0) > 0 && (car.tco5 ?? 0) > (car.fuel5 ?? 0), `${k} Edmunds`);
     const m = L.maintPerMile(car, L.ageMileageFactor(car.year, 0, 2026));
-    assert.ok(m > 0 && isFinite(m), `${k} m`);
+    if (car.tco5 !== null) assert.ok(m > 0 && isFinite(m), `${k} m`);
+    else assert.equal(L.baseMaintPerMile(car), null, `${k} MPG only: no base m`);
     assert.ok(L.carYears(car.make, car.model).includes(String(car.year)));
   }
   for (const [y, mk, md] of [[2025, "Nissan", "Sentra"], [2025, "Toyota", "Corolla"], [2025, "Toyota", "Camry (hybrid)"], [2025, "Honda", "Civic"], [2020, "Honda", "Civic"], [2020, "Toyota", "Corolla"]] as const) {
@@ -289,4 +290,86 @@ test("promotions: both flowcharts have promo input boxes wired to $g and to payo
     assert.ok(f.edges.some((e) => e.from === "promo" && e.to === "payout"), `${b}: promo -> payout`);
     assert.ok(f.edges.some((e) => e.from === "payout" && e.to === "offer"), `${b}: payout -> readouts`);
   }
+});
+
+test("expanded makes: every commonly sold US make is listed, gas and electric together", () => {
+  const makes = L.carMakes();
+  for (const mk of ["Acura", "Audi", "BMW", "Buick", "Cadillac", "Chevrolet", "Chrysler", "Dodge", "Fiat", "Ford", "Genesis", "GMC", "Honda", "Hyundai", "Infiniti", "Jaguar", "Jeep", "Kia", "Land Rover", "Lexus", "Lincoln", "Mazda", "Mercedes-Benz", "MINI", "Mitsubishi", "Nissan", "Porsche", "Ram", "Subaru", "Tesla", "Toyota", "Volkswagen", "Volvo", "Rivian", "Lucid", "Polestar"]) {
+    assert.ok(makes.includes(mk), `make ${mk}`);
+  }
+  assert.ok(L.SAMPLE_CARS.length > 3000, `gas rows ${L.SAMPLE_CARS.length}`);
+  assert.ok(L.EV_CARS.length > 300, `ev rows ${L.EV_CARS.length}`);
+  const full = L.SAMPLE_CARS.filter((c) => c.tco5 !== null && c.fuel5 !== null);
+  assert.equal(full.length, 43, "43 full-data cars");
+});
+
+test("EVs: EPA kWh/mile present; no EV or plug-in in the gas table", () => {
+  for (const e of L.EV_CARS) assert.ok(e.kwhPerMile > 0.1 && e.kwhPerMile < 1, `${e.year} ${e.make} ${e.model} kwh`);
+  for (const mk of [["Tesla", "Model 3"], ["Tesla", "Model Y"], ["Chevrolet", "Bolt EV"], ["Nissan", "Leaf"], ["Hyundai", "Ioniq 5"], ["Hyundai", "Ioniq 6"], ["Kia", "EV6"]] as const) {
+    assert.ok(L.EV_CARS.some((e) => e.make === mk[0] && e.model === mk[1]), `${mk.join(" ")}`);
+    assert.ok(L.carModels(mk[0]).includes(mk[1]), `${mk.join(" ")} in model list`);
+  }
+  const tesla = L.findCatalogCar(2025, "tesla", "model 3")!;
+  assert.ok(tesla.electric); assert.equal(tesla.kwhPerMile, 0.2464);
+  assert.equal(L.findCatalogCar(2025, "Nissan", "Sentra")!.electric, false);
+  const keys = new Set(L.CAR_CATALOG.map((c) => `${c.year}|${c.make}|${c.model}`));
+  assert.equal(keys.size, L.CAR_CATALOG.length, "no duplicate make/model/year across gas and EV");
+});
+
+test("electric g = ¢/kWh ÷ 100 × kWh/mile: 15¢ × 0.25 = 3.75¢/mi", () => {
+  const g = L.electricPerMile(15, 0.25);
+  close(g, 0.0375);
+  assert.equal(L.electricPerMile(0, 0.25), 0);
+  // flows into c = m + g and per-mile pay
+  close(L.costPerMile(0.3, g), 0.3375);
+  close(L.perMilePay(25, 12, g)!, 25 / 12 - 0.0375);
+});
+
+test("odometer six digits: only a full entry counts; empty or partial = age only", () => {
+  assert.deepEqual(L.odometerFromDigits(["", "", "", "", "", ""]), { value: 0, state: "empty" });
+  assert.deepEqual(L.odometerFromDigits(["0", "3", "7", "", "", ""]), { value: 0, state: "partial" });
+  assert.deepEqual(L.odometerFromDigits(["0", "3", "7", "2", "1", "8"]), { value: 37218, state: "full" });
+  const car = L.findCar(2020, "Nissan", "Sentra")!;
+  const ageOnly = L.ageMileageFactor(2020, 0, 2026);
+  const partial = L.odometerFromDigits(["1", "5", "0", "", "", ""]);
+  close(L.maintPerMile(car, L.ageMileageFactor(2020, partial.value, 2026)), L.maintPerMile(car, ageOnly));
+  assert.ok(L.maintPerMile(car, ageOnly) > 0, "blank odometer still gives m");
+  const full = L.odometerFromDigits(["1", "5", "0", "0", "0", "0"]);
+  assert.ok(L.maintPerMile(car, L.ageMileageFactor(2020, full.value, 2026)) > L.maintPerMile(car, ageOnly), "high odometer raises m");
+});
+
+test("job time priority: app time > rolling average > estimate; source label", () => {
+  let r = L.chooseJobMinutes(30, 48, 12, "Roadie");
+  assert.deepEqual(r, { minutes: 30, source: "app time" });
+  r = L.chooseJobMinutes(0, 48, 12, "Roadie");
+  assert.deepEqual(r, { minutes: 48, source: "your average" });
+  r = L.chooseJobMinutes(0, 0, 12, "Roadie");
+  assert.equal(r.source, "estimate");
+  close(r.minutes, (12 / 25) * 60 + 15);
+  close(L.guessMinutes(10, "DoorDash"), (10 / 25) * 60 + 8, 1e-9);
+  close(L.guessMinutes(10, "Favor"), (10 / 25) * 60 + 25, 1e-9);
+  assert.equal(L.GUESS_AVG_SPEED_MPH, 25);
+  // per-hour uses the chosen minutes
+  const o = 6;
+  close(L.perHourPay(25, L.chooseJobMinutes(30, 48, 12, "Roadie").minutes, o)!, 25 / 0.5 - o);
+  close(L.perHourPay(25, L.chooseJobMinutes(0, 48, 12, "Roadie").minutes, o)!, 25 / 0.8 - o);
+});
+
+test("rent flowchart: car before gas", () => {
+  const ids = L.FLOW.rent.nodes.map((n) => n.id);
+  assert.ok(ids.indexOf("car") < ids.indexOf("gas"));
+  assert.ok(L.FLOW.rent.edges.some((e) => e.from === "pick" && e.to === "car"));
+});
+
+test("Done with gig flow: none -> No open gigs; one -> closing photo; more than one -> pick list -> photo; then miles, rolling average, ads off", () => {
+  const f = L.DONE_FLOW;
+  assert.equal(f.nodes.find((n) => n.id === "count")!.kind, "decision");
+  const out = (id: string) => f.edges.filter((e) => e.from === id).map((e) => `${e.label ?? ""}>${e.to}`).sort();
+  assert.deepEqual(out("done"), [">count"]);
+  assert.deepEqual(out("count"), ["one>photo", "more than one>pick", "none>none"].sort());
+  assert.deepEqual(out("pick"), [">photo"]);
+  assert.deepEqual(out("photo"), [">miles"]);
+  assert.deepEqual(out("miles"), [">avg"]);
+  assert.deepEqual(out("avg"), [">ads"]);
+  assert.equal(f.nodes.find((n) => n.id === "none")!.label, "No open gigs");
 });
