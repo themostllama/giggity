@@ -1,0 +1,54 @@
+{
+ "Chevrolet Trax|2020": {
+  "2020 Trax SUV LS 4dr SUV (1.4L 4cyl Turbo 6A)": {
+   "tco": 35715,
+   "fuel": 11184
+  },
+  "2020 Trax SUV LT 4dr SUV (1.4L 4cyl Turbo 6A)": {
+   "tco": 36009,
+   "fuel": 11184
+  }
+ },
+ "Honda Accord|2020": {
+  "2020 Accord Sedan LX 4dr Sedan (1.5L 4cyl Turbo CVT)": {
+   "tco": 37153,
+   "fuel": 9494
+  }
+ },
+ "_na": {
+  "Honda Civic|2019": "N/A all trims",
+  "Toyota Corolla|2019": "N/A all trims",
+  "Honda Civic|2018": "redirects to for-sale listings, no TCO page",
+  "Honda Civic|2016": "redirects to for-sale listings, no TCO page"
+ },
+ "Nissan Sentra|2020": {
+  "2020 Sentra Sedan S 4dr Sedan (2.0L 4cyl CVT)": {
+   "tco": 34704,
+   "fuel": 9494
+  },
+  "2020 Sentra Sedan SV 4dr Sedan (2.0L 4cyl CVT)": {
+   "tco": 35673,
+   "fuel": 9494
+  }
+ },
+ "Honda CR-V|2020": {
+  "2020 CR-V SUV LX 4dr SUV (1.5L 4cyl Turbo CVT)": {
+   "tco": 37752,
+   "fuel": 10433
+  },
+  "2020 CR-V SUV LX 4dr SUV AWD (1.5L 4cyl Turbo CVT)": {
+   "tco": 39406,
+   "fuel": 10788
+  }
+ },
+ "Toyota Corolla|2020": {
+  "2020 Corolla Sedan LE 4dr Sedan (1.8L 4cyl CVT)": {
+   "tco": 34495,
+   "fuel": 9494
+  },
+  "2020 Corolla Sedan L 4dr Sedan (1.8L 4cyl CVT)": {
+   "tco": 32516,
+   "fuel": 9494
+  }
+ }
+}

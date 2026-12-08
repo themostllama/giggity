@@ -1,0 +1,6 @@
+const puppeteer = require("puppeteer-core"); const fs=require("fs");
+const S="/workspace/dgp-car/shots";
+const items=[["1. Before: gas empty, MPG entry --, Make --","dd-before"],["2. Average 30, gas 2.75, live results","dd-average"],["3. Range 28/34, gas 2.75, live results","dd-range"],["4. Sentra picked, auto-filled 34/34, odometer","dd-car"]];
+const html=`<body style="margin:0;padding:16px;background:#eee;font-family:sans-serif"><div style="display:flex;gap:14px;align-items:flex-start">${items.map(([c,f])=>`<div style="width:420px"><div style="font-weight:700;font-size:15px;margin-bottom:6px">${c}</div><div style="width:420px;height:760px;overflow:hidden;background:#fff;border:1px solid #bbb"><img src="file://${S}/${f}.png" style="width:420px;display:block"></div></div>`).join("")}</div></body>`;
+fs.writeFileSync(S+"/sbs_dd.html",html);
+(async()=>{const b=await puppeteer.launch({executablePath:"/usr/bin/google-chrome",headless:"new",args:["--no-sandbox","--allow-file-access-from-files"]});const p=await b.newPage();await p.setViewport({width:1780,height:820});await p.goto("file://"+S+"/sbs_dd.html");await new Promise(r=>setTimeout(r,500));await p.screenshot({path:S+"/dd-side-by-side.png",fullPage:true});await b.close();})();

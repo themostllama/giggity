@@ -1,0 +1,6 @@
+const puppeteer = require("puppeteer-core"); const fs=require("fs");
+const S="/workspace/dgp-car/shots";
+const items=[["1. Before","mockup-before"],["2. After picking a make","mockup-after-make"],["3. Full pick (auto-fill + odometer + live results)","mockup-after"],["4. After typing a custom range","mockup-typed"],["5. Picking a make again","mockup-make-again"]];
+const html=`<body style="margin:0;padding:16px;background:#eee;font-family:sans-serif"><div style="display:flex;gap:14px;align-items:flex-start">${items.map(([c,f])=>`<div style="width:420px"><div style="font-weight:700;font-size:16px;margin-bottom:6px">${c}</div><div style="width:420px;height:640px;overflow:hidden;background:#fff;border:1px solid #bbb"><img src="file://${S}/${f}.png" style="width:420px;display:block"></div></div>`).join("")}</div></body>`;
+fs.writeFileSync(S+"/sbs.html",html);
+(async()=>{const b=await puppeteer.launch({executablePath:"/usr/bin/google-chrome",headless:"new",args:["--no-sandbox","--allow-file-access-from-files"]});const p=await b.newPage();await p.setViewport({width:2200,height:760});await p.goto("file://"+S+"/sbs.html");await new Promise(r=>setTimeout(r,500));await p.screenshot({path:S+"/mockup-side-by-side.png",fullPage:true});await b.close();})();

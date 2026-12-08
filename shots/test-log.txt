@@ -1,0 +1,54 @@
+PASS Own mode: Rent/Lease MPG block not rendered 
+PASS Before: instruction text present 
+PASS Before: Low placeholder '--', empty 
+PASS Before: High placeholder '--', empty 
+PASS Before: Make shown, unselected ('--') 
+PASS Before: Model/Year/Odometer row hidden 
+PASS Before: prompt 'Enter MPG or pick a car' shown 
+PASS Before: no gas/results fields yet 
+SHOT /workspace/dgp-car/shots/mockup-before.png
+SHOT /workspace/dgp-car/shots/mockup-desktop-before.png
+PASS After make: row shown 
+PASS After make: Model options only Nissan's -> ["--","Altima 2.5 S","Rogue S","Sentra S","Versa S"]
+PASS After make: Model '--', Year '--' and disabled 
+PASS After make: MPG fields still empty, prompt still shown 
+SHOT /workspace/dgp-car/shots/mockup-after-make.png
+PASS Model picked: Year auto-picked 2025 (only year in list) -> 2025
+PASS Auto-fill: Low = Sentra EPA 34 -> 34
+PASS Auto-fill: High = Sentra EPA 34 -> 34
+PASS Auto-fill: car fields stay filled 
+PASS Active source says car's EPA combined MPG -> Active source: the car's EPA combined MPG, 34 mpg.
+PASS EPA link line shows fueleconomy.gov id 48500 -> EPA combined MPG for 2025 Nissan Sentra S: https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=48500
+PASS Odometer edit changes nothing else 
+PASS Prompt gone once MPG usable 
+LIVE (car 34/34): Gas per mile: best $0.08 (at 34 mpg, the high end) to worst $0.08 (at 34 mpg, the low end) | {"low":"$1.62 (20 mi/hr at 34 mpg)","high":"$2.99 (37 mi/hr at 34 mpg)","total":"$5.89–$7.26","keep":"$14.74–$16.11 out of $22.00"}
+PASS Live gas per mile best/worst at 34/34 -> Gas per mile: best $0.08 (at 34 mpg, the high end) to worst $0.08 (at 34 mpg, the low end)
+PASS Live gas low per hour = 20 mph x gas/34 -> $1.62 (20 mi/hr at 34 mpg) vs $1.62
+PASS Live gas high per hour = 37 mph x gas/34 -> $2.99 (37 mi/hr at 34 mpg) vs $2.99
+SHOT /workspace/dgp-car/shots/mockup-after.png
+SHOT /workspace/dgp-car/shots/mockup-desktop-after.png
+PASS Typing in Low: Make reset to '--' but still visible 
+PASS Typing in Low: Model/Year/Odometer row hidden + cleared 
+PASS Typing in Low: typed values 28 / 34 kept -> 28/34
+PASS Active source now 'your typed range' -> Active source: your typed range, 28 to 34 mpg.
+LIVE (typed 28/34): Gas per mile: best $0.08 (at 34 mpg, the high end) to worst $0.10 (at 28 mpg, the low end) | {"low":"$1.62 (20 mi/hr at 34 mpg)","high":"$3.63 (37 mi/hr at 28 mpg)","total":"$5.89–$7.90","keep":"$14.10–$16.11 out of $22.00"}
+PASS Live: results follow typed 28/34 (best at 34, worst at 28) -> Gas per mile: best $0.08 (at 34 mpg, the high end) to worst $0.10 (at 28 mpg, the low end)
+PASS Live: gas low per hour changes? (best case 34 unchanged), gas high rises -> $1.62 (20 mi/hr at 34 mpg) / $3.63 (37 mi/hr at 28 mpg) vs $1.62 / $3.63
+SHOT /workspace/dgp-car/shots/mockup-typed.png
+LIVE (typed 28/40): Gas per mile: best $0.07 (at 40 mpg, the high end) to worst $0.10 (at 28 mpg, the low end) | {"low":"$1.38 (20 mi/hr at 40 mpg)","high":"$3.63 (37 mi/hr at 28 mpg)","total":"$5.64–$7.90","keep":"$14.10–$16.36 out of $22.00"}
+PASS Live: High edited to 40 -> best gas/mile uses 40 -> Gas per mile: best $0.07 (at 40 mpg, the high end) to worst $0.10 (at 28 mpg, the low end)
+PASS Live: gas low per hour follows (20 mph x gas/40) -> $1.38 (20 mi/hr at 40 mpg) vs $1.38
+PASS Only High filled: used for both -> Gas per mile: best $0.07 (at 40 mpg, the high end) to worst $0.07 (at 40 mpg, the low end)
+PASS Low > High: swapped, 30-45 used -> Gas per mile: best $0.06 (at 45 mpg, the high end) to worst $0.09 (at 30 mpg, the low end)
+PASS 0 / 0 is not a valid MPG: prompt returns, results hidden 
+PASS Cleared: fields empty with '--' placeholder 
+PASS Cleared: prompt shown, Make visible at '--', no row 
+PASS Make picked again after typing: row shows, typed 28/34 still drive results -> Gas per mile: best $0.08 (at 34 mpg, the high end) to worst $0.10 (at 28 mpg, the low end)
+SHOT /workspace/dgp-car/shots/mockup-make-again.png
+PASS Full pick (Toyota Corolla 2025): auto-fill = EPA 35 in both, overriding typed range -> 35/35
+PASS Live results follow the car auto-fill (35/35) -> Gas per mile: best $0.08 (at 35 mpg, the high end) to worst $0.08 (at 35 mpg, the low end)
+PASS Make back to '--': row hidden, car-filled MPG cleared, prompt returns 
+PASS Honda Civic LX auto-fill = EPA 36 -> 36/36
+PASS Changing model re-fills: Honda Odyssey = EPA 22 -> 22/22
+page errors: []
+TOTAL pass 42 fail 0

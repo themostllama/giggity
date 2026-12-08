@@ -1,0 +1,1425 @@
+===== ('Chevrolet', 'Equinox')
+2016 36330 Equinox AWD | 23 2.4 4 Automatic 6-spd All Small Sport Utilit SIDI  
+2016 36331 Equinox AWD | 23 2.4 4 Automatic 6-spd All Small Sport Utilit SIDI; FFV FFV 
+2016 36506 Equinox AWD | 18 3.6 6 Automatic 6-spd All Small Sport Utilit SIDI  
+2016 36491 Equinox FWD | 26 2.4 4 Automatic 6-spd Fro Small Sport Utilit SIDI  
+2016 36492 Equinox FWD | 26 2.4 4 Automatic 6-spd Fro Small Sport Utilit SIDI; FFV FFV 
+2016 36601 Equinox FWD | 20 3.6 6 Automatic 6-spd Fro Small Sport Utilit SIDI  
+2017 37464 Equinox AWD | 23 2.4 4 Automatic 6-spd All Small Sport Utilit SIDI  
+2017 37506 Equinox AWD | 23 2.4 4 Automatic 6-spd All Small Sport Utilit SIDI; FFV FFV 
+2017 37505 Equinox AWD | 18 3.6 6 Automatic 6-spd All Small Sport Utilit SIDI  
+2017 37499 Equinox FWD | 25 2.4 4 Automatic 6-spd Fro Small Sport Utilit SIDI  
+2017 37501 Equinox FWD | 25 2.4 4 Automatic 6-spd Fro Small Sport Utilit SIDI; FFV FFV 
+2017 37500 Equinox FWD | 20 3.6 6 Automatic 6-spd Fro Small Sport Utilit SIDI  
+2018 38552 Equinox AWD | 26 1.5 4 Automatic 6-spd All Small Sport Utilit SIDI  T
+2018 39314 Equinox AWD | 32 1.6 4 Automatic 6-spd All Small Sport Utilit  Diesel T
+2018 38690 Equinox AWD | 24 2.0 4 Automatic 9-spd All Small Sport Utilit SIDI  T
+2018 38551 Equinox FWD | 28 1.5 4 Automatic 6-spd Fro Small Sport Utilit SIDI  T
+2018 39312 Equinox FWD | 32 1.6 4 Automatic 6-spd Fro Small Sport Utilit  Diesel T
+2018 38685 Equinox FWD | 25 2.0 4 Automatic 9-spd Fro Small Sport Utilit SIDI  T
+2019 40279 Equinox AWD | 27 1.5 4 Automatic 6-spd All Small Sport Utilit SIDI  T
+2019 40281 Equinox AWD | 32 1.6 4 Automatic 6-spd All Small Sport Utilit  Diesel T
+2019 40280 Equinox AWD | 24 2.0 4 Automatic 9-spd All Small Sport Utilit SIDI  T
+2019 40267 Equinox FWD | 28 1.5 4 Automatic 6-spd Fro Small Sport Utilit SIDI  T
+2019 40353 Equinox FWD | 32 1.6 4 Automatic 6-spd Fro Small Sport Utilit  Diesel T
+2019 40266 Equinox FWD | 25 2.0 4 Automatic 9-spd Fro Small Sport Utilit SIDI  T
+2020 41504 Equinox AWD | 27 1.5 4 Automatic 6-spd All Small Sport Utilit SIDI  T
+2020 41505 Equinox AWD | 24 2.0 4 Automatic 9-spd All Small Sport Utilit SIDI  T
+2020 41499 Equinox FWD | 28 1.5 4 Automatic 6-spd Fro Small Sport Utilit SIDI  T
+2020 41500 Equinox FWD | 25 2.0 4 Automatic 9-spd Fro Small Sport Utilit SIDI  T
+2021 43397 Equinox AWD | 27 1.5 4 Automatic 6-spd All Small Sport Utilit SIDI  T
+2021 43200 Equinox FWD | 28 1.5 4 Automatic 6-spd Fro Small Sport Utilit SIDI  T
+2022 43989 Equinox AWD | 27 1.5 4 Automatic 6-spd All Small Sport Utilit SIDI  T
+2022 43985 Equinox FWD | 28 1.5 4 Automatic 6-spd Fro Small Sport Utilit SIDI  T
+2023 45827 Equinox AWD | 26 1.5 4 Automatic 6-spd All Small Sport Utilit SIDI  T
+2023 45823 Equinox FWD | 28 1.5 4 Automatic 6-spd Fro Small Sport Utilit SIDI  T
+2024 46597 Equinox AWD | 26 1.5 4 Automatic 6-spd All Small Sport Utilit SIDI  T
+2024 46591 Equinox FWD | 28 1.5 4 Automatic 6-spd Fro Small Sport Utilit SIDI  T
+2025 48089 Equinox AWD | 26 1.5 4 Automatic 8-spd All Small Sport Utilit SIDI  T
+2025 48061 Equinox FWD | 27 1.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  T
+===== ('Chevrolet', 'Trax')
+2016 36493 Trax | 29 1.4 4 Automatic (S6) Fro Small Sport Utilit   T
+2016 36769 Trax AWD | 27 1.4 4 Automatic (S6) All Small Sport Utilit   T
+2017 37946 Trax | 28 1.4 4 Automatic (S6) Fro Small Sport Utilit   T
+2017 37948 Trax AWD | 27 1.4 4 Automatic (S6) All Small Sport Utilit   T
+2018 39462 Trax | 28 1.4 4 Automatic (S6) Fro Small Sport Utilit   T
+2018 39000 Trax AWD | 27 1.4 4 Automatic (S6) All Small Sport Utilit   T
+2019 40739 Trax | 28 1.4 4 Automatic (S6) Fro Small Sport Utilit   T
+2019 40749 Trax AWD | 26 1.4 4 Automatic (S6) All Small Sport Utilit   T
+2020 41521 Trax AWD | 26 1.4 4 Automatic (S6) All Small Sport Utilit   T
+2020 41519 Trax FWD | 28 1.4 4 Automatic (S6) Fro Small Sport Utilit   T
+2021 42640 Trax AWD | 26 1.4 4 Automatic (S6) All Small Sport Utilit   T
+2021 43577 Trax AWD | 26 1.4 4 Automatic (S6) All Small Sport Utilit SIDI  T
+2021 42638 Trax FWD | 28 1.4 4 Automatic (S6) Fro Small Sport Utilit   T
+2021 43575 Trax FWD | 27 1.4 4 Automatic (S6) Fro Small Sport Utilit SIDI  T
+2022 43813 Trax AWD | 26 1.4 4 Automatic (S6) All Small Sport Utilit SIDI  T
+2022 43811 Trax FWD | 27 1.4 4 Automatic (S6) Fro Small Sport Utilit SIDI  T
+2024 46450 Trax | 30 1.2 3 Automatic 6-spd Fro Small Station Wago SIDI  T
+2025 47721 Trax | 30 1.2 3 Automatic 6-spd Fro Small Station Wago SIDI; FFV FFV T
+2025 47781 Trax | 29 1.2 3 Automatic 6-spd Fro Small Station Wago SIDI  T
+===== ('Chrysler', 'Pacifica')
+2017 37292 Pacifica | 22 3.6 6 Automatic 9-spd Fro Minivan - 2WD   
+2017 38542 Pacifica | 22 3.6 6 Automatic 9-spd Fro Minivan - 2WD Stop-Start  
+2018 39087 Pacifica | 22 3.6 6 Automatic 9-spd Fro Minivan - 2WD Stop-Start  
+2018 39266 Pacifica | 22 3.6 6 Automatic 9-spd Fro Minivan - 2WD   
+2019 40544 Pacifica | 22 3.6 6 Automatic 9-spd Fro Minivan - 2WD   
+2019 40545 Pacifica | 22 3.6 6 Automatic 9-spd Fro Minivan - 2WD Stop-Start  
+2020 41893 Pacifica | 22 3.6 6 Automatic 9-spd Fro Minivan - 2WD   
+2020 42986 Pacifica AWD | 20 3.6 6 Automatic 9-spd All Minivan - 4WD   
+2021 43417 Pacifica | 22 3.6 6 Automatic 9-spd Fro Minivan - 2WD   
+2021 43419 Pacifica AWD | 20 3.6 6 Automatic 9-spd All Minivan - 4WD   
+2022 44645 Pacifica | 22 3.6 6 Automatic 9-spd Fro Minivan - 2WD   
+2022 44647 Pacifica AWD | 20 3.6 6 Automatic 9-spd All Minivan - 4WD   
+2023 46372 Pacifica | 22 3.6 6 Automatic 9-spd Fro Minivan - 2WD   
+2023 46292 Pacifica AWD | 20 3.6 6 Automatic 9-spd All Minivan - 4WD   
+2024 47133 Pacifica | 22 3.6 6 Automatic 9-spd Fro Minivan - 2WD   
+2024 47253 Pacifica AWD | 20 3.6 6 Automatic 9-spd All Minivan - 4WD   
+2025 48252 Pacifica | 22 3.6 6 Automatic 9-spd Fro Minivan - 2WD   
+2025 48255 Pacifica AWD | 20 3.6 6 Automatic 9-spd All Minivan - 4WD   
+===== ('Honda', 'Accord')
+2016 36850 Accord | 27 2.4 4 Manual 6-spd Fro Midsize Cars SIDI  
+2016 36851 Accord | 30 2.4 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2016 36852 Accord | 29 2.4 4 Automatic (AV-S7) Fro Midsize Cars SIDI  
+2016 36847 Accord | 21 3.5 6 Manual 6-spd Fro Midsize Cars   
+2016 36848 Accord | 25 3.5 6 Automatic 6-spd Fro Midsize Cars   
+2016 36849 Accord | 24 3.5 6 Automatic (S6) Fro Midsize Cars   
+2017 37624 Accord | 26 2.4 4 Manual 6-spd Fro Midsize Cars SIDI  
+2017 37625 Accord | 30 2.4 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2017 37626 Accord | 29 2.4 4 Automatic (AV-S7) Fro Midsize Cars SIDI  
+2017 37621 Accord | 21 3.5 6 Manual 6-spd Fro Midsize Cars   
+2017 37622 Accord | 25 3.5 6 Automatic 6-spd Fro Midsize Cars   
+2017 37623 Accord | 24 3.5 6 Automatic (S6) Fro Midsize Cars   
+2017 37825 Accord Hybrid | 48 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars  Hybrid 
+2018 39594 Accord | 30 1.5 4 Manual 6-spd Fro Large Cars SIDI  T
+2018 39595 Accord | 33 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2018 39596 Accord | 31 1.5 4 Automatic (AV-S7) Fro Large Cars SIDI  T
+2018 39754 Accord | 26 2.0 4 Manual 6-spd Fro Large Cars SIDI  T
+2018 39755 Accord | 27 2.0 4 Automatic 10-spd Fro Large Cars SIDI  T
+2018 39751 Accord 2.0T Sport/Touring | 26 2.0 4 Automatic 10-spd Fro Midsize Cars SIDI  T
+2018 39918 Accord Hybrid | 47 2.0 4 Automatic (variable gear ratios) Fro Large Cars  Hybrid 
+2019 40889 Accord | 30 1.5 4 Manual 6-spd Fro Large Cars SIDI  T
+2019 40890 Accord | 33 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2019 40891 Accord | 31 1.5 4 Automatic (AV-S7) Fro Large Cars SIDI  T
+2019 40892 Accord | 26 2.0 4 Manual 6-spd Fro Large Cars SIDI  T
+2019 40893 Accord | 27 2.0 4 Automatic 10-spd Fro Large Cars SIDI  T
+2019 40874 Accord 2.0T Sport/Touring | 26 2.0 4 Automatic 10-spd Fro Midsize Cars SIDI  T
+2019 40943 Accord Hybrid | 48 2.0 4 Automatic (variable gear ratios) Fro Large Cars Hybrid Hybrid 
+2020 42069 Accord | 30 1.5 4 Manual 6-spd Fro Large Cars SIDI  T
+2020 42070 Accord | 33 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2020 42071 Accord | 31 1.5 4 Automatic (AV-S7) Fro Large Cars SIDI  T
+2020 42072 Accord | 26 2.0 4 Manual 6-spd Fro Large Cars SIDI  T
+2020 42073 Accord | 27 2.0 4 Automatic (S10) Fro Large Cars SIDI  T
+2020 42064 Accord 2.0T Sport/Touring | 26 2.0 4 Automatic (S10) Fro Midsize Cars SIDI  T
+2020 42135 Accord Hybrid | 48 2.0 4 Automatic (variable gear ratios) Fro Large Cars Hybrid Hybrid 
+2021 43361 Accord | 33 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2021 43364 Accord Hybrid | 48 2.0 4 Automatic (variable gear ratios) Fro Large Cars Hybrid Hybrid 
+2021 43365 Accord Hybrid Sport/Touring | 43 2.0 4 Automatic (variable gear ratios) Fro Large Cars Hybrid Hybrid 
+2021 43362 Accord Sport/Touring | 32 1.5 4 Automatic (AV-S7) Fro Large Cars SIDI  T
+2021 43363 Accord Sport/Touring | 26 2.0 4 Automatic (S10) Fro Large Cars SIDI  T
+2022 44565 Accord | 33 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2022 44568 Accord Hybrid | 47 2.0 4 Automatic (variable gear ratios) Fro Large Cars Hybrid Hybrid 
+2022 44569 Accord Hybrid Sport/Touring | 43 2.0 4 Automatic (variable gear ratios) Fro Large Cars Hybrid Hybrid 
+2022 44566 Accord Sport/Touring | 32 1.5 4 Automatic (AV-S7) Fro Large Cars SIDI  T
+2022 44567 Accord Sport/Touring | 26 2.0 4 Automatic (S10) Fro Large Cars SIDI  T
+2023 46363 Accord | 32 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2023 46364 Accord Hybrid | 48 2.0 4 Automatic (variable gear ratios) Fro Large Cars SIDI; Hybrid Hybrid 
+2023 46358 Accord Hybrid Sport/Touring | 44 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2024 47103 Accord | 32 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2024 47104 Accord Hybrid | 48 2.0 4 Automatic (variable gear ratios) Fro Large Cars SIDI; Hybrid Hybrid 
+2024 47073 Accord Hybrid Sport/Touring | 44 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2025 48504 Accord | 32 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2025 48505 Accord Hybrid | 48 2.0 4 Automatic (variable gear ratios) Fro Large Cars SIDI; Hybrid Hybrid 
+2025 48497 Accord Hybrid Sport/Touring | 44 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI; Hybrid Hybrid 
+===== ('Honda', 'CR-V')
+2016 36992 CR-V 2WD | 29 2.4 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  
+2016 37024 CR-V 4WD | 27 2.4 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI  
+2017 38453 CR-V AWD | 29 1.5 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI  T
+2017 38452 CR-V AWD | 27 2.4 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI  
+2017 38449 CR-V FWD | 30 1.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  T
+2017 38448 CR-V FWD | 28 2.4 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  
+2018 39629 CR-V AWD | 29 1.5 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI  T
+2018 39628 CR-V AWD | 27 2.4 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI  
+2018 39625 CR-V FWD | 30 1.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  T
+2018 39624 CR-V FWD | 28 2.4 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  
+2019 40858 CR-V AWD | 29 1.5 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI  T
+2019 40857 CR-V AWD | 27 2.4 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI  
+2019 40853 CR-V FWD | 30 1.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  T
+2019 40852 CR-V FWD | 28 2.4 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  
+2020 42299 CR-V AWD | 29 1.5 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI  T
+2020 42298 CR-V FWD | 30 1.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  T
+2020 42502 CR-V Hybrid AWD | 38 2.0 4 Automatic (variable gear ratios) All Small Sport Utilit Hybrid Hybrid 
+2021 43475 CR-V AWD | 29 1.5 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI  T
+2021 43472 CR-V FWD | 30 1.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  T
+2021 43476 CR-V Hybrid AWD | 38 2.0 4 Automatic (variable gear ratios) All Small Sport Utilit Hybrid Hybrid 
+2022 44434 CR-V AWD | 29 1.5 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI  T
+2022 44432 CR-V FWD | 30 1.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  T
+2022 44435 CR-V Hybrid AWD | 38 2.0 4 Automatic (variable gear ratios) All Small Sport Utilit Hybrid Hybrid 
+2023 45952 CR-V AWD | 29 1.5 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI  T
+2023 45950 CR-V FWD | 30 1.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  T
+2023 46071 CR-V Hybrid AWD | 37 2.0 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI; Hybrid Hybrid 
+2023 46064 CR-V Hybrid FWD | 40 2.0 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI; Hybrid Hybrid 
+2024 46715 CR-V AWD | 29 1.5 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI  T
+2024 46716 CR-V AWD | 37 2.0 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI; Hybrid Hybrid 
+2024 46693 CR-V FWD | 30 1.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  T
+2024 46694 CR-V FWD | 40 2.0 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI; Hybrid Hybrid 
+2025 47956 CR-V AWD | 28 1.5 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI  T
+2025 47957 CR-V AWD | 37 2.0 4 Automatic (variable gear ratios) All Small Sport Utilit SIDI; Hybrid Hybrid 
+2025 47949 CR-V FWD | 30 1.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI  T
+2025 47950 CR-V FWD | 40 2.0 4 Automatic (variable gear ratios) Fro Small Sport Utilit SIDI; Hybrid Hybrid 
+2025 50270 CR-V e-FCEV | 39   Automatic (A1) Fro Small Sport Utilit  eFCV 
+===== ('Honda', 'Civic')
+2016 37284 Civic 2Dr | 35 1.5 4 Automatic (variable gear ratios) Fro Compact Cars SIDI  T
+2016 37285 Civic 2Dr | 30 2.0 4 Manual 6-spd Fro Compact Cars   
+2016 37286 Civic 2Dr | 34 2.0 4 Automatic (variable gear ratios) Fro Compact Cars   
+2016 37075 Civic 4Dr | 35 1.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  T
+2016 37076 Civic 4Dr | 31 2.0 4 Manual 6-spd Fro Midsize Cars   
+2016 37077 Civic 4Dr | 34 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2017 38238 Civic 2Dr | 35 1.5 4 Manual 6-spd Fro Compact Cars SIDI  T
+2017 38239 Civic 2Dr | 35 1.5 4 Automatic (variable gear ratios) Fro Compact Cars SIDI  T
+2017 38236 Civic 2Dr | 32 2.0 4 Manual 6-spd Fro Compact Cars   
+2017 38237 Civic 2Dr | 34 2.0 4 Automatic (variable gear ratios) Fro Compact Cars   
+2017 38248 Civic 4Dr | 35 1.5 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2017 38249 Civic 4Dr | 36 1.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  T
+2017 38246 Civic 4Dr | 32 2.0 4 Manual 6-spd Fro Midsize Cars   
+2017 38247 Civic 4Dr | 34 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2017 38255 Civic 5Dr | 33 1.5 4 Manual 6-spd Fro Large Cars SIDI  T
+2017 38256 Civic 5Dr | 34 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2017 38696 Civic 5Dr - Type R | 25 2.0 4 Manual 6-spd Fro Large Cars SIDI  T
+2017 38257 Civic 5Dr Sport | 32 1.5 4 Automatic (AV-S7) Fro Large Cars SIDI  T
+2017 38258 Civic 5Dr Sport | 33 1.5 4 Manual 6-spd Fro Large Cars SIDI  T
+2017 38771 Civic Si 2Dr | 32 1.5 4 Manual 6-spd Fro Compact Cars SIDI  T
+2017 38772 Civic Si 4Dr | 32 1.5 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2018 39560 Civic 2Dr | 35 1.5 4 Manual 6-spd Fro Compact Cars SIDI  T
+2018 39561 Civic 2Dr | 35 1.5 4 Automatic (variable gear ratios) Fro Compact Cars SIDI  T
+2018 39558 Civic 2Dr | 32 2.0 4 Manual 6-spd Fro Compact Cars   
+2018 39559 Civic 2Dr | 34 2.0 4 Automatic (variable gear ratios) Fro Compact Cars   
+2018 39567 Civic 4Dr | 35 1.5 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2018 39568 Civic 4Dr | 36 1.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  T
+2018 39565 Civic 4Dr | 32 2.0 4 Manual 6-spd Fro Midsize Cars   
+2018 39566 Civic 4Dr | 34 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2018 39348 Civic 5Dr | 33 1.5 4 Manual 6-spd Fro Large Cars SIDI  T
+2018 39350 Civic 5Dr | 34 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2018 39576 Civic 5Dr - Type R | 25 2.0 4 Manual 6-spd Fro Large Cars SIDI  T
+2018 39349 Civic 5Dr Sport | 33 1.5 4 Manual 6-spd Fro Large Cars SIDI  T
+2018 39351 Civic 5Dr Sport | 32 1.5 4 Automatic (AV-S7) Fro Large Cars SIDI  T
+2018 39562 Civic Si 2Dr | 32 1.5 4 Manual 6-spd Fro Compact Cars SIDI  T
+2018 39569 Civic Si 4Dr | 32 1.5 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2019 40836 Civic 2Dr | 32 1.5 4 Manual 6-spd Fro Compact Cars SIDI  T
+2019 40837 Civic 2Dr | 33 1.5 4 Automatic (AV-S7) Fro Compact Cars SIDI  T
+2019 40838 Civic 2Dr | 35 1.5 4 Automatic (variable gear ratios) Fro Compact Cars SIDI  T
+2019 40839 Civic 2Dr | 29 2.0 4 Manual 6-spd Fro Compact Cars   
+2019 40840 Civic 2Dr | 32 2.0 4 Automatic (AV-S7) Fro Compact Cars   
+2019 40841 Civic 2Dr | 33 2.0 4 Automatic (variable gear ratios) Fro Compact Cars   
+2019 40843 Civic 4Dr | 32 1.5 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2019 40844 Civic 4Dr | 33 1.5 4 Automatic (AV-S7) Fro Midsize Cars SIDI  T
+2019 40845 Civic 4Dr | 36 1.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  T
+2019 40846 Civic 4Dr | 29 2.0 4 Manual 6-spd Fro Midsize Cars   
+2019 40847 Civic 4Dr | 32 2.0 4 Automatic (AV-S7) Fro Midsize Cars   
+2019 40848 Civic 4Dr | 33 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2019 41094 Civic 5Dr | 33 1.5 4 Manual 6-spd Fro Large Cars SIDI  T
+2019 41095 Civic 5Dr | 34 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2019 41096 Civic 5Dr | 32 1.5 4 Automatic (AV-S7) Fro Large Cars SIDI  T
+2019 41097 Civic 5Dr | 25 2.0 4 Manual 6-spd Fro Large Cars SIDI  T
+2020 41884 Civic 2Dr | 30 1.5 4 Manual 6-spd Fro Compact Cars SIDI  T
+2020 42140 Civic 2Dr | 33 1.5 4 Automatic (AV-S7) Fro Compact Cars SIDI  T
+2020 42141 Civic 2Dr | 35 1.5 4 Automatic (variable gear ratios) Fro Compact Cars SIDI  T
+2020 42142 Civic 2Dr | 29 2.0 4 Manual 6-spd Fro Compact Cars   
+2020 42143 Civic 2Dr | 32 2.0 4 Automatic (AV-S7) Fro Compact Cars   
+2020 42144 Civic 2Dr | 33 2.0 4 Automatic (variable gear ratios) Fro Compact Cars   
+2020 41889 Civic 4Dr | 30 1.5 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2020 42149 Civic 4Dr | 33 1.5 4 Automatic (AV-S7) Fro Midsize Cars SIDI  T
+2020 42150 Civic 4Dr | 36 1.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  T
+2020 42151 Civic 4Dr | 29 2.0 4 Manual 6-spd Fro Midsize Cars   
+2020 42152 Civic 4Dr | 32 2.0 4 Automatic (AV-S7) Fro Midsize Cars   
+2020 42153 Civic 4Dr | 33 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2020 41747 Civic 5Dr | 32 1.5 4 Manual 6-spd Fro Large Cars SIDI  T
+2020 41748 Civic 5Dr | 34 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2020 41749 Civic 5Dr | 32 1.5 4 Automatic (AV-S7) Fro Large Cars SIDI  T
+2020 42501 Civic 5Dr | 25 2.0 4 Manual 6-spd Fro Large Cars SIDI  T
+2021 43355 Civic 4Dr | 33 1.5 4 Automatic (AV-S7) Fro Midsize Cars SIDI  T
+2021 43356 Civic 4Dr | 36 1.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  T
+2021 43357 Civic 4Dr | 32 2.0 4 Automatic (AV-S7) Fro Midsize Cars   
+2021 43358 Civic 4Dr | 33 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2021 43055 Civic 5Dr | 32 1.5 4 Manual 6-spd Fro Large Cars SIDI  T
+2021 43056 Civic 5Dr | 34 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2021 43057 Civic 5Dr | 32 1.5 4 Automatic (AV-S7) Fro Large Cars SIDI  T
+2021 43643 Civic 5Dr | 25 2.0 4 Manual 6-spd Fro Large Cars SIDI  T
+2022 44131 Civic 4Dr | 36 1.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  T
+2022 44132 Civic 4Dr | 34 1.5 4 Automatic (AV-S7) Fro Midsize Cars SIDI  T
+2022 44846 Civic 4Dr | 31 1.5 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2022 44133 Civic 4Dr | 35 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2022 44134 Civic 4Dr | 33 2.0 4 Automatic (AV-S7) Fro Midsize Cars   
+2022 44545 Civic 5Dr | 35 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2022 44546 Civic 5Dr | 33 1.5 4 Automatic (AV-S7) Fro Large Cars SIDI  T
+2022 44547 Civic 5Dr | 31 1.5 4 Manual 6-spd Fro Large Cars SIDI  T
+2022 44548 Civic 5Dr | 33 2.0 4 Automatic (variable gear ratios) Fro Large Cars   
+2022 44549 Civic 5Dr | 32 2.0 4 Automatic (AV-S7) Fro Large Cars   
+2022 44550 Civic 5Dr | 29 2.0 4 Manual 6-spd Fro Large Cars   
+2023 46051 Civic 4Dr | 36 1.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  T
+2023 46052 Civic 4Dr | 34 1.5 4 Automatic (AV-S7) Fro Midsize Cars SIDI  T
+2023 46053 Civic 4Dr | 31 1.5 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2023 46054 Civic 4Dr | 33 2.0 4 Automatic (AV-S7) Fro Midsize Cars   
+2023 46506 Civic 4Dr | 35 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2023 46137 Civic 5Dr | 35 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2023 46138 Civic 5Dr | 33 1.5 4 Automatic (AV-S7) Fro Large Cars SIDI  T
+2023 46139 Civic 5Dr | 31 1.5 4 Manual 6-spd Fro Large Cars SIDI  T
+2023 46140 Civic 5Dr | 32 2.0 4 Automatic (AV-S7) Fro Large Cars   
+2023 46141 Civic 5Dr | 29 2.0 4 Manual 6-spd Fro Large Cars   
+2023 46142 Civic 5Dr | 24 2.0 4 Manual 6-spd Fro Large Cars SIDI  T
+2023 46509 Civic 5Dr | 33 2.0 4 Automatic (variable gear ratios) Fro Large Cars   
+2024 47068 Civic 4Dr | 36 1.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  T
+2024 47069 Civic 4Dr | 34 1.5 4 Automatic (AV-S7) Fro Midsize Cars SIDI  T
+2024 47070 Civic 4Dr | 31 1.5 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2024 47071 Civic 4Dr | 35 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2024 47072 Civic 4Dr | 33 2.0 4 Automatic (AV-S7) Fro Midsize Cars   
+2024 47097 Civic 5Dr | 35 1.5 4 Automatic (variable gear ratios) Fro Large Cars SIDI  T
+2024 47098 Civic 5Dr | 33 1.5 4 Automatic (AV-S7) Fro Large Cars SIDI  T
+2024 47099 Civic 5Dr | 31 1.5 4 Manual 6-spd Fro Large Cars SIDI  T
+2024 47100 Civic 5Dr | 33 2.0 4 Automatic (variable gear ratios) Fro Large Cars   
+2024 47101 Civic 5Dr | 32 2.0 4 Automatic (AV-S7) Fro Large Cars   
+2024 47102 Civic 5Dr | 29 2.0 4 Manual 6-spd Fro Large Cars   
+2024 47582 Civic 5Dr | 24 2.0 4 Manual 6-spd Fro Large Cars SIDI  T
+2025 48178 Civic 4Dr | 31 1.5 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2025 48016 Civic 4Dr | 36 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2025 48017 Civic 4Dr | 34 2.0 4 Automatic (AV-S7) Fro Midsize Cars SIDI  
+2025 48018 Civic 4Dr | 49 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2025 48042 Civic 5Dr | 24 2.0 4 Manual 6-spd Fro Large Cars SIDI  T
+2025 48502 Civic 5Dr | 34 2.0 4 Automatic (AV-S7) Fro Large Cars SIDI  
+2025 48503 Civic 5Dr | 48 2.0 4 Automatic (variable gear ratios) Fro Large Cars SIDI; Hybrid Hybrid 
+===== ('Honda', 'HR-V')
+2016 35998 HR-V 2WD | 28 1.8 4 Manual 6-spd Fro Small Sport Utilit   
+2016 35999 HR-V 2WD | 31 1.8 4 Automatic (variable gear ratios) Fro Small Sport Utilit   
+2016 36000 HR-V 2WD | 31 1.8 4 Automatic (AV-S7) Fro Small Sport Utilit   
+2016 36001 HR-V 4WD | 29 1.8 4 Automatic (variable gear ratios) All Small Sport Utilit   
+2016 36002 HR-V 4WD | 29 1.8 4 Automatic (AV-S7) All Small Sport Utilit   
+2017 38161 HR-V AWD | 29 1.8 4 Automatic (variable gear ratios) All Small Station Wago   
+2017 38162 HR-V AWD | 29 1.8 4 Automatic (AV-S7) All Small Station Wago   
+2017 38158 HR-V FWD | 28 1.8 4 Manual 6-spd Fro Small Station Wago   
+2017 38159 HR-V FWD | 31 1.8 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2017 38160 HR-V FWD | 31 1.8 4 Automatic (AV-S7) Fro Small Station Wago   
+2018 39309 HR-V AWD | 29 1.8 4 Automatic (variable gear ratios) All Small Station Wago   
+2018 39310 HR-V AWD | 29 1.8 4 Automatic (AV-S7) All Small Station Wago   
+2018 39306 HR-V FWD | 28 1.8 4 Manual 6-spd Fro Small Station Wago   
+2018 39307 HR-V FWD | 31 1.8 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2018 39308 HR-V FWD | 31 1.8 4 Automatic (AV-S7) Fro Small Station Wago   
+2019 40422 HR-V AWD | 29 1.8 4 Automatic (variable gear ratios) 4-W Small Station Wago   
+2019 40423 HR-V AWD | 28 1.8 4 Automatic (AV-S7) 4-W Small Station Wago   
+2019 40420 HR-V FWD | 30 1.8 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2019 40421 HR-V FWD | 30 1.8 4 Automatic (AV-S7) Fro Small Station Wago   
+2020 42203 HR-V AWD | 29 1.8 4 Automatic (variable gear ratios) 4-W Small Station Wago   
+2020 42204 HR-V AWD | 28 1.8 4 Automatic (AV-S7) 4-W Small Station Wago   
+2020 42201 HR-V FWD | 30 1.8 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2020 42202 HR-V FWD | 30 1.8 4 Automatic (AV-S7) Fro Small Station Wago   
+2021 43313 HR-V AWD | 29 1.8 4 Automatic (variable gear ratios) All Small Station Wago   
+2021 43314 HR-V AWD | 28 1.8 4 Automatic (AV-S7) All Small Station Wago   
+2021 43311 HR-V FWD | 30 1.8 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2021 43312 HR-V FWD | 30 1.8 4 Automatic (AV-S7) Fro Small Station Wago   
+2022 44250 HR-V AWD | 29 1.8 4 Automatic (variable gear ratios) All Small Station Wago   
+2022 44251 HR-V AWD | 28 1.8 4 Automatic (AV-S7) All Small Station Wago   
+2022 44252 HR-V FWD | 30 1.8 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2022 44253 HR-V FWD | 30 1.8 4 Automatic (AV-S7) Fro Small Station Wago   
+2023 45362 HR-V AWD | 27 2.0 4 Automatic (variable gear ratios) All Small Station Wago   
+2023 45363 HR-V FWD | 28 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2024 46587 HR-V AWD | 27 2.0 4 Automatic (variable gear ratios) All Small Station Wago   
+2024 46588 HR-V FWD | 28 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2025 47782 HR-V AWD | 27 2.0 4 Automatic (variable gear ratios) All Small Station Wago   
+2025 47783 HR-V FWD | 28 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+===== ('Honda', 'Odyssey')
+2016 36767 Odyssey | 22 3.5 6 Automatic 6-spd Fro Minivan - 2WD   
+2017 38509 Odyssey | 22 3.5 6 Automatic 6-spd Fro Minivan - 2WD   
+2018 38764 Odyssey | 22 3.5 6 Automatic (S9) Fro Minivan - 2WD SIDI  
+2018 38765 Odyssey | 22 3.5 6 Automatic (S10) Fro Minivan - 2WD SIDI  
+2019 40064 Odyssey | 22 3.5 6 Automatic (S10) Fro Minivan - 2WD SIDI  
+2019 40065 Odyssey | 22 3.5 6 Automatic (S9) Fro Minivan - 2WD SIDI  
+2020 41895 Odyssey | 22 3.5 6 Automatic 10-spd Fro Minivan - 2WD SIDI  
+2021 42848 Odyssey | 22 3.5 6 Automatic (S10) Fro Minivan - 2WD SIDI  
+2022 43697 Odyssey | 22 3.5 6 Automatic (S10) Fro Minivan - 2WD SIDI  
+2023 45203 Odyssey | 22 3.5 6 Automatic (S10) Fro Minivan - 2WD SIDI  
+2024 46860 Odyssey | 22 3.5 6 Automatic (S10) Fro Minivan - 2WD SIDI  
+2025 48254 Odyssey | 22 3.5 6 Automatic (S10) Fro Minivan - 2WD SIDI  
+===== ('Hyundai', 'Elantra')
+2016 36096 Elantra | 31 1.8 4 Automatic (S6) Fro Midsize Cars   
+2016 36097 Elantra | 30 1.8 4 Manual 6-spd Fro Midsize Cars   
+2016 36098 Elantra | 28 2.0 4 Automatic (S6) Fro Midsize Cars SIDI  
+2016 36099 Elantra | 28 2.0 4 Manual 6-spd Fro Midsize Cars SIDI  
+2016 36022 Elantra GT | 27 2.0 4 Manual 6-spd Fro Midsize Cars SIDI  
+2016 36036 Elantra GT | 27 2.0 4 Automatic (S6) Fro Midsize Cars SIDI  
+2016 36095 Elantra Limited | 30 1.8 4 Automatic (S6) Fro Midsize Cars   
+2017 37384 Elantra | 35 1.4 4 Automatic (AM7) Fro Midsize Cars SIDI  T
+2017 38177 Elantra | 29 1.6 4 Automatic (AM7) Fro Midsize Cars SIDI  T
+2017 38178 Elantra | 25 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2017 37226 Elantra | 32 2.0 4 Automatic (S6) Fro Midsize Cars   
+2017 37227 Elantra | 29 2.0 4 Manual 6-spd Fro Midsize Cars   
+2017 37340 Elantra GT | 27 2.0 4 Manual 6-spd Fro Midsize Cars SIDI  
+2017 37353 Elantra GT | 27 2.0 4 Automatic (S6) Fro Midsize Cars SIDI  
+2017 37225 Elantra SE | 33 2.0 4 Automatic (S6) Fro Midsize Cars   
+2018 38926 Elantra | 35 1.4 4 Automatic (AM7) Fro Midsize Cars SIDI  T
+2018 38924 Elantra | 29 1.6 4 Automatic (AM7) Fro Midsize Cars SIDI  T
+2018 38925 Elantra | 25 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2018 38680 Elantra | 32 2.0 4 Automatic (S6) Fro Midsize Cars   
+2018 38681 Elantra | 29 2.0 4 Manual 6-spd Fro Midsize Cars   
+2018 38885 Elantra GT | 28 1.6 4 Automatic (AM7) Fro Large Cars SIDI  T
+2018 38886 Elantra GT | 25 1.6 4 Manual 6-spd Fro Large Cars SIDI  T
+2018 38791 Elantra GT | 27 2.0 4 Automatic (S6) Fro Large Cars SIDI  
+2018 38792 Elantra GT | 26 2.0 4 Manual 6-spd Fro Large Cars SIDI  
+2018 38682 Elantra SE | 33 2.0 4 Automatic (S6) Fro Midsize Cars   
+2019 40706 Elantra | 35 1.4 4 Automatic (AM7) Fro Midsize Cars SIDI  T
+2019 41047 Elantra | 29 1.6 4 Automatic (AM7) Fro Midsize Cars SIDI  T
+2019 41048 Elantra | 25 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2019 40371 Elantra | 32 2.0 4 Automatic (S6) Fro Midsize Cars   
+2019 40372 Elantra | 29 2.0 4 Manual 6-spd Fro Midsize Cars   
+2019 40895 Elantra GT | 28 1.6 4 Automatic (AM7) Fro Large Cars SIDI  T
+2019 40896 Elantra GT | 26 1.6 4 Manual 6-spd Fro Large Cars SIDI  T
+2019 40894 Elantra GT | 27 2.0 4 Automatic (S6) Fro Large Cars SIDI  
+2019 40370 Elantra SE | 33 2.0 4 Automatic (S6) Fro Midsize Cars   
+2020 41406 Elantra | 36 1.4 4 Automatic (AM7) Fro Midsize Cars SIDI  T
+2020 41454 Elantra | 29 1.6 4 Automatic (AM7) Fro Midsize Cars SIDI  T
+2020 41298 Elantra | 34 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2020 41436 Elantra | 30 2.0 4 Manual 6-spd Fro Midsize Cars   
+2020 41560 Elantra GT | 28 1.6 4 Automatic (AM-S7) Fro Large Cars SIDI  T
+2020 41561 Elantra GT | 26 1.6 4 Manual 6-spd Fro Large Cars SIDI  T
+2020 41559 Elantra GT | 27 2.0 4 Automatic (S6) Fro Large Cars SIDI  
+2020 41299 Elantra SE | 35 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2021 43446 Elantra | 31 1.6 4 Automatic (AM-S7) Fro Midsize Cars SIDI  T
+2021 43447 Elantra | 28 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2021 43046 Elantra | 35 2.0 4 Automatic (AV-S1) Fro Midsize Cars   
+2021 43047 Elantra | 37 2.0 4 Automatic (AV-S1) Fro Midsize Cars Stop-Start  
+2021 43612 Elantra Hybrid | 50 1.6 4 Automatic (AM-S6) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2021 43613 Elantra Hybrid Blue | 54 1.6 4 Automatic (AM-S6) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2022 43971 Elantra | 31 1.6 4 Automatic (AM-S7) Fro Midsize Cars SIDI  T
+2022 43972 Elantra | 28 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2022 43969 Elantra | 35 2.0 4 Automatic (AV-S1) Fro Midsize Cars   
+2022 43970 Elantra | 37 2.0 4 Automatic (AV-S1) Fro Midsize Cars Stop-Start  
+2022 44057 Elantra Hybrid | 50 1.6 4 Automatic (AM-S6) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2022 44058 Elantra Hybrid Blue | 54 1.6 4 Automatic (AM-S6) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2022 44470 Elantra N | 23 2.0 4 Automatic (AM-S8) Fro Midsize Cars SIDI  T
+2022 44471 Elantra N | 25 2.0 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2023 45296 Elantra | 31 1.6 4 Automatic (AM-S7) Fro Midsize Cars SIDI  T
+2023 45294 Elantra | 34 2.0 4 Automatic (AV-S1) Fro Midsize Cars   
+2023 45295 Elantra | 37 2.0 4 Automatic (AV-S1) Fro Midsize Cars Stop-Start  
+2023 45297 Elantra Hybrid | 50 1.6 4 Automatic (AM-S6) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2023 45298 Elantra Hybrid Blue | 54 1.6 4 Automatic (AM-S6) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2023 45933 Elantra N | 23 2.0 4 Automatic (AM-S8) Fro Midsize Cars SIDI  T
+2023 45934 Elantra N | 25 2.0 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2024 47570 Elantra | 31 1.6 4 Automatic (AM-S7) Fro Midsize Cars SIDI  T
+2024 47074 Elantra | 34 2.0 4 Automatic (AV-S1) Fro Midsize Cars   
+2024 47075 Elantra | 36 2.0 4 Automatic (AV-S1) Fro Midsize Cars   
+2024 47349 Elantra Hybrid | 50 1.6 4 Automatic (AM-S6) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2024 47350 Elantra Hybrid Blue | 54 1.6 4 Automatic (AM-S6) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2024 47571 Elantra N | 23 2.0 4 Automatic (AM-S8) Fro Midsize Cars SIDI  T
+2024 47572 Elantra N | 24 2.0 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2025 48021 Elantra | 31 1.6 4 Automatic (AM-S7) Fro Midsize Cars SIDI  T
+2025 48019 Elantra | 34 2.0 4 Automatic (AV-S1) Fro Midsize Cars   
+2025 48020 Elantra | 36 2.0 4 Automatic (AV-S1) Fro Midsize Cars with Stop-Start  
+2025 48022 Elantra Hybrid | 50 1.6 4 Automatic (AM-S6) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2025 48023 Elantra Hybrid Blue | 54 1.6 4 Automatic (AM-S6) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2025 48024 Elantra N | 23 2.0 4 Automatic (AM-S8) Fro Midsize Cars SIDI  T
+2025 48025 Elantra N | 24 2.0 4 Manual 6-spd Fro Midsize Cars SIDI  T
+===== ('Hyundai', 'Kona')
+2018 39826 Kona AWD | 27 1.6 4 Automatic (AM7) All Small Sport Utilit SIDI  T
+2018 39827 Kona AWD | 27 2.0 4 Automatic (S6) All Small Sport Utilit SIDI  
+2018 39823 Kona FWD | 30 1.6 4 Automatic (AM7) Fro Small Sport Utilit SIDI  T
+2018 39824 Kona FWD | 30 2.0 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2019 40286 Kona AWD | 27 1.6 4 Automatic (AM7) All Small Sport Utilit SIDI  T
+2019 40432 Kona AWD | 27 2.0 4 Automatic (S6) All Small Sport Utilit SIDI  
+2019 40271 Kona FWD | 30 1.6 4 Automatic (AM7) Fro Small Sport Utilit SIDI  T
+2019 40431 Kona FWD | 30 2.0 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2020 41412 Kona AWD | 27 1.6 4 Automatic (AM7) All Small Sport Utilit SIDI  T
+2020 41422 Kona AWD | 28 2.0 4 Automatic (S6) All Small Sport Utilit SIDI  
+2020 41420 Kona FWD | 30 1.6 4 Automatic (AM7) Fro Small Sport Utilit SIDI  T
+2020 41421 Kona FWD | 30 2.0 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2021 42601 Kona AWD | 27 1.6 4 Automatic (AM7) All Small Sport Utilit SIDI  T
+2021 42602 Kona AWD | 27 2.0 4 Automatic (S6) All Small Sport Utilit   
+2021 42593 Kona FWD | 30 1.6 4 Automatic (AM7) Fro Small Sport Utilit SIDI  T
+2021 42594 Kona FWD | 30 2.0 4 Automatic (S6) Fro Small Sport Utilit   
+2022 43765 Kona AWD | 29 1.6 4 Automatic (AM-S7) All Small Sport Utilit   T
+2022 43766 Kona AWD | 30 2.0 4 Automatic (AV-S1) All Small Sport Utilit   
+2022 43763 Kona FWD | 32 1.6 4 Automatic (AM-S7) Fro Small Sport Utilit   T
+2022 43764 Kona FWD | 32 2.0 4 Automatic (AV-S1) Fro Small Sport Utilit   
+2022 44586 Kona N | 23 2.0 4 Automatic (AM-S8) Fro Small Sport Utilit SIDI  T
+2023 45324 Kona AWD | 29 1.6 4 Automatic (AM-S7) All Small Sport Utilit SIDI  T
+2023 45325 Kona AWD | 30 2.0 4 Automatic (AV-S1) All Small Sport Utilit   
+2023 45375 Kona FWD | 32 1.6 4 Automatic (AM-S7) Fro Small Sport Utilit SIDI  T
+2023 45323 Kona FWD | 32 2.0 4 Automatic (AV-S1) Fro Small Sport Utilit   
+2023 45536 Kona N | 23 2.0 4 Automatic (AM-S8) Fro Small Sport Utilit SIDI  T
+2024 46718 Kona AWD | 26 1.6 4 Automatic (S8) All Small Sport Utilit SIDI  T
+2024 46883 Kona AWD | 27 2.0 4 Automatic (AV-S1) All Small Sport Utilit   
+2024 46884 Kona AWD | 28 2.0 4 Automatic (AV-S1) All Small Sport Utilit Stop-Start  
+2024 46696 Kona FWD | 28 1.6 4 Automatic (S8) Fro Small Sport Utilit SIDI  T
+2024 46863 Kona FWD | 31 2.0 4 Automatic (AV-S1) Fro Small Sport Utilit   
+2024 46865 Kona FWD | 31 2.0 4 Automatic (AV-S1) Fro Small Sport Utilit Stop-Start  
+2025 48093 Kona AWD | 26 1.6 4 Automatic (S8) All Small Sport Utilit SIDI  T
+2025 47959 Kona AWD | 27 2.0 4 Automatic (AV-S1) All Small Sport Utilit   
+2025 47960 Kona AWD | 28 2.0 4 Automatic (AV-S1) All Small Sport Utilit with Stop-Start  
+2025 48064 Kona FWD | 28 1.6 4 Automatic (S8) Fro Small Sport Utilit SIDI  T
+2025 47952 Kona FWD | 31 2.0 4 Automatic (AV-S1) Fro Small Sport Utilit   
+2025 47953 Kona FWD | 31 2.0 4 Automatic (AV-S1) Fro Small Sport Utilit with Stop-Start  
+===== ('Hyundai', 'Sonata')
+2016 36479 Sonata | 31 1.6 4 Automatic (AM7) Fro Large Cars SIDI  T
+2016 36475 Sonata | 26 2.0 4 Automatic (S6) Fro Large Cars SIDI  T
+2016 36477 Sonata | 29 2.4 4 Automatic (S6) Fro Large Cars SIDI  
+2016 36100 Sonata Hybrid | 40 2.0 4 Automatic (AM6) Fro Midsize Cars SIDI Hybrid 
+2016 36101 Sonata Hybrid SE | 41 2.0 4 Automatic (AM6) Fro Midsize Cars SIDI Hybrid 
+2016 36476 Sonata Limited | 24 2.0 4 Automatic (S6) Fro Large Cars SIDI  T
+2016 36478 Sonata Sport Limited | 28 2.4 4 Automatic (S6) Fro Large Cars SIDI  
+2017 37452 Sonata | 31 1.6 4 Automatic (AM7) Fro Large Cars SIDI  T
+2017 37462 Sonata | 26 2.0 4 Automatic (S6) Fro Large Cars SIDI  T
+2017 37432 Sonata | 29 2.4 4 Automatic (S6) Fro Large Cars SIDI  
+2017 37532 Sonata Hybrid | 40 2.0 4 Automatic (AM6) Fro Midsize Cars SIDI Hybrid 
+2017 37531 Sonata Hybrid SE | 42 2.0 4 Automatic (AM6) Fro Midsize Cars SIDI Hybrid 
+2017 37431 Sonata Limited | 24 2.0 4 Automatic (S6) Fro Large Cars SIDI  T
+2017 37433 Sonata Sport Limited | 28 2.4 4 Automatic (S6) Fro Large Cars SIDI  
+2018 39063 Sonata | 31 1.6 4 Automatic (AM7) Fro Large Cars SIDI  T
+2018 38719 Sonata | 26 2.0 4 Automatic (S8) Fro Large Cars SIDI  T
+2018 38663 Sonata | 28 2.4 4 Automatic (S6) Fro Large Cars SIDI  
+2018 39898 Sonata Hybrid | 41 2.0 4 Automatic (AM6) Fro Midsize Cars SIDI Hybrid 
+2018 39899 Sonata Hybrid SE | 42 2.0 4 Automatic (AM6) Fro Midsize Cars SIDI Hybrid 
+2018 38664 Sonata SE | 29 2.4 4 Automatic (S6) Fro Large Cars SIDI  
+2019 40534 Sonata | 31 1.6 4 Automatic (AM7) Fro Large Cars SIDI  T
+2019 40533 Sonata | 26 2.0 4 Automatic (S8) Fro Large Cars SIDI  T
+2019 40531 Sonata | 28 2.4 4 Automatic (S6) Fro Large Cars SIDI  
+2019 41049 Sonata Hybrid | 41 2.0 4 Automatic (AM6) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2019 41050 Sonata Hybrid SE | 42 2.0 4 Automatic (AM6) Fro Midsize Cars SIDI; Hybrid Hybrid 
+2019 40532 Sonata SE | 29 2.4 4 Automatic (S6) Fro Large Cars SIDI  
+2020 42246 Sonata | 31 1.6 4 Automatic (S8) Fro Large Cars SIDI  T
+2020 42244 Sonata | 31 2.5 4 Automatic (S8) Fro Large Cars SIDI & PFI  
+2020 42245 Sonata | 32 2.5 4 Automatic (S8) Fro Large Cars SIDI & PFI; Stop-Start  
+2020 42475 Sonata Hybrid | 47 2.0 4 Automatic (AM-S6) Fro Large Cars SIDI; Hybrid Hybrid 
+2020 42476 Sonata Hybrid Blue | 52 2.0 4 Automatic (AM-S6) Fro Large Cars SIDI; Hybrid Hybrid 
+2021 42790 Sonata | 30 1.6 4 Automatic (S8) Fro Large Cars SIDI  T
+2021 42796 Sonata | 31 2.5 4 Automatic (S8) Fro Large Cars SIDI & PFI  
+2021 42797 Sonata | 32 2.5 4 Automatic (S8) Fro Large Cars SIDI & PFI; Stop-Start  
+2021 43456 Sonata | 27 2.5 4 Automatic (AM-S8) Fro Large Cars SIDI & PFI  T
+2021 42788 Sonata Hybrid | 47 2.0 4 Automatic (AM-S6) Fro Large Cars SIDI; Hybrid Hybrid 
+2021 42789 Sonata Hybrid Blue | 52 2.0 4 Automatic (AM-S6) Fro Large Cars SIDI; Hybrid Hybrid 
+2022 43975 Sonata | 31 1.6 4 Automatic (S8) Fro Large Cars SIDI  T
+2022 43976 Sonata | 31 2.5 4 Automatic (S8) Fro Large Cars SIDI & PFI  
+2022 43977 Sonata | 32 2.5 4 Automatic (S8) Fro Large Cars SIDI & PFI; Stop-Start  
+2022 43978 Sonata | 27 2.5 4 Automatic (AM-S8) Fro Large Cars SIDI & PFI  T
+2022 43956 Sonata Hybrid | 47 2.0 4 Automatic (AM-S6) Fro Large Cars SIDI; Hybrid Hybrid 
+2022 43957 Sonata Hybrid Blue | 52 2.0 4 Automatic (AM-S6) Fro Large Cars SIDI; Hybrid Hybrid 
+2023 45418 Sonata | 31 1.6 4 Automatic (S8) Fro Large Cars SIDI  T
+2023 45419 Sonata | 31 2.5 4 Automatic (S8) Fro Large Cars SIDI & PFI  
+2023 45420 Sonata | 32 2.5 4 Automatic (S8) Fro Large Cars SIDI & PFI; Stop-Start  
+2023 45439 Sonata | 27 2.5 4 Automatic (AM-S8) Fro Large Cars SIDI & PFI  T
+2023 45531 Sonata Hybrid | 47 2.0 4 Automatic (AM-S6) Fro Large Cars SIDI; Hybrid Hybrid 
+2023 45532 Sonata Hybrid Blue | 52 2.0 4 Automatic (AM-S6) Fro Large Cars SIDI; Hybrid Hybrid 
+2024 47356 Sonata AWD | 28 2.5 4 Automatic (S8) All Large Cars SIDI & PFI  
+2024 47357 Sonata FWD | 29 2.5 4 Automatic (S8) Fro Large Cars SIDI & PFI  
+2024 47358 Sonata FWD | 27 2.5 4 Automatic (AM-S8) Fro Large Cars SIDI & PFI  T
+2024 47583 Sonata Hybrid | 47 2.0 4 Automatic (AM-S6) Fro Large Cars SIDI; Hybrid Hybrid 
+2025 48043 Sonata AWD | 28 2.5 4 Automatic (S8) All Large Cars SIDI & PFI  
+2025 48044 Sonata FWD | 29 2.5 4 Automatic (S8) Fro Large Cars SIDI & PFI  
+2025 48045 Sonata FWD | 32 2.5 4 Automatic (S8) Fro Large Cars SIDI & PFI; with Stop-Start  
+2025 48046 Sonata FWD | 27 2.5 4 Automatic (AM-S8) Fro Large Cars SIDI & PFI  T
+2025 48047 Sonata Hybrid | 47 2.0 4 Automatic (AM-S6) Fro Large Cars SIDI; Hybrid Hybrid 
+===== ('Hyundai', 'Tucson')
+2016 36375 Tucson AWD | 25 1.6 4 Automatic (AM7) All Small Sport Utilit SIDI  T
+2016 36296 Tucson AWD | 23 2.0 4 Automatic (S6) All Small Sport Utilit SIDI  
+2016 36376 Tucson Eco AWD | 27 1.6 4 Automatic (AM7) All Small Sport Utilit SIDI  T
+2016 36372 Tucson Eco FWD | 28 1.6 4 Automatic (AM7) Fro Small Sport Utilit SIDI  T
+2016 36371 Tucson FWD | 27 1.6 4 Automatic (AM7) Fro Small Sport Utilit SIDI  T
+2016 36293 Tucson FWD | 26 2.0 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2016 47524 Tucson Fuel Cell | 50   Automatic (A1) Fro Small Sport Utilit PEM FCV 
+2017 37545 Tucson AWD | 25 1.6 4 Automatic (AM7) All Small Sport Utilit SIDI  T
+2017 37544 Tucson AWD | 23 2.0 4 Automatic (S6) All Small Sport Utilit SIDI  
+2017 37546 Tucson Eco AWD | 27 1.6 4 Automatic (AM7) All Small Sport Utilit SIDI  T
+2017 37543 Tucson Eco FWD | 28 1.6 4 Automatic (AM7) Fro Small Sport Utilit SIDI  T
+2017 37542 Tucson FWD | 27 1.6 4 Automatic (AM7) Fro Small Sport Utilit SIDI  T
+2017 37541 Tucson FWD | 26 2.0 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2017 47527 Tucson Fuel Cell | 50   Automatic (A1) Fro Small Sport Utilit PEM FCV 
+2018 39630 Tucson AWD | 25 1.6 4 Automatic (AM7) All Small Sport Utilit SIDI  T
+2018 39631 Tucson AWD | 23 2.0 4 Automatic (S6) All Small Sport Utilit SIDI  
+2018 39732 Tucson AWD | 22 2.4 4 Automatic (S6) All Small Sport Utilit SIDI  
+2018 39674 Tucson FWD | 27 1.6 4 Automatic (AM7) Fro Small Sport Utilit SIDI  T
+2018 39675 Tucson FWD | 26 2.0 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2018 39728 Tucson FWD | 24 2.4 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2019 40859 Tucson AWD | 23 2.0 4 Automatic (S6) All Small Sport Utilit SIDI  
+2019 40918 Tucson AWD | 23 2.4 4 Automatic (S6) All Small Sport Utilit SIDI  
+2019 40854 Tucson FWD | 26 2.0 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2019 40912 Tucson FWD | 25 2.4 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2020 41443 Tucson AWD | 23 2.0 4 Automatic (S6) All Small Sport Utilit SIDI  
+2020 41444 Tucson AWD | 23 2.4 4 Automatic (S6) All Small Sport Utilit SIDI  
+2020 41439 Tucson FWD | 25 2.0 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2020 41440 Tucson FWD | 25 2.4 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2021 42666 Tucson AWD | 23 2.0 4 Automatic (S6) All Small Sport Utilit SIDI  
+2021 42667 Tucson AWD | 23 2.4 4 Automatic (S6) All Small Sport Utilit SIDI  
+2021 42663 Tucson FWD | 25 2.0 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2021 43646 Tucson FWD | 25 2.4 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2022 43753 Tucson AWD | 26 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2022 43704 Tucson FWD | 29 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2022 43799 Tucson Hybrid | 37 1.6 4 Automatic (AM-S6) All Small Sport Utilit SIDI; Hybrid Hybrid T
+2022 43800 Tucson Hybrid Blue | 38 1.6 4 Automatic (AM-S6) All Small Sport Utilit SIDI; Hybrid Hybrid T
+2023 45688 Tucson AWD | 25 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2023 46375 Tucson FWD | 28 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2023 45686 Tucson Hybrid | 37 1.6 4 Automatic (AM-S6) All Small Sport Utilit SIDI; Hybrid Hybrid T
+2023 45687 Tucson Hybrid Blue | 38 1.6 4 Automatic (AM-S6) All Small Sport Utilit SIDI; Hybrid Hybrid T
+2024 46723 Tucson AWD | 25 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2024 46698 Tucson FWD | 28 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2024 46721 Tucson Hybrid | 37 1.6 4 Automatic (AM-S6) All Small Sport Utilit SIDI; Hybrid Hybrid T
+2024 46722 Tucson Hybrid Blue | 38 1.6 4 Automatic (AM-S6) All Small Sport Utilit SIDI; Hybrid Hybrid T
+2025 47793 Tucson AWD | 26 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2025 47789 Tucson FWD | 28 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2025 48271 Tucson Hybrid | 35 1.6 4 Automatic (AM-S6) All Small Sport Utilit SIDI; Hybrid Hybrid T
+2025 48272 Tucson Hybrid Blue | 38 1.6 4 Automatic (AM-S6) All Small Sport Utilit SIDI; Hybrid Hybrid T
+===== ('Kia', 'Forte')
+2016 36284 Forte | 29 1.8 4 Manual 6-spd Fro Midsize Cars   
+2016 36319 Forte | 30 1.8 4 Automatic (S6) Fro Midsize Cars   
+2016 36285 Forte | 28 2.0 4 Automatic (S6) Fro Midsize Cars SIDI  
+2016 36229 Forte 5 | 24 1.6 4 Automatic (S6) Fro Large Cars SIDI  T
+2016 36230 Forte 5 | 24 1.6 4 Manual 6-spd Fro Large Cars SIDI  T
+2016 36231 Forte 5 | 28 2.0 4 Automatic (S6) Fro Large Cars SIDI  
+2016 36215 Forte Koup | 25 1.6 4 Automatic (S6) Fro Compact Cars SIDI  T
+2016 36216 Forte Koup | 24 1.6 4 Manual 6-spd Fro Compact Cars SIDI  T
+2016 36217 Forte Koup | 28 2.0 4 Automatic (S6) Fro Compact Cars SIDI  
+2016 36218 Forte Koup | 27 2.0 4 Manual 6-spd Fro Compact Cars SIDI  
+2017 37492 Forte | 28 2.0 4 Automatic (S6) Fro Midsize Cars SIDI  
+2017 37555 Forte | 32 2.0 4 Automatic (S6) Fro Midsize Cars   
+2017 37556 Forte | 28 2.0 4 Manual 6-spd Fro Midsize Cars   
+2017 38115 Forte 5 | 27 1.6 4 Automatic (AM7) Fro Large Cars SIDI  T
+2017 38116 Forte 5 | 25 1.6 4 Manual 6-spd Fro Large Cars SIDI  T
+2017 38114 Forte 5 | 28 2.0 4 Automatic (S6) Fro Large Cars SIDI  
+2017 38092 Forte Koup | 27 1.6 4 Automatic (AM7) Fro Compact Cars SIDI  T
+2017 38093 Forte Koup | 26 1.6 4 Manual 6-spd Fro Compact Cars SIDI  T
+2017 38091 Forte Koup | 28 2.0 4 Automatic (S6) Fro Compact Cars SIDI  
+2018 38933 Forte | 32 2.0 4 Automatic (S6) Fro Midsize Cars   
+2018 38934 Forte | 28 2.0 4 Manual 6-spd Fro Midsize Cars   
+2018 38935 Forte | 28 2.0 4 Automatic (S6) Fro Midsize Cars SIDI  
+2018 39064 Forte 5 | 27 1.6 4 Automatic (AM7) Fro Large Cars SIDI  T
+2018 39065 Forte 5 | 25 1.6 4 Manual 6-spd Fro Large Cars SIDI  T
+2018 38941 Forte 5 | 28 2.0 4 Automatic (S6) Fro Large Cars SIDI  
+2019 40490 Forte | 34 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2019 40491 Forte | 31 2.0 4 Manual 6-spd Fro Midsize Cars   
+2019 40489 Forte FE | 35 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2020 41455 Forte | 30 1.6 4 Automatic (AM7) Fro Midsize Cars SIDI  T
+2020 41456 Forte | 28 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2020 41458 Forte | 33 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2020 41459 Forte | 31 2.0 4 Manual 6-spd Fro Midsize Cars   
+2020 41457 Forte FE | 35 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2021 42781 Forte | 30 1.6 4 Automatic (AM-S7) Fro Midsize Cars SIDI  T
+2021 42782 Forte | 28 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2021 42784 Forte | 33 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2021 42785 Forte | 31 2.0 4 Manual 6-spd Fro Midsize Cars   
+2021 42783 Forte FE | 35 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2022 44560 Forte | 26 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2022 44561 Forte | 30 1.6 4 Automatic (AM-S7) Fro Midsize Cars SIDI  T
+2022 44563 Forte | 33 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2022 44562 Forte FE | 35 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2023 45349 Forte | 26 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2023 45350 Forte | 30 1.6 4 Automatic (AM-S7) Fro Midsize Cars SIDI  T
+2023 45352 Forte | 32 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2023 45351 Forte FE | 34 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2024 47077 Forte | 26 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2024 47078 Forte | 30 1.6 4 Automatic (AM-S7) Fro Midsize Cars SIDI  T
+2024 47080 Forte | 32 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2024 47079 Forte FE | 34 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars   
+===== ('Kia', 'K5')
+2021 42635 K5 | 32 1.6 4 Automatic (S8) Fro Large Cars SIDI; Stop-Start  T
+2021 42636 K5 | 31 1.6 4 Automatic (S8) Fro Large Cars SIDI  T
+2021 43491 K5 | 27 2.5 4 Automatic (AM-S8) Fro Large Cars SIDI & PFI  T
+2021 43058 K5 AWD | 29 1.6 4 Automatic (S8) All Large Cars SIDI  T
+2022 43897 K5 | 32 1.6 4 Automatic (S8) Fro Large Cars SIDI; Stop-Start  T
+2022 43898 K5 | 31 1.6 4 Automatic (S8) Fro Large Cars SIDI  T
+2022 43900 K5 | 27 2.5 4 Automatic (AM-S8) Fro Large Cars SIDI & PFI  T
+2022 43899 K5 AWD | 28 1.6 4 Automatic (S8) All Large Cars SIDI  T
+2023 45356 K5 | 31 1.6 4 Automatic (S8) Fro Large Cars SIDI  T
+2023 45358 K5 | 27 2.5 4 Automatic (AM-S8) Fro Large Cars SIDI & PFI  T
+2023 45357 K5 AWD | 28 1.6 4 Automatic (S8) All Large Cars SIDI  T
+2024 46578 K5 | 31 1.6 4 Automatic (S8) Fro Large Cars SIDI  T
+2024 46580 K5 | 27 2.5 4 Automatic (AM-S8) Fro Large Cars SIDI & PFI  T
+2024 46579 K5 AWD | 28 1.6 4 Automatic (S8) All Large Cars SIDI  T
+2025 47718 K5 | 29 2.5 4 Automatic (S8) Fro Large Cars SIDI & PFI  
+2025 47719 K5 | 30 2.5 4 Automatic (S8) Fro Large Cars SIDI & PFI; Stop-Start  
+2025 47720 K5 | 27 2.5 4 Automatic (AM-S8) Fro Large Cars SIDI & PFI  T
+2025 47717 K5 AWD | 27 2.5 4 Automatic (S8) All Large Cars SIDI & PFI  
+===== ('Kia', 'Seltos')
+2021 42429 Seltos AWD | 27 1.6 4 Automatic (AM-S7) All Small Sport Utilit SIDI  T
+2021 42430 Seltos AWD | 29 2.0 4 Automatic (AV-S8) All Small Sport Utilit   
+2021 42428 Seltos FWD | 31 2.0 4 Automatic (AV-S8) Fro Small Sport Utilit   
+2022 43863 Seltos AWD | 27 1.6 4 Automatic (AM-S7) All Small Sport Utilit SIDI  T
+2022 43864 Seltos AWD | 29 2.0 4 Automatic (AV-S8) All Small Sport Utilit   
+2022 43858 Seltos FWD | 31 2.0 4 Automatic (AV-S8) Fro Small Sport Utilit   
+2023 45248 Seltos AWD | 27 1.6 4 Automatic (AM-S7) All Small Sport Utilit SIDI  T
+2023 45249 Seltos AWD | 29 2.0 4 Automatic (AV-S8) All Small Sport Utilit   
+2023 45244 Seltos FWD | 31 2.0 4 Automatic (AV-S8) Fro Small Sport Utilit   
+2024 46455 Seltos AWD | 26 1.6 4 Automatic (S8) All Small Sport Utilit SIDI  T
+2024 46456 Seltos AWD | 29 2.0 4 Automatic (AV-S8) All Small Sport Utilit   
+2024 46454 Seltos FWD | 31 2.0 4 Automatic (AV-S8) Fro Small Sport Utilit   
+2025 47961 Seltos AWD | 25 1.6 4 Automatic (S8) All Small Sport Utilit SIDI  T
+2025 47962 Seltos AWD | 29 2.0 4 Automatic (AV-S8) All Small Sport Utilit   
+2025 47954 Seltos FWD | 31 2.0 4 Automatic (AV-S8) Fro Small Sport Utilit   
+===== ('Kia', 'Soul')
+2016 36234 Soul | 26 1.6 4 Automatic (S6) Fro Small Station Wago SIDI  
+2016 36235 Soul | 26 1.6 4 Manual 6-spd Fro Small Station Wago SIDI  
+2016 36233 Soul | 27 2.0 4 Automatic (S6) Fro Small Station Wago SIDI  
+2016 36232 Soul ECO dynamics | 26 2.0 4 Automatic (S6) Fro Small Station Wago SIDI  
+2017 38066 Soul | 27 1.6 4 Automatic (S6) Fro Small Station Wago SIDI  
+2017 38068 Soul | 27 1.6 4 Manual 6-spd Fro Small Station Wago SIDI  
+2017 38379 Soul | 28 1.6 4 Automatic (AM7) Fro Small Station Wago SIDI  T
+2017 38067 Soul | 27 2.0 4 Automatic (S6) Fro Small Station Wago SIDI  
+2018 38887 Soul | 27 1.6 4 Automatic (S6) Fro Small Station Wago SIDI  
+2018 38888 Soul | 27 1.6 4 Manual 6-spd Fro Small Station Wago SIDI  
+2018 38889 Soul | 28 1.6 4 Automatic (AM7) Fro Small Station Wago SIDI  T
+2018 38830 Soul | 27 2.0 4 Automatic (S6) Fro Small Station Wago SIDI  
+2019 40203 Soul | 28 1.6 4 Automatic (AM7) Fro Small Station Wago SIDI  T
+2019 40251 Soul | 28 1.6 4 Automatic (S6) Fro Small Station Wago SIDI  
+2019 40252 Soul | 27 1.6 4 Manual 6-spd Fro Small Station Wago SIDI  
+2019 40204 Soul | 27 2.0 4 Automatic (S6) Fro Small Station Wago SIDI  
+2020 41223 Soul | 29 1.6 4 Automatic (AM-S7) Fro Small Station Wago SIDI  T
+2020 41220 Soul | 30 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2020 41222 Soul | 27 2.0 4 Manual 6-spd Fro Small Station Wago   
+2020 41221 Soul Eco dynamics | 31 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2021 42499 Soul | 29 1.6 4 Automatic (AM-S7) Fro Small Station Wago SIDI  T
+2021 42496 Soul | 30 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2021 42498 Soul | 27 2.0 4 Manual 6-spd Fro Small Station Wago   
+2021 42497 Soul Eco dynamics | 31 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2022 43930 Soul | 29 1.6 4 Automatic (AM-S7) Fro Small Station Wago SIDI  T
+2022 43928 Soul | 30 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2022 43929 Soul Eco dynamics | 31 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2023 45302 Soul | 30 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2023 45303 Soul Eco dynamics | 31 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2024 46807 Soul | 30 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2024 46808 Soul Eco dynamics | 31 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2025 47942 Soul | 30 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+2025 47943 Soul Eco dynamics | 31 2.0 4 Automatic (variable gear ratios) Fro Small Station Wago   
+===== ('Mazda', '3')
+2016 36520 3 4-Door | 33 2.0 4 Manual 6-spd Fro Compact Cars SIDI  
+2016 36521 3 4-Door | 33 2.0 4 Automatic (S6) Fro Compact Cars SIDI  
+2016 36522 3 4-Door | 29 2.5 4 Manual 6-spd Fro Compact Cars SIDI  
+2016 36523 3 4-Door | 31 2.5 4 Automatic (S6) Fro Compact Cars SIDI  
+2016 36524 3 4-Door | 32 2.5 4 Automatic (S6) Fro Compact Cars SIDI; with i-ELOOP Technology Package  
+2016 36534 3 5-Door | 32 2.0 4 Manual 6-spd Fro Midsize Cars SIDI  
+2016 36535 3 5-Door | 33 2.0 4 Automatic (S6) Fro Midsize Cars SIDI  
+2016 36536 3 5-Door | 29 2.5 4 Manual 6-spd Fro Midsize Cars SIDI  
+2016 36537 3 5-Door | 30 2.5 4 Automatic (S6) Fro Midsize Cars SIDI  
+2016 36538 3 5-Door | 32 2.5 4 Automatic (S6) Fro Midsize Cars SIDI; with i-ELOOP Technology Package  
+2017 38310 3 4-Door | 31 2.0 4 Manual 6-spd Fro Compact Cars SIDI  
+2017 38311 3 4-Door | 32 2.0 4 Automatic (S6) Fro Compact Cars SIDI  
+2017 38312 3 4-Door | 29 2.5 4 Manual 6-spd Fro Compact Cars SIDI  
+2017 38313 3 4-Door | 30 2.5 4 Automatic (S6) Fro Compact Cars SIDI  
+2017 38314 3 4-Door | 31 2.5 4 Automatic (S6) Fro Compact Cars SIDI; with i-ELOOP Technology Package  
+2017 38324 3 5-Door | 31 2.0 4 Manual 6-spd Fro Midsize Cars SIDI  
+2017 38325 3 5-Door | 31 2.0 4 Automatic (S6) Fro Midsize Cars SIDI  
+2017 38326 3 5-Door | 28 2.5 4 Manual 6-spd Fro Midsize Cars SIDI  
+2017 38327 3 5-Door | 30 2.5 4 Automatic (S6) Fro Midsize Cars SIDI  
+2017 38328 3 5-Door | 30 2.5 4 Automatic (S6) Fro Midsize Cars SIDI; with i-ELOOP Technology Package  
+2018 38866 3 4-Door | 31 2.0 4 Manual 6-spd Fro Compact Cars SIDI  
+2018 38867 3 4-Door | 31 2.0 4 Automatic (S6) Fro Compact Cars SIDI  
+2018 38868 3 4-Door | 30 2.5 4 Automatic (S6) Fro Compact Cars SIDI  
+2018 41259 3 4-Door | 29 2.5 4 Manual 6-spd Fro Compact Cars SIDI  
+2018 38873 3 5-Door | 31 2.0 4 Manual 6-spd Fro Midsize Cars SIDI  
+2018 38874 3 5-Door | 32 2.0 4 Automatic (S6) Fro Midsize Cars SIDI  
+2018 38875 3 5-Door | 30 2.5 4 Automatic (S6) Fro Midsize Cars SIDI  
+2018 41260 3 5-Door | 28 2.5 4 Manual 6-spd Fro Midsize Cars SIDI  
+2019 41300 3 4-Door 2WD | 30 2.5 4 Automatic (S6) Fro Compact Cars SIDI; Without Cylinder Deactivation  
+2019 41301 3 4-Door 2WD | 30 2.5 4 Automatic (S6) Fro Compact Cars SIDI  
+2019 41302 3 4-Door 4WD | 28 2.5 4 Automatic (S6) 4-W Compact Cars SIDI  
+2019 41366 3 5-Door 2WD | 29 2.5 4 Manual 6-spd Fro Midsize Cars SIDI  
+2019 41367 3 5-Door 2WD | 30 2.5 4 Automatic (S6) Fro Midsize Cars SIDI  
+2019 41368 3 5-Door 4WD | 27 2.5 4 Automatic (S6) 4-W Midsize Cars SIDI  
+2020 41885 3 4-Door 2WD | 30 2.5 4 Automatic (S6) Fro Compact Cars SIDI; Without Cylinder Deactivation  
+2020 41886 3 4-Door 2WD | 30 2.5 4 Automatic (S6) Fro Compact Cars SIDI  
+2020 41711 3 4-Door 4WD | 28 2.5 4 Automatic (S6) 4-W Compact Cars SIDI  
+2020 41732 3 5-Door 2WD | 29 2.5 4 Manual 6-spd Fro Midsize Cars SIDI  
+2020 41733 3 5-Door 2WD | 30 2.5 4 Automatic (S6) Fro Midsize Cars SIDI  
+2020 41734 3 5-Door 4WD | 27 2.5 4 Automatic (S6) 4-W Midsize Cars SIDI  
+2021 43042 3 4-Door 2WD | 31 2.0 4 Automatic (S6) Fro Compact Cars SIDI  
+2021 43043 3 4-Door 2WD | 30 2.5 4 Automatic (S6) Fro Compact Cars SIDI  
+2021 43153 3 4-Door 2WD | 30 2.5 4 Automatic (S6) Fro Compact Cars SIDI; With Cylinder Deactivation  
+2021 43044 3 4-Door 4WD | 28 2.5 4 Automatic (S6) 4-W Compact Cars SIDI  
+2021 43154 3 4-Door 4WD | 28 2.5 4 Automatic (S6) 4-W Compact Cars SIDI; With Cylinder Deactivation  
+2021 43347 3 4-Door 4WD | 27 2.5 4 Automatic (S6) 4-W Compact Cars SIDI  T
+2021 43052 3 5-Door 2WD | 27 2.5 4 Manual 6-spd Fro Midsize Cars SIDI  
+2021 43053 3 5-Door 2WD | 29 2.5 4 Automatic (S6) Fro Midsize Cars SIDI  
+2021 43054 3 5-Door 4WD | 27 2.5 4 Automatic (S6) 4-W Midsize Cars SIDI  
+2021 43359 3 5-Door 4WD | 26 2.5 4 Automatic (S6) 4-W Midsize Cars SIDI  T
+2022 45028 3 4-Door 2WD | 31 2.0 4 Automatic (S6) Fro Compact Cars SIDI  
+2022 45029 3 4-Door 2WD | 30 2.5 4 Automatic (S6) Fro Compact Cars SIDI  
+2022 45030 3 4-Door 4WD | 28 2.5 4 Automatic (S6) 4-W Compact Cars SIDI  
+2022 45031 3 4-Door 4WD | 27 2.5 4 Automatic (S6) 4-W Compact Cars SIDI  T
+2022 45032 3 5-Door 2WD | 27 2.5 4 Manual 6-spd Fro Midsize Cars SIDI  
+2022 45033 3 5-Door 2WD | 29 2.5 4 Automatic (S6) Fro Midsize Cars SIDI  
+2022 45034 3 5-Door 4WD | 27 2.5 4 Automatic (S6) 4-W Midsize Cars SIDI  
+2022 45035 3 5-Door 4WD | 26 2.5 4 Automatic (S6) 4-W Midsize Cars SIDI  T
+2023 46352 3 4-Door 2WD | 31 2.0 4 Automatic (S6) Fro Compact Cars SIDI  
+2023 46353 3 4-Door 2WD | 31 2.5 4 Automatic (S6) Fro Compact Cars SIDI  
+2023 46354 3 4-Door 4WD | 30 2.5 4 Automatic (S6) 4-W Compact Cars SIDI  
+2023 46355 3 4-Door 4WD | 27 2.5 4 Automatic (S6) 4-W Compact Cars SIDI  T
+2023 45937 3 5-Door 2WD | 30 2.5 4 Manual 6-spd Fro Midsize Cars SIDI  
+2023 45938 3 5-Door 2WD | 30 2.5 4 Automatic (S6) Fro Midsize Cars SIDI  
+2023 45939 3 5-Door 4WD | 29 2.5 4 Automatic (S6) 4-W Midsize Cars SIDI  
+2023 45940 3 5-Door 4WD | 26 2.5 4 Automatic (S6) 4-W Midsize Cars SIDI  T
+2024 47330 3 4-Door 2WD | 31 2.5 4 Automatic (S6) Fro Compact Cars SIDI  
+2024 47331 3 4-Door 4WD | 30 2.5 4 Automatic (S6) 4-W Compact Cars SIDI  
+2024 47332 3 4-Door 4WD | 27 2.5 4 Automatic (S6) 4-W Compact Cars SIDI  T
+2024 46796 3 5-Door 2WD | 30 2.5 4 Manual 6-spd Fro Midsize Cars SIDI  
+2024 46797 3 5-Door 2WD | 30 2.5 4 Automatic (S6) Fro Midsize Cars SIDI  
+2024 46798 3 5-Door 4WD | 29 2.5 4 Automatic (S6) 4-W Midsize Cars SIDI  
+2024 46799 3 5-Door 4WD | 26 2.5 4 Automatic (S6) 4-W Midsize Cars SIDI  T
+2025 47989 3 4-Door 2WD | 31 2.5 4 Automatic (S6) Fro Compact Cars SIDI  
+2025 47990 3 4-Door 4WD | 30 2.5 4 Automatic (S6) 4-W Compact Cars SIDI  
+2025 47991 3 4-Door 4WD | 27 2.5 4 Automatic (S6) 4-W Compact Cars SIDI  T
+2025 48026 3 5-Door 2WD | 30 2.5 4 Manual 6-spd Fro Midsize Cars SIDI  
+2025 48027 3 5-Door 2WD | 30 2.5 4 Automatic (S6) Fro Midsize Cars SIDI  
+2025 48028 3 5-Door 4WD | 29 2.5 4 Automatic (S6) 4-W Midsize Cars SIDI  
+2025 48029 3 5-Door 4WD | 26 2.5 4 Automatic (S6) 4-W Midsize Cars SIDI  T
+===== ('Mazda', 'CX-5')
+2016 35988 CX-5 2WD | 29 2.0 4 Manual 6-spd Fro Small Sport Utilit SIDI  
+2016 35989 CX-5 2WD | 29 2.5 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2016 35993 CX-5 4WD | 26 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  
+2017 38566 CX-5 2WD | 27 2.5 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2017 38568 CX-5 4WD | 26 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  
+2018 40521 CX-5 2WD | 29 2.2 4 Automatic (S6) Fro Small Sport Utilit  Diesel T
+2018 39777 CX-5 2WD | 28 2.5 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2018 40522 CX-5 4WD | 28 2.2 4 Automatic (S6) 4-W Small Sport Utilit  Diesel T
+2018 39781 CX-5 4WD | 26 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  
+2019 41593 CX-5 2WD | 29 2.2 4 Automatic (S6) Fro Small Sport Utilit  Diesel T
+2019 41041 CX-5 2WD | 28 2.5 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2019 41042 CX-5 2WD | 25 2.5 4 Automatic (S6) Fro Small Sport Utilit SIDI  T
+2019 41594 CX-5 4WD | 28 2.2 4 Automatic (S6) 4-W Small Sport Utilit  Diesel T
+2019 41044 CX-5 4WD | 26 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  
+2019 41045 CX-5 4WD | 24 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  T
+2020 42344 CX-5 2WD | 28 2.5 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2020 42347 CX-5 4WD | 26 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  
+2020 42348 CX-5 4WD | 24 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  T
+2021 43125 CX-5 2WD | 28 2.5 4 Automatic (S6) Fro Small Sport Utilit SIDI  
+2021 43126 CX-5 2WD | 25 2.5 4 Automatic (S6) Fro Small Sport Utilit SIDI  T
+2021 43133 CX-5 4WD | 26 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  
+2021 43134 CX-5 4WD | 24 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  T
+2022 45003 CX-5 4WD | 26 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  
+2022 45004 CX-5 4WD | 24 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  T
+2023 45829 CX-5 4WD | 26 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  
+2023 45830 CX-5 4WD | 24 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  T
+2024 47152 CX-5 4WD | 28 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  
+2024 47153 CX-5 4WD | 24 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  T
+2024 47382 CX-5 4WD | 25 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  
+2025 48537 CX-5 4WD | 25 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  
+2025 48538 CX-5 4WD | 28 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI; with cylinder deactivation  
+2025 48539 CX-5 4WD | 24 2.5 4 Automatic (S6) 4-W Small Sport Utilit SIDI  T
+===== ('Nissan', 'Altima')
+2016 37142 Altima | 31 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2016 37143 Altima | 26 3.5 6 Automatic (AV-S7) Fro Midsize Cars   
+2016 37141 Altima SR | 30 2.5 4 Automatic (AV-S7) Fro Midsize Cars   
+2017 38150 Altima | 31 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2017 38151 Altima | 26 3.5 6 Automatic (AV-S7) Fro Midsize Cars   
+2017 38149 Altima SR | 30 2.5 4 Automatic (AV-S7) Fro Midsize Cars   
+2018 39503 Altima | 31 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2018 39504 Altima | 26 3.5 6 Automatic (AV-S7) Fro Midsize Cars   
+2018 39502 Altima SR | 30 2.5 4 Automatic (AV-S7) Fro Midsize Cars   
+2019 40884 Altima | 32 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2019 40886 Altima AWD | 30 2.5 4 Automatic (variable gear ratios) All Midsize Cars SIDI  
+2019 40887 Altima AWD SR/Platinum | 29 2.5 4 Automatic (variable gear ratios) All Midsize Cars SIDI  
+2019 40888 Altima SR/Platinum | 29 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI & PFI; VCR  T
+2019 40885 Altima SR/Platinum | 31 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2020 41532 Altima | 32 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2020 41534 Altima AWD | 30 2.5 4 Automatic (variable gear ratios) All Midsize Cars SIDI  
+2020 41535 Altima AWD SR/Platinum | 29 2.5 4 Automatic (variable gear ratios) All Midsize Cars SIDI  
+2020 41536 Altima SR/Platinum | 29 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI & PFI  T
+2020 41533 Altima SR/Platinum | 31 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2021 43390 Altima | 32 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2021 43392 Altima AWD | 29 2.5 4 Automatic (variable gear ratios) All Midsize Cars SIDI  
+2021 43393 Altima AWD SR/Platinum | 29 2.5 4 Automatic (variable gear ratios) All Midsize Cars SIDI  
+2021 43391 Altima SR | 31 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2021 43395 Altima SR/Platinum | 29 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI & PFI  T
+2021 43394 Altima SV/SL | 31 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2022 44803 Altima | 32 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2022 44805 Altima AWD | 30 2.5 4 Automatic (variable gear ratios) All Midsize Cars SIDI  
+2022 44806 Altima AWD SR/Platinum | 29 2.5 4 Automatic (variable gear ratios) All Midsize Cars SIDI  
+2022 44808 Altima SR | 29 2.0 4 Automatic (AV-S8) Fro Midsize Cars SIDI & PFI  T
+2022 44804 Altima SR | 31 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2022 44807 Altima SV/SL | 31 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2023 45944 Altima | 31 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2023 45945 Altima AWD | 29 2.5 4 Automatic (variable gear ratios) All Midsize Cars SIDI  
+2023 45946 Altima SL/SR | 30 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2023 45947 Altima SR | 29 2.0 4 Automatic (AV-S8) Fro Midsize Cars SIDI & PFI  T
+2024 47081 Altima | 31 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2024 47082 Altima AWD | 29 2.5 4 Automatic (variable gear ratios) All Midsize Cars SIDI  
+2024 47083 Altima SL/SR | 30 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2024 47084 Altima SR | 29 2.0 4 Automatic (AV-S8) Fro Midsize Cars SIDI & PFI  T
+2025 48186 Altima | 31 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2025 48187 Altima AWD | 28 2.5 4 Automatic (variable gear ratios) All Midsize Cars SIDI  
+2025 48188 Altima SL/SR | 30 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+===== ('Nissan', 'Rogue')
+2016 36941 Rogue AWD | 27 2.5 4 Automatic (variable gear ratios) All Small Sport Utilit   
+2016 36940 Rogue FWD | 28 2.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit   
+2017 38404 Rogue AWD | 27 2.5 4 Automatic (variable gear ratios) All Small Sport Utilit   
+2017 38398 Rogue FWD | 29 2.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit   
+2017 38511 Rogue Hybrid  AWD | 33 2.0 4 Automatic (AV-S7) All Small Sport Utilit SIDI Hybrid 
+2017 38510 Rogue Hybrid  FWD | 34 2.0 4 Automatic (AV-S7) Fro Small Sport Utilit SIDI Hybrid 
+2017 38649 Rogue Sport AWD | 27 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2017 38648 Rogue Sport FWD | 28 2.0 4 Automatic (AV-S7) Fro Small Station Wago SIDI  
+2018 39691 Rogue AWD | 27 2.5 4 Automatic (variable gear ratios) All Small Sport Utilit   
+2018 39680 Rogue FWD | 29 2.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit   
+2018 39692 Rogue Hybrid  AWD | 33 2.0 4 Automatic (AV-S7) All Small Sport Utilit SIDI Hybrid 
+2018 39681 Rogue Hybrid  FWD | 34 2.0 4 Automatic (AV-S7) Fro Small Sport Utilit SIDI Hybrid 
+2018 39760 Rogue Sport AWD | 27 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2018 39759 Rogue Sport FWD | 28 2.0 4 Automatic (AV-S7) Fro Small Station Wago SIDI  
+2019 40800 Rogue AWD | 27 2.5 4 Automatic (variable gear ratios) All Small Sport Utilit   
+2019 40797 Rogue FWD | 29 2.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit   
+2019 40801 Rogue Hybrid  AWD | 33 2.0 4 Automatic (AV-S7) All Small Sport Utilit SIDI; Hybrid Hybrid 
+2019 40798 Rogue Hybrid  FWD | 34 2.0 4 Automatic (AV-S7) Fro Small Sport Utilit SIDI; Hybrid Hybrid 
+2020 41681 Rogue AWD | 27 2.5 4 Automatic (variable gear ratios) All Small Sport Utilit   
+2020 41662 Rogue FWD | 29 2.5 4 Automatic (variable gear ratios) Fro Small Sport Utilit   
+2021 43772 Rogue AWD | 33 1.5 3 Automatic (AV-S8) All Small Sport Utilit SIDI  T
+2021 43375 Rogue AWD | 29 2.5 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2021 43376 Rogue AWD  SV/SL/Platinum | 28 2.5 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2021 43773 Rogue AWD SL/Platinum | 32 1.5 3 Automatic (AV-S8) All Small Sport Utilit SIDI  T
+2021 43770 Rogue FWD | 33 1.5 3 Automatic (AV-S8) Fro Small Sport Utilit SIDI  T
+2021 43370 Rogue FWD | 30 2.5 4 Automatic (AV-S8) Fro Small Sport Utilit SIDI  
+2021 43371 Rogue FWD  SV/SL/Platinum | 29 2.5 4 Automatic (AV-S8) Fro Small Sport Utilit SIDI  
+2021 43771 Rogue FWD SL/Platinum | 32 1.5 3 Automatic (AV-S8) Fro Small Sport Utilit SIDI  T
+2022 44947 Rogue AWD | 31 1.5 3 Automatic (AV-S8) All Small Sport Utilit SIDI  T
+2022 44948 Rogue AWD SL/Platinum | 31 1.5 3 Automatic (AV-S8) All Small Sport Utilit SIDI  T
+2022 44942 Rogue FWD | 33 1.5 3 Automatic (AV-S8) Fro Small Sport Utilit SIDI  T
+2022 44943 Rogue FWD SL/Platinum | 32 1.5 3 Automatic (AV-S8) Fro Small Sport Utilit SIDI  T
+2023 45831 Rogue AWD | 31 1.5 3 Automatic (AV-S8) All Small Sport Utilit SIDI  T
+2023 46397 Rogue AWD | 31 1.5 3 Automatic (AV-S8) All Small Sport Utilit SIDI; Stop-Start  T
+2023 45832 Rogue AWD SL/Platinum | 31 1.5 3 Automatic (AV-S8) All Small Sport Utilit SIDI  T
+2023 46398 Rogue AWD SL/Platinum | 31 1.5 3 Automatic (AV-S8) All Small Sport Utilit SIDI; Stop-Start  T
+2023 45825 Rogue FWD | 33 1.5 3 Automatic (AV-S8) Fro Small Sport Utilit SIDI  T
+2023 46379 Rogue FWD | 33 1.5 3 Automatic (AV-S8) Fro Small Sport Utilit SIDI; Stop-Start  T
+2023 45826 Rogue FWD SL/Platinum | 32 1.5 3 Automatic (AV-S8) Fro Small Sport Utilit SIDI  T
+2023 46380 Rogue FWD SL/Platinum | 32 1.5 3 Automatic (AV-S8) Fro Small Sport Utilit SIDI; Stop-Start  T
+2024 47665 Rogue AWD | 31 1.5 3 Automatic (AV-S8) All Small Sport Utilit SIDI  T
+2024 47666 Rogue AWD SL/Platinum | 31 1.5 3 Automatic (AV-S8) All Small Sport Utilit SIDI  T
+2024 47633 Rogue FWD | 33 1.5 3 Automatic (AV-S8) Fro Small Sport Utilit SIDI  T
+2024 47634 Rogue FWD SL/Platinum | 32 1.5 3 Automatic (AV-S8) Fro Small Sport Utilit SIDI  T
+2025 48540 Rogue AWD | 31 1.5 3 Automatic (AV-S8) All Small Sport Utilit SIDI  T
+2025 48542 Rogue AWD Rock Creek | 29 1.5 3 Automatic (AV-S8) All Small Sport Utilit SIDI  T
+2025 48541 Rogue AWD SL/Platinum | 31 1.5 3 Automatic (AV-S8) All Small Sport Utilit SIDI  T
+2025 48522 Rogue FWD | 33 1.5 3 Automatic (AV-S8) Fro Small Sport Utilit SIDI  T
+2025 48523 Rogue FWD SL/Platinum | 32 1.5 3 Automatic (AV-S8) Fro Small Sport Utilit SIDI  T
+===== ('Nissan', 'Sentra')
+2016 37194 Sentra | 30 1.8 4 Manual 6-spd Fro Midsize Cars   
+2016 37195 Sentra | 32 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2016 37196 Sentra FE | 33 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2017 38253 Sentra | 28 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2017 38254 Sentra | 29 1.6 4 Automatic (AV-S7) Fro Midsize Cars SIDI  T
+2017 38251 Sentra | 30 1.8 4 Manual 6-spd Fro Midsize Cars   
+2017 38252 Sentra | 32 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2017 38517 Sentra Nismo | 27 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2017 38518 Sentra Nismo | 27 1.6 4 Automatic (AV-S7) Fro Midsize Cars SIDI  T
+2018 39658 Sentra | 28 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2018 39660 Sentra | 29 1.6 4 Automatic (AV-S7) Fro Midsize Cars SIDI  T
+2018 39656 Sentra | 30 1.8 4 Manual 6-spd Fro Midsize Cars   
+2018 39657 Sentra | 32 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2018 39659 Sentra Nismo | 27 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2018 39661 Sentra Nismo | 27 1.6 4 Automatic (AV-S7) Fro Midsize Cars SIDI  T
+2019 40567 Sentra | 29 1.6 4 Automatic (AV-S7) Fro Midsize Cars SIDI  T
+2019 40564 Sentra | 30 1.8 4 Manual 6-spd Fro Midsize Cars   
+2019 40565 Sentra | 32 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2019 40566 Sentra Nismo | 27 1.6 4 Manual 6-spd Fro Midsize Cars SIDI  T
+2019 40568 Sentra Nismo | 27 1.6 4 Automatic (AV-S7) Fro Midsize Cars SIDI  T
+2020 42472 Sentra | 33 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2020 42473 Sentra SR | 32 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2021 43539 Sentra | 33 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2021 43540 Sentra SR | 32 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2022 44890 Sentra | 33 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2022 44891 Sentra SR | 32 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2023 46433 Sentra | 33 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2023 46434 Sentra SR | 32 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2024 47241 Sentra | 34 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2024 47242 Sentra SR | 33 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2025 48500 Sentra | 34 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+2025 48501 Sentra SR | 33 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI  
+===== ('Nissan', 'Versa')
+2016 36568 Versa | 34 1.6 4 Automatic (variable gear ratios) Fro Compact Cars   
+2016 36569 Versa | 30 1.6 4 Manual 5-spd Fro Compact Cars   
+2016 36570 Versa | 29 1.6 4 Automatic 4-spd Fro Compact Cars   
+2017 38055 Versa | 34 1.6 4 Automatic (variable gear ratios) Fro Compact Cars   
+2017 38056 Versa | 30 1.6 4 Manual 5-spd Fro Compact Cars   
+2017 38057 Versa | 29 1.6 4 Automatic 4-spd Fro Compact Cars   
+2018 39334 Versa | 34 1.6 4 Automatic (variable gear ratios) Fro Compact Cars   
+2018 39335 Versa | 30 1.6 4 Manual 5-spd Fro Compact Cars   
+2018 39336 Versa | 29 1.6 4 Automatic 4-spd Fro Compact Cars   
+2019 40634 Versa | 34 1.6 4 Automatic (variable gear ratios) Fro Compact Cars   
+2019 40635 Versa | 30 1.6 4 Manual 5-spd Fro Compact Cars   
+2020 41796 Versa | 35 1.6 4 Automatic (variable gear ratios) Fro Compact Cars   
+2020 41797 Versa | 30 1.6 4 Manual 5-spd Fro Compact Cars   
+2021 43432 Versa | 35 1.6 4 Automatic (variable gear ratios) Fro Compact Cars   
+2021 43433 Versa | 30 1.6 4 Manual 5-spd Fro Compact Cars   
+2022 44888 Versa | 35 1.6 4 Automatic (variable gear ratios) Fro Compact Cars   
+2022 44889 Versa | 30 1.6 4 Manual 5-spd Fro Compact Cars   
+2023 46356 Versa | 35 1.6 4 Automatic (variable gear ratios) Fro Compact Cars   
+2023 46357 Versa | 30 1.6 4 Manual 5-spd Fro Compact Cars   
+2024 47236 Versa | 35 1.6 4 Automatic (variable gear ratios) Fro Compact Cars   
+2024 47237 Versa | 30 1.6 4 Manual 5-spd Fro Compact Cars   
+2025 48597 Versa | 35 1.6 4 Automatic (variable gear ratios) Fro Compact Cars   
+2025 48598 Versa | 30 1.6 4 Manual 5-spd Fro Compact Cars   
+===== ('Subaru', 'Crosstrek')
+2016 36831 XV Crosstrek AWD | 26 2.0 4 Manual 5-spd All Small Sport Utilit   
+2016 36832 XV Crosstrek AWD | 29 2.0 4 Automatic (AV-S6) All Small Sport Utilit   
+2016 36833 XV Crosstrek Hybrid AWD | 31 2.0 4 Automatic (AV-S6) All Small Sport Utilit  Hybrid 
+2017 38043 Crosstrek AWD | 26 2.0 4 Manual 5-spd All Small Sport Utilit   
+2017 38044 Crosstrek AWD | 29 2.0 4 Automatic (AV-S6) All Small Sport Utilit   
+2018 38694 Crosstrek AWD | 25 2.0 4 Manual 6-spd All Small Sport Utilit SIDI  
+2018 38695 Crosstrek AWD | 29 2.0 4 Automatic (AV-S7) All Small Sport Utilit SIDI  
+2019 40151 Crosstrek AWD | 25 2.0 4 Manual 6-spd All Small Sport Utilit SIDI  
+2019 40216 Crosstrek AWD | 29 2.0 4 Automatic (AV-S7) All Small Sport Utilit SIDI  
+2020 42049 Crosstrek AWD | 25 2.0 4 Manual 6-spd All Small Sport Utilit SIDI  
+2020 42050 Crosstrek AWD | 30 2.0 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2021 42605 Crosstrek AWD | 25 2.0 4 Manual 6-spd All Small Sport Utilit SIDI  
+2021 42606 Crosstrek AWD | 30 2.0 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2021 42607 Crosstrek AWD | 29 2.5 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2022 44590 Crosstrek AWD | 25 2.0 4 Manual 6-spd All Small Sport Utilit SIDI  
+2022 44591 Crosstrek AWD | 30 2.0 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2022 44592 Crosstrek AWD | 29 2.5 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2023 45340 Crosstrek AWD | 30 2.0 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2023 45341 Crosstrek AWD | 25 2.0 4 Manual 6-spd All Small Sport Utilit SIDI  
+2023 45342 Crosstrek AWD | 29 2.5 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2024 46540 Crosstrek AWD | 29 2.0 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2024 46737 Crosstrek AWD | 29 2.5 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2024 47162 Crosstrek Wilderness AWD | 27 2.5 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2025 48543 Crosstrek AWD | 29 2.0 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2025 48544 Crosstrek AWD | 29 2.5 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+2025 48545 Crosstrek Wilderness AWD | 27 2.5 4 Automatic (AV-S8) All Small Sport Utilit SIDI  
+===== ('Subaru', 'Impreza')
+2018 38876 Impreza 4-Door | 27 2.0 4 Manual 5-spd All Midsize Cars SIDI  
+2018 38877 Impreza 4-Door | 32 2.0 4 Automatic (AV-S7) All Midsize Cars SIDI  
+2018 38890 Impreza 5-Door | 26 2.0 4 Manual 5-spd All Small Station Wago SIDI  
+2018 38891 Impreza 5-Door | 31 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2018 38878 Impreza Sport 4-Door | 26 2.0 4 Manual 5-spd All Midsize Cars SIDI  
+2018 38879 Impreza Sport 4-Door | 30 2.0 4 Automatic (AV-S7) All Midsize Cars SIDI  
+2018 38892 Impreza Sport 5-Door | 25 2.0 4 Manual 5-spd All Small Station Wago SIDI  
+2018 38893 Impreza Sport 5-Door | 30 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2019 40189 Impreza 4-Door | 27 2.0 4 Manual 5-spd All Midsize Cars SIDI  
+2019 40190 Impreza 4-Door | 32 2.0 4 Automatic (AV-S7) All Midsize Cars SIDI  
+2019 40205 Impreza 5-Door | 26 2.0 4 Manual 5-spd All Small Station Wago SIDI  
+2019 40206 Impreza 5-Door | 31 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2019 40191 Impreza Sport 4-Door | 26 2.0 4 Manual 5-spd All Midsize Cars SIDI  
+2019 40192 Impreza Sport 4-Door | 30 2.0 4 Automatic (AV-S7) All Midsize Cars SIDI  
+2019 40207 Impreza Sport 5-Door | 25 2.0 4 Manual 5-spd All Small Station Wago SIDI  
+2019 40208 Impreza Sport 5-Door | 30 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2020 42007 Impreza 4-Door | 26 2.0 4 Manual 5-spd All Midsize Cars SIDI  
+2020 42008 Impreza 4-Door | 31 2.0 4 Automatic (AV-S7) All Midsize Cars SIDI  
+2020 42024 Impreza 5-Door | 26 2.0 4 Manual 5-spd All Small Station Wago SIDI  
+2020 42025 Impreza 5-Door | 31 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2020 42009 Impreza Sport 4-Door | 26 2.0 4 Manual 5-spd All Midsize Cars SIDI  
+2020 42010 Impreza Sport 4-Door | 30 2.0 4 Automatic (AV-S7) All Midsize Cars SIDI  
+2020 42026 Impreza Sport 5-Door | 25 2.0 4 Manual 5-spd All Small Station Wago SIDI  
+2020 42027 Impreza Sport 5-Door | 30 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2021 42721 Impreza 4-Door | 26 2.0 4 Manual 5-spd All Midsize Cars SIDI  
+2021 42722 Impreza 4-Door | 32 2.0 4 Automatic (AV-S7) All Midsize Cars SIDI  
+2021 42724 Impreza 5-Door | 26 2.0 4 Manual 5-spd All Small Station Wago SIDI  
+2021 42725 Impreza 5-Door | 31 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2021 42723 Impreza Sport 4-Door | 30 2.0 4 Automatic (AV-S7) All Midsize Cars SIDI  
+2021 42726 Impreza Sport 5-Door | 25 2.0 4 Manual 5-spd All Small Station Wago SIDI  
+2021 42727 Impreza Sport 5-Door | 30 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2022 44059 Impreza 4-Door | 26 2.0 4 Manual 5-spd All Midsize Cars SIDI  
+2022 44060 Impreza 4-Door | 32 2.0 4 Automatic (AV-S7) All Midsize Cars SIDI  
+2022 44062 Impreza 5-Door | 26 2.0 4 Manual 5-spd All Small Station Wago SIDI  
+2022 44063 Impreza 5-Door | 31 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2022 44061 Impreza Sport 4-Door | 30 2.0 4 Automatic (AV-S7) All Midsize Cars SIDI  
+2022 44064 Impreza Sport 5-Door | 25 2.0 4 Manual 5-spd All Small Station Wago SIDI  
+2022 44065 Impreza Sport 5-Door | 30 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2023 45436 Impreza 4-Door | 26 2.0 4 Manual 5-spd All Midsize Cars SIDI  
+2023 45437 Impreza 4-Door | 32 2.0 4 Automatic (AV-S7) All Midsize Cars SIDI  
+2023 45440 Impreza 5-Door | 26 2.0 4 Manual 5-spd All Small Station Wago SIDI  
+2023 45441 Impreza 5-Door | 31 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2023 45438 Impreza Sport 4-Door | 30 2.0 4 Automatic (AV-S7) All Midsize Cars SIDI  
+2023 45442 Impreza Sport 5-Door | 25 2.0 4 Manual 5-spd All Small Station Wago SIDI  
+2023 45443 Impreza Sport 5-Door | 30 2.0 4 Automatic (AV-S7) All Small Station Wago SIDI  
+2024 46530 Impreza | 30 2.0 4 Automatic (AV-S8) All Small Station Wago SIDI  
+2024 46531 Impreza | 29 2.5 4 Automatic (AV-S8) All Small Station Wago SIDI  
+2025 48507 Impreza | 30 2.0 4 Automatic (AV-S8) All Small Station Wago SIDI  
+2025 48508 Impreza | 29 2.5 4 Automatic (AV-S8) All Small Station Wago SIDI  
+===== ('Toyota', 'Camry')
+2016 36795 Camry | 28 2.5 4 Automatic (S6) Fro Midsize Cars   
+2016 36798 Camry | 25 3.5 6 Automatic (S6) Fro Midsize Cars   
+2016 36796 Camry Hybrid LE | 40 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars  Hybrid 
+2016 36797 Camry Hybrid XLE/SE | 39 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars  Hybrid 
+2017 37724 Camry | 27 2.5 4 Automatic (S6) Fro Midsize Cars   
+2017 37534 Camry | 24 3.5 6 Automatic (S6) Fro Midsize Cars   
+2017 37828 Camry Hybrid LE | 40 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars  Hybrid 
+2017 37829 Camry Hybrid XLE/SE | 38 2.5 4 Automatic (variable gear ratios) Fro Midsize Cars  Hybrid 
+2018 38880 Camry | 34 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2018 38881 Camry | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2018 38936 Camry Hybrid LE | 52 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI Hybrid 
+2018 38937 Camry Hybrid XLE/SE | 46 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI Hybrid 
+2018 38883 Camry LE/SE | 32 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2018 38884 Camry XLE/XSE | 32 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2018 38882 Camry XSE | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2019 40609 Camry | 34 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2019 40606 Camry | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2019 40720 Camry Hybrid LE | 52 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2019 40721 Camry Hybrid XLE/SE | 46 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2019 40605 Camry LE/SE | 32 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2019 40608 Camry XLE/XSE | 32 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2019 40607 Camry XSE | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2020 42015 Camry | 34 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2020 42011 Camry | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2020 42510 Camry AWD LE/SE | 29 2.5 4 Automatic (S8) All Midsize Cars SIDI & PFI  
+2020 42511 Camry AWD XLE/XSE | 28 2.5 4 Automatic (S8) All Midsize Cars SIDI & PFI  
+2020 42016 Camry Hybrid LE | 52 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2020 42017 Camry Hybrid XLE/SE | 46 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2020 42013 Camry LE/SE | 32 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2020 42018 Camry TRD | 25 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2020 42014 Camry XLE/XSE | 31 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2020 42012 Camry XSE | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2021 43302 Camry | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2021 43309 Camry AWD LE/SE | 29 2.5 4 Automatic (S8) All Midsize Cars SIDI & PFI  
+2021 43310 Camry AWD XLE/XSE | 28 2.5 4 Automatic (S8) All Midsize Cars SIDI & PFI  
+2021 43307 Camry Hybrid LE | 52 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2021 43308 Camry Hybrid SE/XLE/XSE | 46 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2021 43305 Camry LE/SE | 32 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2021 43303 Camry TRD | 25 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2021 43306 Camry XLE/XSE | 31 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2021 43304 Camry XSE | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2022 44343 Camry | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2022 44346 Camry AWD LE/SE | 29 2.5 4 Automatic (S8) All Midsize Cars SIDI & PFI  
+2022 44347 Camry AWD XLE/XSE | 28 2.5 4 Automatic (S8) All Midsize Cars SIDI & PFI  
+2022 44350 Camry Hybrid LE | 52 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2022 44351 Camry Hybrid SE/XLE/XSE | 46 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2022 44348 Camry LE/SE | 32 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2022 44344 Camry TRD | 25 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2022 44349 Camry XLE/XSE | 31 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2022 44345 Camry XSE | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2023 45719 Camry | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2023 45722 Camry AWD LE/SE | 29 2.5 4 Automatic (S8) All Midsize Cars SIDI & PFI  
+2023 45723 Camry AWD XLE/XSE | 28 2.5 4 Automatic (S8) All Midsize Cars SIDI & PFI  
+2023 45726 Camry Hybrid LE | 52 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2023 45727 Camry Hybrid SE/XLE/XSE | 46 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2023 45724 Camry LE/SE | 32 2.5 4 Automatic (S8) Fro Midsize Cars 3-mode (Spt/Normal/Eco)  
+2023 47513 Camry LE/SE | 32 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2023 45720 Camry TRD | 25 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2023 45725 Camry XLE/XSE | 31 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2023 45721 Camry XSE | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2024 47085 Camry | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2024 47088 Camry AWD LE/SE | 29 2.5 4 Automatic (S8) All Midsize Cars SIDI & PFI  
+2024 47089 Camry AWD XLE/XSE | 28 2.5 4 Automatic (S8) All Midsize Cars SIDI & PFI  
+2024 47092 Camry Hybrid LE | 52 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2024 47093 Camry Hybrid SE/XLE/XSE | 46 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2024 47090 Camry LE/SE | 32 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2024 47086 Camry TRD | 25 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2024 47091 Camry XLE/XSE | 31 2.5 4 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2024 47087 Camry XSE | 26 3.5 6 Automatic (S8) Fro Midsize Cars SIDI & PFI  
+2025 48034 Camry HEV AWD LE | 50 2.5 4 Automatic (AV-S6) All Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2025 48030 Camry HEV AWD SE/XLE | 46 2.5 4 Automatic (AV-S6) All Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2025 48031 Camry HEV AWD XSE | 44 2.5 4 Automatic (AV-S6) All Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2025 48032 Camry HEV FF LE | 51 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2025 48033 Camry HEV FF SE/XLE/XSE | 47 2.5 4 Automatic (AV-S6) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+===== ('Toyota', 'Corolla')
+2016 36799 Corolla | 30 1.8 4 Automatic 4-spd Fro Midsize Cars   
+2016 36800 Corolla | 31 1.8 4 Automatic (AV-S7) Fro Midsize Cars   
+2016 36801 Corolla | 32 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2016 36802 Corolla | 31 1.8 4 Manual 6-spd Fro Midsize Cars   
+2016 36803 Corolla LE Eco | 34 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2016 36804 Corolla LE Eco | 33 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars 2-mode (Normal/Eco) Transmission  
+2017 38152 Corolla | 30 1.8 4 Manual 6-spd Fro Midsize Cars   
+2017 38153 Corolla | 32 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2017 38154 Corolla | 31 1.8 4 Automatic (AV-S7) Fro Midsize Cars   
+2017 38155 Corolla LE Eco | 34 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2017 38156 Corolla LE Eco | 33 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars 2-mode (Normal/Eco) Transmission  
+2017 38112 Corolla iM | 31 1.8 4 Automatic (AV-S7) Fro Midsize Cars   
+2017 38113 Corolla iM | 30 1.8 4 Manual 6-spd Fro Midsize Cars   
+2018 39341 Corolla | 32 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2018 39342 Corolla | 31 1.8 4 Automatic (AV-S7) Fro Midsize Cars   
+2018 39343 Corolla | 30 1.8 4 Manual 6-spd Fro Midsize Cars   
+2018 39344 Corolla LE Eco | 34 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2018 39345 Corolla LE Eco | 33 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars 2-mode (Normal/Eco) Transmission  
+2018 39346 Corolla iM | 31 1.8 4 Automatic (AV-S7) Fro Midsize Cars   
+2018 39347 Corolla iM | 30 1.8 4 Manual 6-spd Fro Midsize Cars   
+2019 40241 Corolla | 32 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2019 40242 Corolla | 31 1.8 4 Automatic (AV-S7) Fro Midsize Cars   
+2019 40243 Corolla | 30 1.8 4 Manual 6-spd Fro Midsize Cars   
+2019 40333 Corolla Hatchback | 31 2.0 4 Manual 6-spd Fro Compact Cars SIDI & PFI  
+2019 40334 Corolla Hatchback | 36 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2019 40335 Corolla Hatchback XSE | 33 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2019 40244 Corolla LE Eco | 34 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars   
+2019 40245 Corolla LE Eco | 33 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars 2-mode (Normal/Eco) Transmission  
+2020 41217 Corolla | 33 1.8 4 Automatic (variable gear ratios) Fro Compact Cars   
+2020 41218 Corolla | 33 1.8 4 Manual 6-spd Fro Compact Cars   
+2020 41213 Corolla | 34 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2020 41215 Corolla | 32 2.0 4 Manual 6-spd Fro Compact Cars SIDI & PFI  
+2020 42092 Corolla Hatchback | 31 2.0 4 Manual 6-spd Fro Compact Cars SIDI & PFI  
+2020 42093 Corolla Hatchback | 35 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2020 42094 Corolla Hatchback XSE | 33 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2020 41214 Corolla Hybrid | 52 1.8 4 Automatic (variable gear ratios) Fro Compact Cars Hybrid Hybrid 
+2020 41219 Corolla XLE | 32 1.8 4 Automatic (variable gear ratios) Fro Compact Cars   
+2020 41216 Corolla XSE | 34 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2021 42582 Corolla | 33 1.8 4 Automatic (variable gear ratios) Fro Compact Cars   
+2021 42583 Corolla | 33 1.8 4 Manual 6-spd Fro Compact Cars   
+2021 42587 Corolla | 34 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2021 42588 Corolla | 32 2.0 4 Manual 6-spd Fro Compact Cars SIDI & PFI  
+2021 43298 Corolla APEX | 34 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2021 43299 Corolla APEX | 31 2.0 4 Manual 6-spd Fro Compact Cars SIDI & PFI  
+2021 42745 Corolla Hatchback | 31 2.0 4 Manual 6-spd Fro Compact Cars SIDI & PFI  
+2021 42746 Corolla Hatchback | 35 2.0 4 Automatic (AM-S10) Fro Compact Cars SIDI & PFI  
+2021 42747 Corolla Hatchback XSE | 33 2.0 4 Automatic (AM-S10) Fro Compact Cars SIDI & PFI  
+2021 42585 Corolla Hybrid | 52 1.8 4 Automatic (variable gear ratios) Fro Compact Cars Hybrid Hybrid 
+2021 42584 Corolla XLE | 32 1.8 4 Automatic (variable gear ratios) Fro Compact Cars   
+2021 42589 Corolla XSE | 34 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2022 44070 Corolla | 33 1.8 4 Automatic (variable gear ratios) Fro Compact Cars   
+2022 44071 Corolla | 33 1.8 4 Manual 6-spd Fro Compact Cars   
+2022 44074 Corolla | 34 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2022 44075 Corolla | 32 2.0 4 Manual 6-spd Fro Compact Cars SIDI & PFI  
+2022 44077 Corolla APEX | 34 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2022 44078 Corolla APEX | 31 2.0 4 Manual 6-spd Fro Compact Cars SIDI & PFI  
+2022 44237 Corolla Hatchback | 31 2.0 4 Manual 6-spd Fro Compact Cars SIDI & PFI  
+2022 44238 Corolla Hatchback | 35 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2022 44239 Corolla Hatchback XSE | 33 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2022 44073 Corolla Hybrid | 52 1.8 4 Automatic (variable gear ratios) Fro Compact Cars Hybrid Hybrid 
+2022 44072 Corolla XLE | 32 1.8 4 Automatic (variable gear ratios) Fro Compact Cars   
+2022 44076 Corolla XSE | 34 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2023 45931 Corolla | 35 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2023 45932 Corolla | 34 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI; 3-mode  
+2023 45899 Corolla Hatchback | 35 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2023 45900 Corolla Hatchback XSE | 33 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2023 45929 Corolla Hybrid | 47 1.8 4 Automatic (variable gear ratios) Fro Compact Cars Hybrid; with Sport mode Hybrid 
+2023 46131 Corolla Hybrid | 50 1.8 4 Automatic (variable gear ratios) Fro Compact Cars Hybrid Hybrid 
+2023 45930 Corolla Hybrid AWD | 44 1.8 4 Automatic (variable gear ratios) All Compact Cars Hybrid; with Sport mode Hybrid 
+2023 46132 Corolla Hybrid AWD | 48 1.8 4 Automatic (variable gear ratios) All Compact Cars Hybrid Hybrid 
+2023 46218 GR Corolla | 24 1.6 3 Manual 6-spd All Subcompact Cars SIDI & PFI  T
+2024 47343 Corolla | 35 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2024 47344 Corolla | 34 2.0 4 Automatic (AV-S10) Fro Compact Cars 3-mode (Sport/Normal/Eco)  
+2024 47345 Corolla Hatchback | 35 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2024 47346 Corolla Hatchback XSE | 33 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2024 47339 Corolla Hybrid (Normal/Eco Modes) | 50 1.8 4 Automatic (variable gear ratios) Fro Compact Cars Hybrid Hybrid 
+2024 47340 Corolla Hybrid (Sport/Normal/Eco Modes) | 47 1.8 4 Automatic (variable gear ratios) Fro Compact Cars Hybrid Hybrid 
+2024 47341 Corolla Hybrid AWD (Normal/Eco Modes) | 48 1.8 4 Automatic (variable gear ratios) All Compact Cars Hybrid Hybrid 
+2024 47342 Corolla Hybrid AWD (Sport/Normal/Eco Modes) | 44 1.8 4 Automatic (variable gear ratios) All Compact Cars Hybrid Hybrid 
+2024 47234 GR Corolla | 24 1.6 3 Manual 6-spd All Subcompact Cars SIDI & PFI  T
+2025 48493 Corolla | 35 2.0 4 Automatic (variable gear ratios) Fro Compact Cars SIDI & PFI; 1-mode  
+2025 48494 Corolla | 34 2.0 4 Automatic (variable gear ratios) Fro Compact Cars SIDI & PFI  
+2025 48495 Corolla | 34 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI; 3-mode  
+2025 48496 Corolla FX | 34 2.0 4 Automatic (variable gear ratios) Fro Compact Cars SIDI & PFI  
+2025 47996 Corolla Hatchback | 35 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2025 47997 Corolla Hatchback XSE | 33 2.0 4 Automatic (AV-S10) Fro Compact Cars SIDI & PFI  
+2025 49139 Corolla Hybrid (Normal/Eco Modes) | 50 1.8 4 Automatic (variable gear ratios) Fro Compact Cars Hybrid Hybrid 
+2025 48490 Corolla Hybrid (Sport/Normal/Eco Modes) | 47 1.8 4 Automatic (variable gear ratios) Fro Compact Cars Hybrid Hybrid 
+2025 49140 Corolla Hybrid AWD (Normal/Eco Modes) | 48 1.8 4 Automatic (variable gear ratios) All Compact Cars Hybrid Hybrid 
+2025 48492 Corolla Hybrid AWD (Sport/Normal/Eco Modes) | 44 1.8 4 Automatic (variable gear ratios) All Compact Cars Hybrid Hybrid 
+2025 48595 GR Corolla | 22 1.6 3 Automatic (S8) All Subcompact Cars SIDI & PFI  T
+2025 48596 GR Corolla | 24 1.6 3 Manual 6-spd All Subcompact Cars SIDI & PFI  T
+===== ('Toyota', 'Corolla Cross')
+2022 44588 Corolla Cross | 32 2.0 4 Automatic (AV-S10) Fro Small Sport Utilit SIDI & PFI  
+2022 44593 Corolla Cross 4WD | 30 2.0 4 Automatic (AV-S10) All Small Sport Utilit SIDI & PFI  
+2023 46293 Corolla Cross | 32 2.0 4 Automatic (AV-S10) Fro Small Sport Utilit SIDI & PFI  
+2023 46296 Corolla Cross 4WD | 30 2.0 4 Automatic (AV-S10) All Small Sport Utilit SIDI & PFI  
+2023 47519 Corolla Cross Hybrid AWD | 42 2.0 4 Automatic (AV-S6) All Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2024 47635 Corolla Cross | 32 2.0 4 Automatic (AV-S10) Fro Small Sport Utilit SIDI & PFI  
+2024 47667 Corolla Cross AWD | 30 2.0 4 Automatic (AV-S10) All Small Sport Utilit SIDI & PFI  
+2024 47668 Corolla Cross Hybrid AWD | 42 2.0 4 Automatic (AV-S6) All Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2025 48911 Corolla Cross | 32 2.0 4 Automatic (AV-S10) Fro Small Sport Utilit SIDI & PFI  
+2025 48938 Corolla Cross AWD | 30 2.0 4 Automatic (AV-S10) All Small Sport Utilit SIDI & PFI  
+2025 48939 Corolla Cross Hybrid AWD | 42 2.0 4 Automatic (AV-S6) All Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+===== ('Toyota', 'Highlander')
+2016 37123 Highlander 2WD | 22 2.7 4 Automatic (S6) Fro Small Sport Utilit   
+2016 37124 Highlander 2WD | 21 3.5 6 Automatic (S6) Fro Small Sport Utilit   
+2016 37126 Highlander AWD | 20 3.5 6 Automatic (S6) All Standard Sport Uti   
+2016 37127 Highlander Hybrid AWD | 28 3.5 6 Automatic (AV-S6) All Standard Sport Uti  Hybrid 
+2016 37128 Highlander Hybrid AWD LE Plus | 28 3.5 6 Automatic (AV-S6) All Standard Sport Uti  Hybrid 
+2017 38414 Highlander | 22 2.7 4 Automatic (S6) Fro Small Sport Utilit   
+2017 38416 Highlander | 23 3.5 6 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2017 38423 Highlander AWD | 22 3.5 6 Automatic (S8) All Standard Sport Uti SIDI & PFI; Stop-Start  
+2017 38424 Highlander AWD | 22 3.5 6 Automatic (S8) All Standard Sport Uti SIDI & PFI  
+2017 38427 Highlander AWD LE | 23 3.5 6 Automatic (S8) All Standard Sport Uti SIDI & PFI  
+2017 38425 Highlander Hybrid AWD | 28 3.5 6 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI Hybrid 
+2017 38426 Highlander Hybrid AWD LE Plus | 29 3.5 6 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI Hybrid 
+2017 38415 Highlander LE/XLE/SE/LTD | 23 3.5 6 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2018 39626 Highlander | 22 2.7 4 Automatic (S6) Fro Small Sport Utilit   
+2018 39730 Highlander | 23 3.5 6 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2018 39739 Highlander AWD | 22 3.5 6 Automatic (S8) All Standard Sport Uti SIDI & PFI  
+2018 39740 Highlander AWD | 22 3.5 6 Automatic (S8) All Standard Sport Uti SIDI & PFI; Stop-start  
+2018 39741 Highlander AWD LE | 23 3.5 6 Automatic (S8) All Standard Sport Uti SIDI & PFI  
+2018 39878 Highlander Hybrid AWD | 28 3.5 6 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI Hybrid 
+2018 39879 Highlander Hybrid AWD LE Plus | 29 3.5 6 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI Hybrid 
+2018 39729 Highlander LE/XLE/SE/LTD | 23 3.5 6 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2019 40745 Highlander | 22 2.7 4 Automatic (S6) Fro Small Sport Utilit   
+2019 40747 Highlander | 23 3.5 6 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2019 40763 Highlander AWD | 22 3.5 6 Automatic (S8) All Standard Sport Uti SIDI & PFI  
+2019 40764 Highlander AWD | 22 3.5 6 Automatic (S8) All Standard Sport Uti SIDI & PFI; Stop-Start  
+2019 40765 Highlander AWD LE | 23 3.5 6 Automatic (S8) All Standard Sport Uti SIDI & PFI  
+2019 40766 Highlander Hybrid AWD | 28 3.5 6 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+2019 40767 Highlander Hybrid AWD LE Plus | 29 3.5 6 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+2019 40746 Highlander LE/XLE/SE/LTD | 23 3.5 6 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2020 42379 Highlander | 23 3.5 6 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2020 42380 Highlander | 24 3.5 6 Automatic (S8) Fro Small Sport Utilit SIDI & PFI; Stop-Start  
+2020 42381 Highlander AWD | 23 3.5 6 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2020 42477 Highlander Hybrid | 36 2.5 4 Automatic (AV-S6) Fro Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2020 42478 Highlander Hybrid AWD | 35 2.5 4 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+2020 42479 Highlander Hybrid AWD LTD/PLAT | 35 2.5 4 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+2021 43128 Highlander | 23 3.5 6 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2021 43129 Highlander | 24 3.5 6 Automatic (S8) Fro Small Sport Utilit SIDI & PFI; Stop-Start  
+2021 43137 Highlander AWD | 23 3.5 6 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2021 43130 Highlander Hybrid | 36 2.5 4 Automatic (AV-S6) Fro Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2021 43141 Highlander Hybrid AWD | 35 2.5 4 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+2021 43142 Highlander Hybrid AWD LTD/PLAT | 35 2.5 4 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+2022 44649 Highlander | 23 3.5 6 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2022 44650 Highlander | 24 3.5 6 Automatic (S8) Fro Small Sport Utilit SIDI & PFI; Stop-Start  
+2022 44656 Highlander AWD | 23 3.5 6 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2022 44651 Highlander Hybrid | 36 2.5 4 Automatic (AV-S6) Fro Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2022 44685 Highlander Hybrid AWD | 35 2.5 4 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+2022 44684 Highlander Hybrid AWD LTD/PLAT | 35 2.5 4 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+2023 46146 Highlander | 24 2.4 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  T
+2023 46147 Highlander | 25 2.4 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI; with Stop-start  T
+2023 46155 Highlander AWD | 24 2.4 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  T
+2023 46145 Highlander Hybrid | 36 2.5 4 Automatic (AV-S6) Fro Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2023 46158 Highlander Hybrid AWD | 35 2.5 4 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+2023 46157 Highlander Hybrid AWD LTD/PLAT | 35 2.5 4 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+2024 47637 Highlander | 25 2.4 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI; with Stop-Start  T
+2024 47638 Highlander | 24 2.4 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  T
+2024 47669 Highlander AWD | 24 2.4 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  T
+2024 47636 Highlander Hybrid | 36 2.5 4 Automatic (AV-S6) Fro Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2024 47691 Highlander Hybrid AWD | 35 2.5 4 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+2024 47690 Highlander Hybrid AWD LTD/PLAT | 35 2.5 4 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+2025 48912 Highlander | 25 2.4 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI; with Stop-Start  T
+2025 48913 Highlander | 24 2.4 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  T
+2025 48940 Highlander AWD | 24 2.4 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  T
+2025 48981 Highlander Hybrid AWD | 35 2.5 4 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+2025 48979 Highlander Hybrid AWD LTD/PLAT | 35 2.5 4 Automatic (AV-S6) All Standard Sport Uti SIDI & PFI; Hybrid Hybrid 
+===== ('Toyota', 'Prius')
+2016 37163 Prius | 52 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars  Hybrid 
+2016 37164 Prius Eco | 56 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars  Hybrid 
+2017 38061 Prius | 52 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars  Hybrid 
+2017 38062 Prius Eco | 56 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars  Hybrid 
+2018 39752 Prius | 52 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars  Hybrid 
+2018 39753 Prius Eco | 56 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars  Hybrid 
+2019 41161 Prius | 52 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars Hybrid Hybrid 
+2019 41162 Prius AWD | 50 1.8 4 Automatic (variable gear ratios) Par Midsize Cars Hybrid Hybrid 
+2019 41163 Prius Eco | 56 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars Hybrid Hybrid 
+2020 41915 Prius | 52 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars Hybrid Hybrid 
+2020 41916 Prius AWD | 50 1.8 4 Automatic (variable gear ratios) Par Midsize Cars Hybrid Hybrid 
+2020 41917 Prius Eco | 56 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars Hybrid Hybrid 
+2020 41716 Prius c | 46 1.5 4 Automatic (variable gear ratios) Fro Compact Cars Hybrid Hybrid 
+2021 42808 Prius | 52 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars Hybrid Hybrid 
+2021 42809 Prius AWD | 49 1.8 4 Automatic (variable gear ratios) Par Midsize Cars Hybrid Hybrid 
+2021 42810 Prius Eco | 56 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars Hybrid Hybrid 
+2022 44079 Prius | 52 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars Hybrid Hybrid 
+2022 44080 Prius AWD | 49 1.8 4 Automatic (variable gear ratios) Par Midsize Cars Hybrid Hybrid 
+2022 44081 Prius Eco | 56 1.8 4 Automatic (variable gear ratios) Fro Midsize Cars Hybrid Hybrid 
+2023 46359 Prius | 57 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2023 46360 Prius AWD | 54 2.0 4 Automatic (variable gear ratios) Par Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2023 46361 Prius AWD XLE/LTD | 49 2.0 4 Automatic (variable gear ratios) Par Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2023 46362 Prius XLE/LTD | 52 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2024 47243 Prius | 57 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2024 47244 Prius AWD | 54 2.0 4 Automatic (variable gear ratios) Par Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2024 47245 Prius AWD XLE/LTD | 49 2.0 4 Automatic (variable gear ratios) Par Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2024 47246 Prius XLE/LTD | 52 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2025 48861 Prius | 57 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2025 48858 Prius AWD | 54 2.0 4 Automatic (variable gear ratios) Par Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2025 48859 Prius AWD XLE/LTD | 49 2.0 4 Automatic (variable gear ratios) Par Midsize Cars SIDI & PFI; Hybrid Hybrid 
+2025 48860 Prius XLE/LTD | 52 2.0 4 Automatic (variable gear ratios) Fro Midsize Cars SIDI & PFI; Hybrid Hybrid 
+===== ('Toyota', 'RAV4')
+2016 37086 RAV4 | 25 2.5 4 Automatic (S6) Fro Small Sport Utilit   
+2016 37088 RAV4 AWD | 25 2.5 4 Automatic (S6) All Small Sport Utilit   
+2016 37110 RAV4 Hybrid AWD | 32 2.5 4 Automatic (AV-S6) All Small Sport Utilit  Hybrid 
+2016 37087 RAV4 LE/XLE | 26 2.5 4 Automatic (S6) Fro Small Sport Utilit   
+2016 37089 RAV4 Limited AWD/SE AWD | 24 2.5 4 Automatic (S6) All Small Sport Utilit   
+2017 38070 RAV4 | 25 2.5 4 Automatic (S6) Fro Small Sport Utilit   
+2017 38073 RAV4 AWD | 25 2.5 4 Automatic (S6) All Small Sport Utilit   
+2017 38075 RAV4 Hybrid AWD | 32 2.5 4 Automatic (AV-S6) All Small Sport Utilit  Hybrid 
+2017 38071 RAV4 LE/XLE | 26 2.5 4 Automatic (S6) Fro Small Sport Utilit   
+2017 38074 RAV4 Limited AWD/SE AWD | 24 2.5 4 Automatic (S6) All Small Sport Utilit   
+2018 39365 RAV4 | 25 2.5 4 Automatic (S6) Fro Small Sport Utilit   
+2018 39371 RAV4 AWD | 25 2.5 4 Automatic (S6) All Small Sport Utilit   
+2018 39373 RAV4 Hybrid AWD | 32 2.5 4 Automatic (AV-S6) All Small Sport Utilit  Hybrid 
+2018 39366 RAV4 LE/XLE | 26 2.5 4 Automatic (S6) Fro Small Sport Utilit   
+2018 39372 RAV4 Limited AWD/SE AWD | 24 2.5 4 Automatic (S6) All Small Sport Utilit   
+2019 41122 RAV4 | 30 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2019 41126 RAV4 AWD | 28 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2019 41127 RAV4 AWD | 30 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI; Stop-Start  
+2019 41307 RAV4 Hybrid AWD | 40 2.5 4 Automatic (AV-S6) All Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2020 42181 RAV4 | 30 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2020 42182 RAV4 | 30 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI; Stop-Start  
+2020 42185 RAV4 AWD | 28 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2020 42186 RAV4 AWD | 29 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI; Stop-Start  
+2020 42189 RAV4 AWD LE | 30 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2020 42188 RAV4 AWD TRD OFFROAD | 27 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2020 42187 RAV4 Hybrid AWD | 40 2.5 4 Automatic (AV-S6) All Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2021 42959 RAV4 | 30 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI; Stop-Start  
+2021 42960 RAV4 | 30 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI; Stop-Start  
+2021 42968 RAV4 AWD | 29 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI; Stop-Start  
+2021 42969 RAV4 AWD | 28 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2021 42971 RAV4 AWD LE | 30 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2021 42970 RAV4 AWD TRD OFFROAD | 28 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2021 42972 RAV4 Hybrid  AWD | 40 2.5 4 Automatic (AV-S6) All Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2022 44991 RAV4 | 30 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2022 44992 RAV4 | 30 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI; Stop-Start  
+2022 45005 RAV4 AWD | 28 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2022 45006 RAV4 AWD | 29 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI; Stop-Start  
+2022 45008 RAV4 AWD LE | 30 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2022 45007 RAV4 AWD TRD OFFROAD | 28 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2022 45009 RAV4 Hybrid AWD | 40 2.5 4 Automatic (AV-S6) All Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2023 46067 RAV4 | 30 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2023 46068 RAV4 | 30 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI; Stop-Start  
+2023 46074 RAV4 AWD | 28 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2023 46075 RAV4 AWD | 29 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI; Stop-Start  
+2023 46077 RAV4 AWD LE | 30 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2023 46076 RAV4 AWD TRD OFFROAD | 28 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2023 46078 RAV4 Hybrid AWD | 40 2.5 4 Automatic (AV-S6) All Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2023 46080 RAV4 Hybrid AWD Woodland Edition | 37 2.5 4 Automatic (AV-S6) All Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2024 47374 RAV4 | 30 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2024 47387 RAV4 AWD | 29 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI; with Stop-Start  
+2024 47388 RAV4 AWD | 28 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2024 47390 RAV4 AWD LE | 30 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2024 47389 RAV4 AWD TRD OFFROAD | 28 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2024 47392 RAV4 Hybrid AWD | 39 2.5 4 Automatic (AV-S6) All Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2024 47391 RAV4 Hybrid AWD Woodland Edition | 37 2.5 4 Automatic (AV-S6) All Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2025 48910 RAV4 | 30 2.5 4 Automatic (S8) Fro Small Sport Utilit SIDI & PFI  
+2025 48933 RAV4 AWD | 29 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI; with Stop-Start  
+2025 48934 RAV4 AWD | 28 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2025 48935 RAV4 AWD LE | 30 2.5 4 Automatic (S8) All Small Sport Utilit SIDI & PFI  
+2025 48937 RAV4 Hybrid AWD | 39 2.5 4 Automatic (AV-S6) All Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+2025 48936 RAV4 Hybrid AWD Woodland Edition | 37 2.5 4 Automatic (AV-S6) All Small Sport Utilit SIDI & PFI; Hybrid Hybrid 
+===== ('Toyota', 'Sienna')
+2016 37157 Sienna 2WD | 21 3.5 6 Automatic (S6) Fro Minivan - 2WD   
+2016 37158 Sienna AWD | 19 3.5 6 Automatic (S6) All Minivan - 4WD   
+2017 37996 Sienna 2WD | 22 3.5 6 Automatic (S8) Fro Minivan - 2WD SIDI & PFI  
+2017 37997 Sienna AWD | 20 3.5 6 Automatic (S8) All Minivan - 4WD SIDI & PFI  
+2018 39726 Sienna 2WD | 22 3.5 6 Automatic (S8) Fro Minivan - 2WD SIDI & PFI  
+2018 39727 Sienna AWD | 20 3.5 6 Automatic (S8) All Minivan - 4WD SIDI & PFI  
+2019 40546 Sienna 2WD | 22 3.5 6 Automatic (S8) Fro Minivan - 2WD SIDI & PFI  
+2019 40547 Sienna AWD | 20 3.5 6 Automatic (S8) All Minivan - 4WD SIDI & PFI  
+2020 41386 Sienna 2WD | 21 3.5 6 Automatic (S8) Fro Minivan - 2WD SIDI & PFI  
+2020 41387 Sienna AWD | 20 3.5 6 Automatic (S8) All Minivan - 4WD SIDI & PFI  
+2021 43470 Sienna Hybrid 2WD | 36 2.5 4 Automatic (AV-S6) Fro Minivan - 2WD SIDI & PFI; Hybrid Hybrid 
+2021 43471 Sienna Hybrid AWD | 35 2.5 4 Automatic (AV-S6) All Minivan - 4WD SIDI & PFI; Hybrid Hybrid 
+2022 44551 Sienna 2WD | 36 2.5 4 Automatic (AV-S6) Fro Minivan - 2WD SIDI & PFI; Hybrid Hybrid 
+2022 44552 Sienna AWD | 35 2.5 4 Automatic (AV-S6) All Minivan - 4WD SIDI & PFI; Hybrid Hybrid 
+2023 45948 Sienna 2WD | 36 2.5 4 Automatic (AV-S6) Fro Minivan - 2WD SIDI & PFI; Hybrid Hybrid 
+2023 45949 Sienna AWD | 35 2.5 4 Automatic (AV-S6) All Minivan - 4WD SIDI & PFI; Hybrid Hybrid 
+2024 47252 Sienna 2WD | 36 2.5 4 Automatic (AV-S6) Fro Minivan - 2WD SIDI & PFI; Hybrid Hybrid 
+2024 47254 Sienna AWD | 35 2.5 4 Automatic (AV-S6) All Minivan - 4WD SIDI & PFI; Hybrid Hybrid 
+2025 48904 Sienna 2WD | 36 2.5 4 Automatic (AV-S6) Fro Minivan - 2WD SIDI & PFI; Hybrid Hybrid 
+2025 48905 Sienna AWD | 35 2.5 4 Automatic (AV-S6) All Minivan - 4WD SIDI & PFI; Hybrid Hybrid 
+===== ('Volkswagen', 'Jetta')
+2016 36822 Jetta | 32 1.4 4 Automatic (S6) Fro Compact Cars SIDI  T
+2016 37074 Jetta | 33 1.4 4 Manual 5-spd Fro Compact Cars SIDI  T
+2016 36674 Jetta | 29 1.8 4 Automatic (S6) Fro Compact Cars SIDI  T
+2016 36741 Jetta | 29 1.8 4 Manual 5-spd Fro Compact Cars SIDI  T
+2016 36677 Jetta | 27 2.0 4 Automatic (AM-S6) Fro Compact Cars SIDI  T
+2016 36678 Jetta | 27 2.0 4 Manual 6-spd Fro Compact Cars SIDI  T
+2016 36821 Jetta Hybrid | 44 1.4 4 Automatic (AM-S7) Fro Compact Cars SIDI Hybrid T
+2017 37917 Jetta | 32 1.4 4 Automatic (S6) Fro Compact Cars SIDI  T
+2017 37918 Jetta | 33 1.4 4 Manual 5-spd Fro Compact Cars SIDI  T
+2017 37976 Jetta | 29 1.8 4 Automatic (S6) Fro Compact Cars SIDI  T
+2017 37974 Jetta | 27 2.0 4 Automatic (AM-S6) Fro Compact Cars SIDI  T
+2017 37975 Jetta | 27 2.0 4 Manual 6-spd Fro Compact Cars SIDI  T
+2018 39038 Jetta | 32 1.4 4 Automatic (S6) Fro Compact Cars SIDI  T
+2018 39039 Jetta | 33 1.4 4 Manual 5-spd Fro Compact Cars SIDI  T
+2018 39228 Jetta | 28 1.8 4 Automatic (S6) Fro Compact Cars SIDI  T
+2018 39229 Jetta | 27 2.0 4 Automatic (AM-S6) Fro Compact Cars SIDI  T
+2019 39875 Jetta | 34 1.4 4 Automatic (S8) Fro Compact Cars SIDI  T
+2019 39876 Jetta | 34 1.4 4 Manual 6-spd Fro Compact Cars SIDI  T
+2019 41202 Jetta GLI | 28 2.0 4 Manual 6-spd Fro Compact Cars SIDI  T
+2019 41203 Jetta GLI | 28 2.0 4 Automatic (AM-S7) Fro Compact Cars SIDI  T
+2020 42431 Jetta | 34 1.4 4 Automatic (S8) Fro Compact Cars SIDI  T
+2020 42432 Jetta | 34 1.4 4 Manual 6-spd Fro Compact Cars SIDI  T
+2020 42125 Jetta | 28 2.0 4 Manual 6-spd Fro Compact Cars SIDI  T
+2020 42126 Jetta | 28 2.0 4 Automatic (AM-S7) Fro Compact Cars SIDI  T
+2021 43248 Jetta | 33 1.4 4 Automatic (S8) Fro Compact Cars SIDI  T
+2021 43249 Jetta | 34 1.4 4 Manual 6-spd Fro Compact Cars SIDI  T
+2021 43246 Jetta GLI | 28 2.0 4 Automatic (AM-S7) Fro Compact Cars SIDI  T
+2021 43247 Jetta GLI | 28 2.0 4 Manual 6-spd Fro Compact Cars SIDI  T
+2022 44624 Jetta | 34 1.5 4 Manual 6-spd Fro Compact Cars SIDI  T
+2022 44757 Jetta | 35 1.5 4 Automatic (S8) Fro Compact Cars SIDI  T
+2022 44756 Jetta SE/SEL | 33 1.5 4 Automatic (S8) Fro Compact Cars SIDI  T
+2023 45511 Jetta | 34 1.5 4 Manual 6-spd Fro Compact Cars SIDI  T
+2023 45512 Jetta | 35 1.5 4 Automatic (S8) Fro Compact Cars SIDI  T
+2023 45513 Jetta Sport/SE/SEL | 33 1.5 4 Automatic (S8) Fro Compact Cars SIDI  T
+2024 46782 Jetta | 34 1.5 4 Manual 6-spd Fro Compact Cars SIDI  T
+2024 47055 Jetta | 34 1.5 4 Automatic (S8) Fro Compact Cars SIDI  T
+2024 47056 Jetta Sport/SE/SEL | 33 1.5 4 Automatic (S8) Fro Compact Cars SIDI  T
+2025 48172 Jetta | 33 1.5 4 Automatic (S8) Fro Compact Cars SIDI  T
+2025 48000 Jetta Sport/SE/SEL | 33 1.5 4 Automatic (S8) Fro Compact Cars SIDI  T

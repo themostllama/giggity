@@ -1,0 +1,52 @@
+PASS own: gas field '--' empty 
+PASS own: MPG entry options --/Average/Range -> ["","avg","range"]
+PASS own: Make shown at '--', no row yet 
+PASS own: prompt shown before gas/MPG 
+PASS own: picking make shows Model, Year, Odometer together 
+own: Sentra years 2025,2024,2023,2022,2021,2020,2019,2018,2017,2016
+PASS own: Sentra 2025 auto-fills Average 34 -> 34
+PASS Own: DOM order top to bottom (mode > gas > mpg-text > mpg-entry > mpg-value > make > model/year/odo row > car cost > hours+company row > mph > type of pay > total cost per mile > cost per hour summary > you keep per hour > footer) -> 117,180,222,291,346,401,439,605,1026,1404,1531,1670,2390,2491,2554
+PASS Own: Model, Year, Odometer in one row -> -698,-698,-698
+PASS Own: no gas price slider 
+PASS Own: no separate top gig picker (only one Gig company select) 
+PASS Own: no insurance field 
+SHOT /workspace/dgp-car/shots/order-own.png
+PASS own: gas per mile = $3.00 / 34 = 0.09 -> Gas per mile: best $0.09 (at 34 mpg, the high end) to worst $0.09 (at 34 mpg, the low end)
+PASS own: live update gas 3.40 -> 0.10/mi, no button -> Gas per mile: best $0.10 (at 34 mpg, the high end) to worst $0.10 (at 34 mpg, the low end)
+PASS own: You keep per hour updates live when pay changes -> You keep per hour: $7.02–$13.90 -> You keep per hour: $10.02–$16.90
+  Own Sentra year labels: [["","--"],["2025","2025"],["2024","2024 (MPG only)"],["2023","2023 (MPG only)"],["2022","2022 (MPG only)"],["2021","2021 (MPG only)"],["2020","2020"],["2019","2019 (MPG only)"],["2018","2018 (MPG only)"],["2017","2017 (MPG only)"],["2016","2016 (MPG only)"]]
+PASS Own: Sentra 2020 age = 2026 - 2020 = 6 -> Published average (Edmunds, new to 75,000 mi)	33.6¢/mi
+PASS Own: Sentra 2025 vs 2020 cost per mile differs (age-based maintenance) -> 30.5¢/mi vs 42.8¢/mi
+  Sentra 2025: 30.5¢/mi | Sentra 2020 : 42.8¢/mi
+PASS Own: odometer does not change car cost per mile 
+PASS Own: Sentra 2016 (MPG only) falls back to typed cost per mile, MPG 32 filled -> No Edmunds cost-to-own figure for the 2016 Nissan Sentra here (MPG only), so type your car cost per mile (not gas)
+PASS Own: choosing MPG resets Make to '--' and hides row 
+PASS Own: no car -> manual cost-per-mile box shown 
+PASS Own: total cost per mile = gas 3.40/30 + 0.25 -> Total cost per mile: $0.36 to $0.36 (gas + car cost)
+PASS Own: car cost per hour = 0.25 x 20-37 mi -> $5.00–$9.25 (25¢/mi × 20–37 mi)
+PASS rent: gas field '--' empty 
+PASS rent: MPG entry options --/Average/Range -> ["","avg","range"]
+PASS rent: Make shown at '--', no row yet 
+PASS rent: prompt shown before gas/MPG 
+PASS rent: picking make shows Model, Year, Odometer together 
+rent: Sentra years 2025,2024,2023,2022,2021,2020,2019,2018,2017,2016
+PASS rent: Sentra 2025 auto-fills Average 34 -> 34
+PASS Rent/Lease: DOM order top to bottom (mode > gas > mpg-text > mpg-entry > mpg-value > make > model/year/odo row > car cost > hours+company row > mph > type of pay > total cost per mile > cost per hour summary > you keep per hour > footer) -> 117,180,222,291,346,401,439,590,786,1164,1291,1430,2256,2387,2450
+PASS Rent/Lease: Model, Year, Odometer in one row -> -458,-458,-458
+PASS Rent/Lease: no gas price slider 
+PASS Rent/Lease: no separate top gig picker (only one Gig company select) 
+PASS Rent/Lease: no insurance field 
+SHOT /workspace/dgp-car/shots/order-rent.png
+PASS rent: gas per mile = $3.00 / 34 = 0.09 -> Gas per mile: best $0.09 (at 34 mpg, the high end) to worst $0.09 (at 34 mpg, the low end)
+PASS rent: live update gas 3.40 -> 0.10/mi, no button -> Gas per mile: best $0.10 (at 34 mpg, the high end) to worst $0.10 (at 34 mpg, the low end)
+PASS rent: You keep per hour updates live when pay changes -> You keep per hour: $14.03–$15.73 -> You keep per hour: $17.03–$18.73
+PASS Rent: total cost per mile = gas + rental share at 8 hrs -> Total cost per mile: $0.22 to $0.31 (gas + rental share at 8 hrs)
+PASS Rent: rental share per hour = daily / 8 -> $4.27 ($34.14 ÷ 8 hrs)
+PASS Rent: Average 34 -> Range 34/34 
+PASS Rent: manual MPG resets Make, hides row 
+PASS Rent: range 28-34 gas per mile best 0.10 worst 0.12 -> Gas per mile: best $0.10 (at 34 mpg, the high end) to worst $0.12 (at 28 mpg, the low end)
+PASS Rent: Range 28/34 -> Average 31 
+PASS Rent: Corolla 2025 fills its EPA MPG -> 35
+PASS Rent: entry '--' shows prompt 
+page errors: []
+TOTAL pass 44 fail 0

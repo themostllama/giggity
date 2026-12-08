@@ -1,0 +1,14 @@
+      {car === "rent" && (
+        <div style={{ marginBottom: 16 }}>
+          <div style={wrap}>
+            <div style={{ flex: "1 1 140px" }}><Input label="Your car's MPG (required)" type="number" placeholder="e.g. 30" value={mpgText} onChange={(v: string) => setMpgText(v)} /></div>
+          </div>
+          <div style={{ ...small, marginBottom: 8 }}>Not sure of your MPG? Look it up in the EPA's fuel economy data (model years 2012 to 2026, gasoline and regular hybrids). Choosing a car there fills the MPG box above.</div>
+          <div style={wrap}>
+            <div style={{ flex: "1 1 120px" }}><Select label="Year" placeholder="Year" options={luYears.map((y: string) => ({ value: y, label: y }))} value={luYear} onChange={(v: string) => { setLuYear(v); setLuMake(""); setLuModel(""); setLuVar(""); }} /></div>
+            {luYear !== "" && <div style={{ flex: "1 1 160px" }}><Select label="Make" placeholder="Make" options={luMakes.map((m: string) => ({ value: m, label: m }))} value={luMake} onChange={(v: string) => { setLuMake(v); setLuModel(""); setLuVar(""); }} /></div>}
+            {luMake !== "" && <div style={{ flex: "1 1 200px" }}><Select label="Model" placeholder="Model" options={luModels.map((m: string) => ({ value: m, label: m }))} value={luModel} onChange={pickLuModel} /></div>}
+            {luList.length > 1 && <div style={{ flex: "1 1 240px" }}><Select label="Engine and transmission" placeholder="Select one" options={luList.map((p: number, i: number) => ({ value: String(i), label: `${Math.floor(p / 10000)} mpg, ${EPA_DESC[p % 10000]}` }))} value={luVar} onChange={(v: string) => { setLuVar(v); setMpgText(String(Math.floor(luList[parseInt(v, 10)] / 10000))); }} /></div>}
+          </div>
+        </div>
+      )}

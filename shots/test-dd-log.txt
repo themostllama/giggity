@@ -1,0 +1,87 @@
+PASS Own mode: Rent/Lease block not rendered 
+[1 default] {"gas":"","entry":"","avg":"(absent)","low":"(absent)","high":"(absent)","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":"Enter gas price and MPG or pick a car to see your results.","src":"Choose an MPG or pick a car. Nothing is assumed until you do.","gpm":null} | gasLow/hr:  | gasHigh/hr: 
+PASS 1 Default: gas price input present, empty, placeholder '--', hint 'per gallon' 
+PASS 1 Default: no gas price slider in Rent/Lease 
+PASS 1 Default: MPG entry '--' 
+PASS 1 Default: MPG entry options --, Average, Range -> ["--","Average","Range"]
+PASS 1 Default: no MPG dropdowns while entry is '--' 
+PASS 1 Default: Make shown at '--', no row 
+PASS 1 Default: prompt 'Enter gas price and MPG or pick a car…' -> Enter gas price and MPG or pick a car to see your results.
+PASS 1 Default: instruction line present 
+SHOT /workspace/dgp-car/shots/dd-before.png
+[gas 2.75, no MPG] {"gas":"2.75","entry":"","avg":"(absent)","low":"(absent)","high":"(absent)","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":"Enter gas price and MPG or pick a car to see your results.","src":"Choose an MPG or pick a car. Nothing is assumed until you do.","gpm":null} | gasLow/hr:  | gasHigh/hr: 
+PASS Gas 2.75 typed but no MPG: prompt still shown 
+PASS 2 Entry=Average: one 'Average MPG' dropdown, no Low/High 
+PASS 2 Average options: '--' + 15..60 -> 47 options, first --, 15..60
+PASS 2 Average starts at '--'; prompt still shown (no MPG) 
+[2 Average 30, gas 2.75] {"gas":"2.75","entry":"avg","avg":"30","low":"(absent)","high":"(absent)","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":null,"src":"Active source: your chosen MPG, 30 mpg.","gpm":"Gas per mile: best $0.09 (at 30 mpg, the high end) to worst $0.09 (at 30 mpg, the low end)"} | gasLow/hr: $1.83 (20 mi/hr at 30 mpg) | gasHigh/hr: $3.39 (37 mi/hr at 30 mpg)
+PASS 2 Prompt gone 
+PASS 2 Gas per mile best=worst=2.75/30 -> Gas per mile: best $0.09 (at 30 mpg, the high end) to worst $0.09 (at 30 mpg, the low end)
+PASS 2 Gas low per hour = 20 x 2.75/30 -> $1.83 (20 mi/hr at 30 mpg) vs $1.83
+PASS 2 Gas high per hour = 37 x 2.75/30 -> $3.39 (37 mi/hr at 30 mpg) vs $3.39
+PASS 2 Active source 'your chosen MPG' -> Active source: your chosen MPG, 30 mpg.
+SHOT /workspace/dgp-car/shots/dd-average.png
+[2b gas 3.10, Average 30] {"gas":"3.10","entry":"avg","avg":"30","low":"(absent)","high":"(absent)","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":null,"src":"Active source: your chosen MPG, 30 mpg.","gpm":"Gas per mile: best $0.10 (at 30 mpg, the high end) to worst $0.10 (at 30 mpg, the low end)"} | gasLow/hr: $2.07 (20 mi/hr at 30 mpg) | gasHigh/hr: $3.82 (37 mi/hr at 30 mpg)
+PASS Gas 3.10 updates live: gas per mile 3.10/30 -> Gas per mile: best $0.10 (at 30 mpg, the high end) to worst $0.10 (at 30 mpg, the low end)
+PASS Gas 3.10 updates gas per hour -> $2.07 (20 mi/hr at 30 mpg) / $3.82 (37 mi/hr at 30 mpg) vs $2.07 / $3.82
+[2c gas back to 2.75] {"gas":"2.75","entry":"avg","avg":"30","low":"(absent)","high":"(absent)","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":null,"src":"Active source: your chosen MPG, 30 mpg.","gpm":"Gas per mile: best $0.09 (at 30 mpg, the high end) to worst $0.09 (at 30 mpg, the low end)"} | gasLow/hr: $1.83 (20 mi/hr at 30 mpg) | gasHigh/hr: $3.39 (37 mi/hr at 30 mpg)
+PASS Gas back to 2.75 restores earlier numbers 
+[3 Range (from Average 30)] {"gas":"2.75","entry":"range","avg":"(absent)","low":"30","high":"30","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":null,"src":"Active source: your chosen MPG, 30 mpg.","gpm":"Gas per mile: best $0.09 (at 30 mpg, the high end) to worst $0.09 (at 30 mpg, the low end)"} | gasLow/hr: $1.83 (20 mi/hr at 30 mpg) | gasHigh/hr: $3.39 (37 mi/hr at 30 mpg)
+PASS 3 Average->Range copies 30 into Low and High -> 30/30
+[3 Range 28/34] {"gas":"2.75","entry":"range","avg":"(absent)","low":"28","high":"34","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":null,"src":"Active source: your chosen MPG, 28 to 34 mpg.","gpm":"Gas per mile: best $0.08 (at 34 mpg, the high end) to worst $0.10 (at 28 mpg, the low end)"} | gasLow/hr: $1.62 (20 mi/hr at 34 mpg) | gasHigh/hr: $3.63 (37 mi/hr at 28 mpg)
+PASS 3 Gas per mile best 2.75/34, worst 2.75/28 -> Gas per mile: best $0.08 (at 34 mpg, the high end) to worst $0.10 (at 28 mpg, the low end)
+PASS 3 Gas per hour low/high -> $1.62 (20 mi/hr at 34 mpg) / $3.63 (37 mi/hr at 28 mpg) vs $1.62 / $3.63
+SHOT /workspace/dgp-car/shots/dd-range.png
+PASS 4 After make: Model/Year/Odometer row shown; MPG still Range 28/34 
+[4 Sentra picked] {"gas":"2.75","entry":"range","avg":"(absent)","low":"34","high":"34","make":"Nissan","model":"Sentra|||S","year":"2025","row":true,"prompt":null,"src":"Active source: the car's EPA combined MPG, 34 mpg.","gpm":"Gas per mile: best $0.08 (at 34 mpg, the high end) to worst $0.08 (at 34 mpg, the low end)"} | gasLow/hr: $1.62 (20 mi/hr at 34 mpg) | gasHigh/hr: $2.99 (37 mi/hr at 34 mpg)
+PASS 4 Full pick: Range auto-fills 34/34 (EPA Sentra) -> 34/34
+PASS 4 Car fields kept: Nissan / Sentra S / 2025, odo 37218 
+PASS 4 Gas price unchanged by car pick (2.75) 
+PASS 4 Live results at 34/34 -> Gas per mile: best $0.08 (at 34 mpg, the high end) to worst $0.08 (at 34 mpg, the low end) | $2.99 (37 mi/hr at 34 mpg)
+PASS 4 Active source 'the car's EPA combined MPG' -> Active source: the car's EPA combined MPG, 34 mpg.
+SHOT /workspace/dgp-car/shots/dd-car.png
+[4b gas 3.10 with car picked] {"gas":"3.10","entry":"range","avg":"(absent)","low":"34","high":"34","make":"Nissan","model":"Sentra|||S","year":"2025","row":true,"prompt":null,"src":"Active source: the car's EPA combined MPG, 34 mpg.","gpm":"Gas per mile: best $0.09 (at 34 mpg, the high end) to worst $0.09 (at 34 mpg, the low end)"} | gasLow/hr: $1.82 (20 mi/hr at 34 mpg) | gasHigh/hr: $3.37 (37 mi/hr at 34 mpg)
+PASS Typing gas price does NOT reset car fields 
+PASS Gas 3.10 with 34/34 -> gas per mile 3.10/34 -> Gas per mile: best $0.09 (at 34 mpg, the high end) to worst $0.09 (at 34 mpg, the low end)
+[5 High changed to 40] {"gas":"2.75","entry":"range","avg":"(absent)","low":"34","high":"40","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":null,"src":"Active source: your chosen MPG, 34 to 40 mpg.","gpm":"Gas per mile: best $0.07 (at 40 mpg, the high end) to worst $0.08 (at 34 mpg, the low end)"} | gasLow/hr: $1.38 (20 mi/hr at 40 mpg) | gasHigh/hr: $2.99 (37 mi/hr at 34 mpg)
+PASS 5 Changing High resets Make to '--' (still visible) and hides row 
+PASS 5 Low stays 34, High 40; source 'your chosen MPG' -> Active source: your chosen MPG, 34 to 40 mpg.
+[6 Range 28/35 -> Average] {"gas":"2.75","entry":"avg","avg":"32","low":"(absent)","high":"(absent)","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":null,"src":"Active source: your chosen MPG, 32 mpg.","gpm":"Gas per mile: best $0.09 (at 32 mpg, the high end) to worst $0.09 (at 32 mpg, the low end)"} | gasLow/hr: $1.72 (20 mi/hr at 32 mpg) | gasHigh/hr: $3.18 (37 mi/hr at 32 mpg)
+PASS 6 Midpoint of 28 and 35 = 31.5, rounds to 32 -> 32
+[6b back to Range] {"gas":"2.75","entry":"range","avg":"(absent)","low":"32","high":"32","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":null,"src":"Active source: your chosen MPG, 32 mpg.","gpm":"Gas per mile: best $0.09 (at 32 mpg, the high end) to worst $0.09 (at 32 mpg, the low end)"} | gasLow/hr: $1.72 (20 mi/hr at 32 mpg) | gasHigh/hr: $3.18 (37 mi/hr at 32 mpg)
+PASS 6b Average 32 -> Range copies 32/32 -> 32/32
+[6c Range 28/34 -> Average] {"gas":"2.75","entry":"avg","avg":"31","low":"(absent)","high":"(absent)","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":null,"src":"Active source: your chosen MPG, 31 mpg.","gpm":"Gas per mile: best $0.09 (at 31 mpg, the high end) to worst $0.09 (at 31 mpg, the low end)"} | gasLow/hr: $1.77 (20 mi/hr at 31 mpg) | gasHigh/hr: $3.28 (37 mi/hr at 31 mpg)
+PASS 6c Midpoint 31 -> 31
+[7 entry '--'] {"gas":"2.75","entry":"","avg":"(absent)","low":"(absent)","high":"(absent)","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":"Enter gas price and MPG or pick a car to see your results.","src":"Choose an MPG or pick a car. Nothing is assumed until you do.","gpm":null} | gasLow/hr:  | gasHigh/hr: 
+PASS 7 Entry '--': no MPG dropdowns, prompt shown, results hidden -> Enter gas price and MPG or pick a car to see your results.
+PASS 7 Gas price field still shown with 2.75 
+[extra: entry '--', pick Toyota Corolla] {"gas":"2.75","entry":"avg","avg":"35","low":"(absent)","high":"(absent)","make":"Toyota","model":"Corolla|||LE","year":"2025","row":true,"prompt":null,"src":"Active source: the car's EPA combined MPG, 35 mpg.","gpm":"Gas per mile: best $0.08 (at 35 mpg, the high end) to worst $0.08 (at 35 mpg, the low end)"} | gasLow/hr: $1.57 (20 mi/hr at 35 mpg) | gasHigh/hr: $2.91 (37 mi/hr at 35 mpg)
+PASS Car pick while entry '--' switches to Average with EPA 35 -> avg/35
+[extra: switch to Range with car] {"gas":"2.75","entry":"range","avg":"(absent)","low":"35","high":"35","make":"Toyota","model":"Corolla|||LE","year":"2025","row":true,"prompt":null,"src":"Active source: the car's EPA combined MPG, 35 mpg.","gpm":"Gas per mile: best $0.08 (at 35 mpg, the high end) to worst $0.08 (at 35 mpg, the low end)"} | gasLow/hr: $1.57 (20 mi/hr at 35 mpg) | gasHigh/hr: $2.91 (37 mi/hr at 35 mpg)
+PASS Entry change alone keeps car (Toyota, row shown) 
+[extra: only High 35] {"gas":"2.75","entry":"range","avg":"(absent)","low":"","high":"35","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":null,"src":"Active source: your chosen MPG, 35 mpg. (Only one MPG is set, so it is used for both.)","gpm":"Gas per mile: best $0.08 (at 35 mpg, the high end) to worst $0.08 (at 35 mpg, the low end)"} | gasLow/hr: $1.57 (20 mi/hr at 35 mpg) | gasHigh/hr: $2.91 (37 mi/hr at 35 mpg)
+PASS Only High set: used for both -> Active source: your chosen MPG, 35 mpg. (Only one MPG is set, so it is used for both.)
+[extra: Low 45 High 30] {"gas":"2.75","entry":"range","avg":"(absent)","low":"45","high":"30","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":null,"src":"Active source: your chosen MPG, 30 to 45 mpg. (Low was higher than High, so they were swapped.)","gpm":"Gas per mile: best $0.06 (at 45 mpg, the high end) to worst $0.09 (at 30 mpg, the low end)"} | gasLow/hr: $1.22 (20 mi/hr at 45 mpg) | gasHigh/hr: $3.39 (37 mi/hr at 30 mpg)
+PASS Low > High: swapped with note; best at 45, worst at 30 -> Active source: your chosen MPG, 30 to 45 mpg. (Low was higher than High, so they were swapped.) | Gas per mile: best $0.06 (at 45 mpg, the high end) to worst $0.09 (at 30 mpg, the low end)
+[extra: gas 0] {"gas":"0","entry":"range","avg":"(absent)","low":"45","high":"30","make":"","model":"(absent)","year":"(absent)","row":false,"prompt":"Enter gas price and MPG or pick a car to see your results.","src":"Active source: your chosen MPG, 30 to 45 mpg. (Low was higher than High, so they were swapped.)","gpm":"Enter a gas price above to see gas per mile"} | gasLow/hr:  | gasHigh/hr: 
+PASS Gas 0 invalid: prompt shown 
+PASS Own: no Rent gas/MPG block 
+FAIL Own: gas price slider still present 
+OWN 2025 Sentra (Nissan Sentra S (2025)): odo 12000 -> ["Published average (Edmunds, new to 75,000 mi): 34.1¢/mi","Adjusted for age 1 years: 30.5¢/mi (-3.6¢)"] | odo 150000 -> ["Published average (Edmunds, new to 75,000 mi): 34.1¢/mi","Adjusted for age 1 years: 30.5¢/mi (-3.6¢)"]
+   explanation: Only maintenance and repairs are adjusted. CarEdge's published Nissan Sentra maintenance-and-repair cost at age 1 years (2026 minus the 2025 model year) is 0.65 times its year 1 to 5 average, applied to AAA's 10.1¢ per mile maintenance, repair and tires figure. Depreciation, insurance, financing and taxes are not adjusted (no cited per-mile source).
+PASS Own 2025 Sentra: changing odometer 12000 -> 150000 doesn't change estimate 
+PASS Own 2025 Sentra: odometer optional note shown, label '(optional)' 
+OWN 2024 Camry gas (Toyota Camry (gas) LE (2024)): odo 12000 -> ["Published average (Edmunds, new to 75,000 mi): 37.5¢/mi","Adjusted for age 2 years: 35.2¢/mi (-2.2¢)"] | odo 150000 -> ["Published average (Edmunds, new to 75,000 mi): 37.5¢/mi","Adjusted for age 2 years: 35.2¢/mi (-2.2¢)"]
+   explanation: Only maintenance and repairs are adjusted. CarEdge's published Toyota Camry maintenance-and-repair cost at age 2 years (2026 minus the 2024 model year) is 0.78 times its year 1 to 5 average, applied to AAA's 10.1¢ per mile maintenance, repair and tires figure. Depreciation, insurance, financing and taxes are not adjusted (no cited per-mile source).
+PASS Own 2024 Camry gas: changing odometer 12000 -> 150000 doesn't change estimate 
+PASS Own 2024 Camry gas: odometer optional note shown, label '(optional)' 
+OWN 2025 Corolla Cross (Toyota Corolla Cross L (2025)): odo 12000 -> ["Published average (Edmunds, new to 75,000 mi): 33¢/mi","Adjusted for age 1 years: 29.6¢/mi (-3.4¢)"] | odo 150000 -> ["Published average (Edmunds, new to 75,000 mi): 33¢/mi","Adjusted for age 1 years: 29.6¢/mi (-3.4¢)"]
+   explanation: Generic adjustment: no per-model maintenance curve was found for this model. Only maintenance and repairs are adjusted, using the Argonne 2021 fleet curve (about $0.06 to 0.08 per mile in year 1 rising roughly linearly to $0.29 to 0.34 in year 15; midpoints used). That curve is 0.67 times its year 1 to 5 level at age 1 years (2026 minus the 2025 model year), applied to AAA's 10.1¢ per mile maintenance, repair and tires figure. Depreciation, insurance, financing and taxes are not adjusted.
+PASS Own 2025 Corolla Cross: changing odometer 12000 -> 150000 doesn't change estimate 
+PASS Own 2025 Corolla Cross: odometer optional note shown, label '(optional)' 
+OWN 2024 Forte (Kia Forte LX (2024)): odo 12000 -> ["Published average (Edmunds, new to 75,000 mi): 33.7¢/mi","Adjusted for age 2 years: 31.1¢/mi (-2.6¢)"] | odo 150000 -> ["Published average (Edmunds, new to 75,000 mi): 33.7¢/mi","Adjusted for age 2 years: 31.1¢/mi (-2.6¢)"]
+   explanation: Only maintenance and repairs are adjusted. CarEdge's published Kia Forte maintenance-and-repair cost at age 2 years (2026 minus the 2024 model year) is 0.75 times its year 1 to 5 average, applied to AAA's 10.1¢ per mile maintenance, repair and tires figure. Depreciation, insurance, financing and taxes are not adjusted (no cited per-mile source).
+PASS Own 2024 Forte: changing odometer 12000 -> 150000 doesn't change estimate 
+PASS Own 2024 Forte: odometer optional note shown, label '(optional)' 
+page errors: []
+TOTAL pass 53 fail 1

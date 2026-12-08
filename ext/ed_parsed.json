@@ -1,0 +1,846 @@
+{
+ "Honda Civic|2025": {
+  "name": "Honda Civic",
+  "year": 2025,
+  "trims": {
+   "2025 Civic Sedan Sport 4dr Sedan (2.0L 4cyl CVT)": {
+    "fuel": 9202,
+    "tco": 34871
+   },
+   "2025 Civic Sedan Sport Touring Hybrid 4dr Sedan (2.0L 4cyl gas/electric hybrid EVT)": {
+    "fuel": 6386,
+    "tco": 38838
+   },
+   "2025 Civic Sedan Sport Hybrid 4dr Sedan (2.0L 4cyl gas/electric hybrid EVT)": {
+    "fuel": 6386,
+    "tco": 36098
+   },
+   "2025 Civic Sedan LX 4dr Sedan (2.0L 4cyl CVT)": {
+    "fuel": 8701,
+    "tco": 32871
+   },
+   "2025 Civic Sedan Si 4dr Sedan (1.5L 4cyl Turbo 6M)": {
+    "fuel": 12411,
+    "tco": 39371
+   },
+   "2025 Civic Sedan Si 4dr Sedan w/Summer Tires (1.5L 4cyl Turbo 6M)": {
+    "fuel": 12411,
+    "tco": 39937
+   },
+   "2025 Civic Hatchback Sport 4dr Hatchback (2.0L 4cyl CVT)": {
+    "fuel": 9202,
+    "tco": 35163
+   },
+   "2025 Civic Hatchback Sport Touring Hybrid 4dr Hatchback (2.0L 4cyl gas/electric hybrid EVT)": {
+    "fuel": 6530,
+    "tco": 41065
+   },
+   "2025 Civic Hatchback Sport Hybrid 4dr Hatchback (2.0L 4cyl gas/electric hybrid EVT)": {
+    "fuel": 6530,
+    "tco": 39957
+   },
+   "2025 Civic Type R Type R 4dr Hatchback (2.0L 4cyl Turbo 6M)": {
+    "fuel": 16028,
+    "tco": 57053
+   }
+  },
+  "na": false,
+  "file": "01M99Z0FG6RWGY1Z6NRGFDVVJC.txt"
+ },
+ "Honda CR-V|2025": {
+  "name": "Honda CR-V",
+  "year": 2025,
+  "trims": {
+   "2025 CR-V SUV Sport-L Hybrid 4dr SUV AWD (2.0L 4cyl gas/electric hybrid EVT)": {
+    "fuel": 8450,
+    "tco": 43544
+   },
+   "2025 CR-V SUV EX-L 4dr SUV AWD (1.5L 4cyl Turbo CVT)": {
+    "fuel": 11184,
+    "tco": 44354
+   },
+   "2025 CR-V SUV Sport Touring Hybrid 4dr SUV AWD (2.0L 4cyl gas/electric hybrid EVT)": {
+    "fuel": 8450,
+    "tco": 43968
+   },
+   "2025 CR-V SUV Sport-L Hybrid 4dr SUV (2.0L 4cyl gas/electric hybrid EVT)": {
+    "fuel": 7825,
+    "tco": 42210
+   },
+   "2025 CR-V SUV EX-L 4dr SUV (1.5L 4cyl Turbo CVT)": {
+    "fuel": 10433,
+    "tco": 42439
+   },
+   "2025 CR-V SUV EX 4dr SUV AWD (1.5L 4cyl Turbo CVT)": {
+    "fuel": 11184,
+    "tco": 42302
+   },
+   "2025 CR-V SUV Sport Hybrid 4dr SUV AWD (2.0L 4cyl gas/electric hybrid EVT)": {
+    "fuel": 8450,
+    "tco": 41209
+   },
+   "2025 CR-V SUV EX 4dr SUV (1.5L 4cyl Turbo CVT)": {
+    "fuel": 10433,
+    "tco": 40379
+   },
+   "2025 CR-V SUV Sport Hybrid 4dr SUV (2.0L 4cyl gas/electric hybrid EVT)": {
+    "fuel": 7825,
+    "tco": 39286
+   },
+   "2025 CR-V SUV LX 4dr SUV AWD (1.5L 4cyl Turbo CVT)": {
+    "fuel": 11184,
+    "tco": 40296
+   },
+   "2025 CR-V SUV LX 4dr SUV (1.5L 4cyl Turbo CVT)": {
+    "fuel": 10433,
+    "tco": 40433
+   }
+  },
+  "na": false,
+  "file": "01M99Z0HREPZN9D1W5FGEV47W7.txt"
+ },
+ "Mazda 3|2025": {
+  "name": "Mazda 3",
+  "year": 2025,
+  "trims": {
+   "2025 3 Sedan 2.5 S Select Sport 4dr Sedan (2.5L 4cyl 6A)": {
+    "fuel": 10098,
+    "tco": 37303
+   },
+   "2025 3 Sedan 2.5 S Preferred 4dr Sedan (2.5L 4cyl 6A)": {
+    "fuel": 10098,
+    "tco": 37215
+   },
+   "2025 3 Sedan 2.5 S 4dr Sedan (2.5L 4cyl 6A)": {
+    "fuel": 10098,
+    "tco": 34958
+   },
+   "2025 3 Sedan 2.5 S Carbon Edition 4dr Sedan AWD (2.5L 4cyl 6A)": {
+    "fuel": 10433,
+    "tco": 40070
+   },
+   "2025 3 Sedan 2.5 Turbo Premium Plus 4dr Sedan AWD (2.5L 4cyl Turbo 6A)": {
+    "fuel": 14257,
+    "tco": 49614
+   },
+   "2025 3 Sedan 2.5 Carbon Turbo 4dr Sedan AWD (2.5L 4cyl Turbo 6A)": {
+    "fuel": 14257,
+    "tco": 46318
+   },
+   "2025 3 Hatchback 2.5 S Select Sport 4dr Hatchback (2.5L 4cyl 6A)": {
+    "fuel": 10433,
+    "tco": 38419
+   },
+   "2025 3 Hatchback 2.5 S Preferred 4dr Hatchback (2.5L 4cyl 6A)": {
+    "fuel": 10433,
+    "tco": 39610
+   },
+   "2025 3 Hatchback 2.5 Turbo Premium Plus 4dr Hatchback AWD (2.5L 4cyl Turbo 6A)": {
+    "fuel": 14797,
+    "tco": 50776
+   },
+   "2025 3 Hatchback 2.5 S Premium 4dr Hatchback (2.5L 4cyl 6M)": {
+    "fuel": 10433,
+    "tco": 41680
+   },
+   "2025 3 Hatchback 2.5 S Carbon Edition 4dr Hatchback AWD (2.5L 4cyl 6A)": {
+    "fuel": 10788,
+    "tco": 42746
+   },
+   "2025 3 Hatchback 2.5 Carbon Turbo 4dr Hatchback AWD (2.5L 4cyl Turbo 6A)": {
+    "fuel": 14797,
+    "tco": 47603
+   },
+   "2025 3 Hatchback 2.5 S 4dr Hatchback (2.5L 4cyl 6A)": {
+    "fuel": 10433,
+    "tco": 37591
+   }
+  },
+  "na": false,
+  "file": "01M9A0ASYBGJXE0A9BQ848JVTK.txt"
+ },
+ "Toyota Camry|2024": {
+  "name": "Toyota Camry",
+  "year": 2024,
+  "trims": {
+   "2024 Camry Sedan SE 4dr Sedan (2.5L 4cyl 8A)": {
+    "fuel": 9785,
+    "tco": 39660
+   },
+   "2024 Camry Sedan LE 4dr Sedan (2.5L 4cyl 8A)": {
+    "fuel": 9785,
+    "tco": 37904
+   },
+   "2024 Camry Sedan XSE 4dr Sedan (2.5L 4cyl 8A)": {
+    "fuel": 10098,
+    "tco": 43348
+   },
+   "2024 Camry Sedan XSE 4dr Sedan (3.5L 6cyl 8A)": {
+    "fuel": 12040,
+    "tco": 47424
+   },
+   "2024 Camry Sedan SE 4dr Sedan AWD (2.5L 4cyl 8A)": {
+    "fuel": 10788,
+    "tco": 43048
+   },
+   "2024 Camry Sedan XLE 4dr Sedan (2.5L 4cyl 8A)": {
+    "fuel": 10098,
+    "tco": 41752
+   },
+   "2024 Camry Sedan TRD 4dr Sedan (3.5L 6cyl 8A)": {
+    "fuel": 12520,
+    "tco": 46553
+   },
+   "2024 Camry Sedan LE 4dr Sedan AWD (2.5L 4cyl 8A)": {
+    "fuel": 10788,
+    "tco": 40759
+   },
+   "2024 Camry Sedan XSE 4dr Sedan AWD (2.5L 4cyl 8A)": {
+    "fuel": 11184,
+    "tco": 46469
+   },
+   "2024 Camry Sedan XLE 4dr Sedan AWD (2.5L 4cyl 8A)": {
+    "fuel": 11184,
+    "tco": 45632
+   },
+   "2024 Camry Sedan SE Nightshade Edition 4dr Sedan (2.5L 4cyl 8A)": {
+    "fuel": 9785,
+    "tco": 41925
+   },
+   "2024 Camry Sedan XLE 4dr Sedan (3.5L 6cyl 8A)": {
+    "fuel": 12040,
+    "tco": 45078
+   },
+   "2024 Camry Sedan SE Nightshade Edition 4dr Sedan AWD (2.5L 4cyl 8A)": {
+    "fuel": 10788,
+    "tco": 40658
+   }
+  },
+  "na": false,
+  "file": "01M9A0AV6ZEY1BCW46VDPKPEY9.txt"
+ },
+ "Hyundai Kona|2025": {
+  "name": "Hyundai Kona",
+  "year": 2025,
+  "trims": {
+   "2025 Kona SUV SEL 4dr SUV (2.0L 4cyl CVT)": {
+    "fuel": 10098,
+    "tco": 38644
+   },
+   "2025 Kona SUV SEL 4dr SUV AWD (2.0L 4cyl CVT)": {
+    "fuel": 11184,
+    "tco": 40769
+   },
+   "2025 Kona SUV SE 4dr SUV (2.0L 4cyl CVT)": {
+    "fuel": 10098,
+    "tco": 37054
+   },
+   "2025 Kona SUV SEL Convenience 4dr SUV AWD (2.0L 4cyl CVT)": {
+    "fuel": 11184,
+    "tco": 43757
+   },
+   "2025 Kona SUV Limited 4dr SUV AWD (1.6L 4cyl Turbo 8A)": {
+    "fuel": 12040,
+    "tco": 48281
+   },
+   "2025 Kona SUV SEL Convenience 4dr SUV (2.0L 4cyl CVT)": {
+    "fuel": 10098,
+    "tco": 40884
+   },
+   "2025 Kona SUV SE 4dr SUV AWD (2.0L 4cyl CVT)": {
+    "fuel": 11184,
+    "tco": 39309
+   },
+   "2025 Kona SUV Limited 4dr SUV (1.6L 4cyl Turbo 8A)": {
+    "fuel": 11184,
+    "tco": 45983
+   },
+   "2025 Kona SUV N Line S 4dr SUV AWD (1.6L 4cyl Turbo 8A)": {
+    "fuel": 12040,
+    "tco": 45723
+   },
+   "2025 Kona SUV N Line S 4dr SUV (1.6L 4cyl Turbo 8A)": {
+    "fuel": 11184,
+    "tco": 43657
+   },
+   "2025 Kona SUV N Line 4dr SUV AWD (1.6L 4cyl Turbo 8A)": {
+    "fuel": 12040,
+    "tco": 47403
+   },
+   "2025 Kona SUV N Line 4dr SUV (1.6L 4cyl Turbo 8A)": {
+    "fuel": 11184,
+    "tco": 45614
+   }
+  },
+  "na": false,
+  "file": "01M9A0B8GQ2AF53X93RYWZHRP6.txt"
+ },
+ "Hyundai Tucson|2025": {
+  "name": "Hyundai Tucson",
+  "year": 2025,
+  "trims": {
+   "2025 Tucson SUV Limited Hybrid 4dr SUV AWD (1.6L 4cyl Turbo gas/electric hybrid 6A)": {
+    "fuel": 8952,
+    "tco": 50134
+   },
+   "2025 Tucson SUV SEL 4dr SUV (2.5L 4cyl 8A)": {
+    "fuel": 11184,
+    "tco": 42291
+   },
+   "2025 Tucson SUV SEL 4dr SUV AWD (2.5L 4cyl 8A)": {
+    "fuel": 12040,
+    "tco": 44780
+   },
+   "2025 Tucson SUV SEL Convenience Hybrid 4dr SUV AWD (1.6L 4cyl Turbo gas/electric hybrid 6A)": {
+    "fuel": 8952,
+    "tco": 45307
+   },
+   "2025 Tucson SUV SEL Convenience 4dr SUV (2.5L 4cyl 8A)": {
+    "fuel": 11184,
+    "tco": 44498
+   },
+   "2025 Tucson SUV SEL Convenience 4dr SUV AWD (2.5L 4cyl 8A)": {
+    "fuel": 12040,
+    "tco": 46720
+   },
+   "2025 Tucson SUV SE 4dr SUV (2.5L 4cyl 8A)": {
+    "fuel": 11184,
+    "tco": 40818
+   },
+   "2025 Tucson SUV Limited 4dr SUV AWD (2.5L 4cyl 8A)": {
+    "fuel": 12040,
+    "tco": 52176
+   },
+   "2025 Tucson SUV Limited 4dr SUV (2.5L 4cyl 8A)": {
+    "fuel": 11184,
+    "tco": 48745
+   },
+   "2025 Tucson SUV SE 4dr SUV AWD (2.5L 4cyl 8A)": {
+    "fuel": 12040,
+    "tco": 43676
+   },
+   "2025 Tucson SUV Blue Hybrid 4dr SUV AWD (1.6L 4cyl Turbo gas/electric hybrid 6A)": {
+    "fuel": 8241,
+    "tco": 41310
+   },
+   "2025 Tucson SUV XRT 4dr SUV AWD (2.5L 4cyl 8A)": {
+    "fuel": 12040,
+    "tco": 47697
+   },
+   "2025 Tucson SUV XRT 4dr SUV (2.5L 4cyl 8A)": {
+    "fuel": 11184,
+    "tco": 44711
+   },
+   "2025 Tucson SUV N Line Hybrid 4dr SUV AWD (1.6L 4cyl Turbo gas/electric hybrid 6A)": {
+    "fuel": 8952,
+    "tco": 46646
+   }
+  },
+  "na": false,
+  "file": "01M9A0B8RDJRCM1XFN2DT2H3TH.txt"
+ },
+ "Mazda CX-5|2025": {
+  "name": "Mazda CX-5",
+  "year": 2025,
+  "trims": {
+   "2025 CX-5 SUV 2.5 S Premium Plus 4dr SUV AWD (2.5L 4cyl 6A)": {
+    "fuel": 11184,
+    "tco": 46884
+   },
+   "2025 CX-5 SUV 2.5 S Carbon Edition 4dr SUV AWD (2.5L 4cyl 6A)": {
+    "fuel": 11184,
+    "tco": 42973
+   },
+   "2025 CX-5 SUV 2.5 S Select 4dr SUV AWD (2.5L 4cyl 6A)": {
+    "fuel": 12520,
+    "tco": 44041
+   },
+   "2025 CX-5 SUV 2.5 S Preferred 4dr SUV AWD w/Prod. End 4/25 (2.5L 4cyl 6A)": {
+    "fuel": 12520,
+    "tco": 43953
+   },
+   "2025 CX-5 SUV 2.5 S Preferred 4dr SUV AWD (2.5L 4cyl 6A)": {
+    "fuel": 11184,
+    "tco": 43205
+   },
+   "2025 CX-5 SUV 2.5 Turbo Premium 4dr SUV AWD (2.5L 4cyl Turbo 6A)": {
+    "fuel": 16028,
+    "tco": 55701
+   },
+   "2025 CX-5 SUV 2.5 S Preferred 4dr SUV AWD w/Prod. End 7/25 (2.5L 4cyl 6A)": {
+    "fuel": 11184,
+    "tco": 43702
+   },
+   "2025 CX-5 SUV 2.5 S 4dr SUV AWD (2.5L 4cyl 6A)": {
+    "fuel": 12520,
+    "tco": 42172
+   },
+   "2025 CX-5 SUV 2.5 Turbo Signature 4dr SUV AWD (2.5L 4cyl Turbo 6A)": {
+    "fuel": 16028,
+    "tco": 58078
+   },
+   "2025 CX-5 SUV 2.5 Carbon Turbo 4dr SUV AWD w/Prod. End 5/25 (2.5L 4cyl Turbo 6A)": {
+    "fuel": 16028,
+    "tco": 54327
+   },
+   "2025 CX-5 SUV 2.5 S Preferred 4dr SUV AWD w/Prod. End 11/25 (2.5L 4cyl 6A)": {
+    "fuel": 11184,
+    "tco": 43401
+   }
+  },
+  "na": false,
+  "file": "01M9A0BZNQN3G2XBA0H3QX00W1.txt"
+ },
+ "Toyota Sienna|2025": {
+  "name": "Toyota Sienna",
+  "year": 2025,
+  "trims": {
+   "2025 Sienna Minivan XLE 7-Passenger 4dr Minivan AWD (2.5L 4cyl gas/electric hybrid CVT)": {
+    "fuel": 8952,
+    "tco": 45073
+   },
+   "2025 Sienna Minivan XLE 8-Passenger 4dr Minivan (2.5L 4cyl gas/electric hybrid CVT)": {
+    "fuel": 8701,
+    "tco": 43201
+   },
+   "2025 Sienna Minivan Platinum 7-Passenger 4dr Minivan AWD (2.5L 4cyl gas/electric hybrid CVT)": {
+    "fuel": 8952,
+    "tco": 53142
+   },
+   "2025 Sienna Minivan LE 8-Passenger 4dr Minivan (2.5L 4cyl gas/electric hybrid CVT)": {
+    "fuel": 8701,
+    "tco": 40718
+   },
+   "2025 Sienna Minivan XLE Woodland Edition 4dr Minivan AWD (2.5L 4cyl gas/electric hybrid CVT)": {
+    "fuel": 8952,
+    "tco": 47512
+   },
+   "2025 Sienna Minivan LE 8-Passenger 4dr Minivan AWD (2.5L 4cyl gas/electric hybrid CVT)": {
+    "fuel": 8952,
+    "tco": 41862
+   },
+   "2025 Sienna Minivan XSE 7-Passenger 4dr Minivan AWD (2.5L 4cyl gas/electric hybrid CVT)": {
+    "fuel": 8952,
+    "tco": 46688
+   },
+   "2025 Sienna Minivan Limited 7-Passenger 4dr Minivan AWD (2.5L 4cyl gas/electric hybrid CVT)": {
+    "fuel": 8952,
+    "tco": 49069
+   },
+   "2025 Sienna Minivan XLE 7-Passenger 4dr Minivan (2.5L 4cyl gas/electric hybrid CVT)": {
+    "fuel": 8701,
+    "tco": 42078
+   },
+   "2025 Sienna Minivan XSE 7-Passenger 4dr Minivan (2.5L 4cyl gas/electric hybrid CVT)": {
+    "fuel": 8701,
+    "tco": 45682
+   },
+   "2025 Sienna Minivan Platinum 7-Passenger 4dr Minivan (2.5L 4cyl gas/electric hybrid CVT)": {
+    "fuel": 8701,
+    "tco": 55695
+   },
+   "2025 Sienna Minivan Limited 7-Passenger 4dr Minivan (2.5L 4cyl gas/electric hybrid CVT)": {
+    "fuel": 8701,
+    "tco": 48766
+   }
+  },
+  "na": false,
+  "file": "01M9A0C15KBJSSJMNKR50JZTFX.txt"
+ },
+ "Chrysler Pacifica|2025": {
+  "name": "Chrysler Pacifica",
+  "year": 2025,
+  "trims": {
+   "2025 Pacifica Minivan Select 4dr Minivan (3.6L 6cyl 9A)": {
+    "fuel": 14230,
+    "tco": 59252
+   },
+   "2025 Pacifica Minivan Select 4dr Minivan AWD (3.6L 6cyl 9A)": {
+    "fuel": 15649,
+    "tco": 60198
+   },
+   "2025 Pacifica Minivan Limited 4dr Minivan (3.6L 6cyl 9A)": {
+    "fuel": 14230,
+    "tco": 67317
+   },
+   "2025 Pacifica Minivan Select PHEV 4dr Minivan (3.6L 6cyl gas/electric plug-in hybrid EVT)": {
+    "fuel": 10433,
+    "tco": 62823
+   },
+   "2025 Pacifica Minivan Limited 4dr Minivan AWD (3.6L 6cyl 9A)": {
+    "fuel": 15649,
+    "tco": 68217
+   },
+   "2025 Pacifica Minivan Pinnacle PHEV 4dr Minivan (3.6L 6cyl gas/electric plug-in hybrid EVT)": {
+    "fuel": 10433,
+    "tco": 69224
+   },
+   "2025 Pacifica Minivan Pinnacle 4dr Minivan AWD (3.6L 6cyl 9A)": {
+    "fuel": 15649,
+    "tco": 71474
+   },
+   "2025 Pacifica Minivan Pinnacle 4dr Minivan (3.6L 6cyl 9A)": {
+    "fuel": 14230,
+    "tco": 67687
+   },
+   "2025 Pacifica Minivan Premium S Appearance PHEV 4dr Minivan (3.6L 6cyl gas/electric plug-in hybrid EVT)": {
+    "fuel": 10433,
+    "tco": 66182
+   },
+   "2025 Pacifica Minivan FAV Edition PHEV 4dr Minivan (3.6L 6cyl gas/electric plug-in hybrid EVT)": {
+    "fuel": 10433,
+    "tco": 64005
+   }
+  },
+  "na": false,
+  "file": "01M9A0C1HB22ZNPZ58CRHZZMZ1.txt"
+ },
+ "Honda Civic|2023": {
+  "name": "Honda Civic",
+  "year": 2023,
+  "trims": {
+   "2023 Civic Sedan Sport 4dr Sedan (2.0L 4cyl CVT)": {
+    "fuel": 8952,
+    "tco": 38116
+   },
+   "2023 Civic Sedan EX 4dr Sedan (1.5L 4cyl Turbo CVT)": {
+    "fuel": 8701,
+    "tco": 37759
+   },
+   "2023 Civic Sedan LX 4dr Sedan (2.0L 4cyl CVT)": {
+    "fuel": 8952,
+    "tco": 35412
+   },
+   "2023 Civic Sedan Touring 4dr Sedan (1.5L 4cyl Turbo CVT)": {
+    "fuel": 9202,
+    "tco": 40291
+   },
+   "2023 Civic Sedan Si 4dr Sedan (1.5L 4cyl Turbo 6M)": {
+    "fuel": 12411,
+    "tco": 43436
+   },
+   "2023 Civic Sedan EX 4dr Sedan w/Blind Spot Information (BSI) (1.5L 4cyl Turbo CVT)": {
+    "fuel": 8701,
+    "tco": 36092
+   },
+   "2023 Civic Hatchback Sport 4dr Hatchback (2.0L 4cyl CVT)": {
+    "fuel": 9494,
+    "tco": 39658
+   },
+   "2023 Civic Hatchback Sport Touring 4dr Hatchback (1.5L 4cyl Turbo CVT)": {
+    "fuel": 9494,
+    "tco": 41429
+   },
+   "2023 Civic Hatchback EX-L 4dr Hatchback (1.5L 4cyl Turbo CVT)": {
+    "fuel": 8952,
+    "tco": 38014
+   },
+   "2023 Civic Hatchback LX 4dr Hatchback (2.0L 4cyl CVT)": {
+    "fuel": 9494,
+    "tco": 36165
+   },
+   "2023 Civic Hatchback Type R 4dr Hatchback (2.0L 4cyl Turbo 6M)": {
+    "fuel": 16028,
+    "tco": 55570
+   },
+   "2023 Civic Hatchback Sport 4dr Hatchback (2.0L 4cyl 6M)": {
+    "fuel": 10788,
+    "tco": 40325
+   },
+   "2023 Civic Hatchback Sport Touring 4dr Hatchback (1.5L 4cyl Turbo 6M)": {
+    "fuel": 10098,
+    "tco": 42834
+   },
+   "2023 Civic Hatchback EX-L 4dr Hatchback w/Blind Spot Information (BSI) (1.5L 4cyl Turbo CVT)": {
+    "fuel": 8952,
+    "tco": 38182
+   }
+  },
+  "na": false,
+  "file": "01M9A2K86PX44MTCFNV4PSQMKN.txt"
+ },
+ "Honda Civic|2021": {
+  "name": "Honda Civic",
+  "year": 2021,
+  "trims": {
+   "2021 Civic Sedan Sport 4dr Sedan (2.0L 4cyl CVT)": {
+    "fuel": 9785,
+    "tco": 39010
+   },
+   "2021 Civic Sedan LX 4dr Sedan (2.0L 4cyl CVT)": {
+    "fuel": 9494,
+    "tco": 36913
+   },
+   "2021 Civic Sedan EX 4dr Sedan (1.5L 4cyl Turbo CVT)": {
+    "fuel": 8701,
+    "tco": 37333
+   },
+   "2021 Civic Sedan EX-L 4dr Sedan (1.5L 4cyl Turbo CVT)": {
+    "fuel": 8701,
+    "tco": 39684
+   },
+   "2021 Civic Sedan Touring 4dr Sedan (1.5L 4cyl Turbo CVT)": {
+    "fuel": 9494,
+    "tco": 42578
+   },
+   "2021 Civic Hatchback Sport 4dr Hatchback (1.5L 4cyl Turbo CVT)": {
+    "fuel": 12026,
+    "tco": 40940
+   },
+   "2021 Civic Hatchback EX 4dr Hatchback (1.5L 4cyl Turbo CVT)": {
+    "fuel": 9202,
+    "tco": 39001
+   },
+   "2021 Civic Hatchback Sport Touring 4dr Hatchback (1.5L 4cyl Turbo CVT)": {
+    "fuel": 12026,
+    "tco": 44056
+   },
+   "2021 Civic Hatchback Sport 4dr Hatchback (1.5L 4cyl Turbo 6M)": {
+    "fuel": 12026,
+    "tco": 43486
+   },
+   "2021 Civic Hatchback LX 4dr Hatchback (1.5L 4cyl Turbo CVT)": {
+    "fuel": 9202,
+    "tco": 34659
+   },
+   "2021 Civic Hatchback Sport Touring 4dr Hatchback (1.5L 4cyl Turbo 6M)": {
+    "fuel": 12026,
+    "tco": 44025
+   },
+   "2021 Civic Type R Type R 4dr Hatchback (2.0L 4cyl Turbo 6M)": {
+    "fuel": 15386,
+    "tco": 53880
+   },
+   "2021 Civic Type R Limited Edition Type R Limited Edition 4dr Hatchback (2.0L 4cyl Turbo 6M)": {
+    "fuel": 15386,
+    "tco": 57748
+   }
+  },
+  "na": false,
+  "file": "01M9A2KHED1MF19ZA74J1SYZTY.txt"
+ },
+ "Honda Civic|2020": {
+  "name": "Honda Civic",
+  "year": 2020,
+  "trims": {
+   "2020 Civic Sedan LX 4dr Sedan (2.0L 4cyl CVT)": {
+    "fuel": 9494,
+    "tco": 33813
+   },
+   "2020 Civic Sedan Sport 4dr Sedan (2.0L 4cyl CVT)": {
+    "fuel": 9785,
+    "tco": 35858
+   },
+   "2020 Civic Sedan EX 4dr Sedan (1.5L 4cyl Turbo CVT)": {
+    "fuel": 8701,
+    "tco": 34543
+   },
+   "2020 Civic Sedan EX-L 4dr Sedan (1.5L 4cyl Turbo CVT)": {
+    "fuel": 8701,
+    "tco": 36619
+   },
+   "2020 Civic Sedan Si 4dr Sedan (1.5L 4cyl Turbo 6M)": {
+    "fuel": 12821,
+    "tco": 41342
+   },
+   "2020 Civic Sedan Sport 4dr Sedan (2.0L 4cyl 6M)": {
+    "fuel": 10788,
+    "tco": 37999
+   },
+   "2020 Civic Sedan Touring 4dr Sedan (1.5L 4cyl Turbo CVT)": {
+    "fuel": 9494,
+    "tco": 39029
+   },
+   "2020 Civic Sedan Si 4dr Sedan w/Summer Tires (1.5L 4cyl Turbo 6M)": {
+    "fuel": 12821,
+    "tco": 40702
+   },
+   "2020 Civic Sedan LX 4dr Sedan (2.0L 4cyl 6M)": {
+    "fuel": 10788,
+    "tco": 37388
+   },
+   "2020 Civic Hatchback Sport 4dr Hatchback (1.5L 4cyl Turbo CVT)": {
+    "fuel": 12026,
+    "tco": 39677
+   },
+   "2020 Civic Hatchback EX 4dr Hatchback (1.5L 4cyl Turbo CVT)": {
+    "fuel": 9202,
+    "tco": 37037
+   },
+   "2020 Civic Hatchback LX 4dr Hatchback (1.5L 4cyl Turbo CVT)": {
+    "fuel": 9202,
+    "tco": 35331
+   },
+   "2020 Civic Hatchback EX-L 4dr Hatchback (1.5L 4cyl Turbo CVT)": {
+    "fuel": 9202,
+    "tco": 37133
+   },
+   "2020 Civic Hatchback Sport Touring 4dr Hatchback (1.5L 4cyl Turbo CVT)": {
+    "fuel": 12026,
+    "tco": 43461
+   },
+   "2020 Civic Hatchback Sport 4dr Hatchback (1.5L 4cyl Turbo 6M)": {
+    "fuel": 12026,
+    "tco": 40974
+   },
+   "2020 Civic Hatchback Sport Touring 4dr Hatchback (1.5L 4cyl Turbo 6M)": {
+    "fuel": 12026,
+    "tco": 41634
+   },
+   "2020 Civic Si Si 2dr Coupe (1.5L 4cyl Turbo 6M)": {
+    "fuel": 12821,
+    "tco": 42234
+   },
+   "2020 Civic Si Si 2dr Coupe w/Summer Tires (1.5L 4cyl Turbo 6M)": {
+    "fuel": 12821,
+    "tco": 41140
+   },
+   "2020 Civic Coupe Sport 2dr Coupe (2.0L 4cyl CVT)": {
+    "fuel": 9785,
+    "tco": 34843
+   },
+   "2020 Civic Coupe EX 2dr Coupe (1.5L 4cyl Turbo CVT)": {
+    "fuel": 8952,
+    "tco": 34600
+   },
+   "2020 Civic Coupe LX 2dr Coupe (2.0L 4cyl CVT)": {
+    "fuel": 9494,
+    "tco": 33861
+   },
+   "2020 Civic Coupe Touring 2dr Coupe (1.5L 4cyl Turbo CVT)": {
+    "fuel": 9494,
+    "tco": 36497
+   },
+   "2020 Civic Coupe Sport 2dr Coupe (2.0L 4cyl 6M)": {
+    "fuel": 10788,
+    "tco": 36029
+   },
+   "2020 Civic Type R Type R 4dr Hatchback (2.0L 4cyl Turbo 6M)": {
+    "fuel": 15386,
+    "tco": 50675
+   }
+  },
+  "na": false,
+  "file": "01M9A2KHPRT48GFZ0E30F6EZND.txt"
+ },
+ "Chevrolet Equinox|2020": {
+  "name": "Chevrolet Equinox",
+  "year": 2020,
+  "trims": {
+   "2020 Equinox SUV LT 4dr SUV (1.5L 4cyl Turbo 6A)": {
+    "fuel": 11184,
+    "tco": 38251
+   },
+   "2020 Equinox SUV LS 4dr SUV (1.5L 4cyl Turbo 6A)": {
+    "fuel": 11184,
+    "tco": 37597
+   },
+   "2020 Equinox SUV LT 4dr SUV AWD (1.5L 4cyl Turbo 6A)": {
+    "fuel": 11601,
+    "tco": 40027
+   },
+   "2020 Equinox SUV LS 4dr SUV AWD (1.5L 4cyl Turbo 6A)": {
+    "fuel": 11601,
+    "tco": 39243
+   },
+   "2020 Equinox SUV Premier 4dr SUV (1.5L 4cyl Turbo 6A)": {
+    "fuel": 11184,
+    "tco": 39975
+   },
+   "2020 Equinox SUV LT 4dr SUV (2.0L 4cyl Turbo 9A)": {
+    "fuel": 15386,
+    "tco": 42813
+   },
+   "2020 Equinox SUV LT 4dr SUV AWD (2.0L 4cyl Turbo 9A)": {
+    "fuel": 16028,
+    "tco": 44123
+   },
+   "2020 Equinox SUV Premier 4dr SUV AWD (2.0L 4cyl Turbo 9A)": {
+    "fuel": 16028,
+    "tco": 46564
+   },
+   "2020 Equinox SUV Premier 4dr SUV AWD (1.5L 4cyl Turbo 6A)": {
+    "fuel": 11601,
+    "tco": 41997
+   },
+   "2020 Equinox SUV Premier 4dr SUV (2.0L 4cyl Turbo 9A)": {
+    "fuel": 15386,
+    "tco": 44197
+   },
+   "2020 Equinox SUV L 4dr SUV (1.5L 4cyl Turbo 6A)": {
+    "fuel": 11184,
+    "tco": 38094
+   }
+  },
+  "na": false,
+  "file": "01M9A2YH1TNXS9QBE4MQ1CBWS4.txt"
+ },
+ "Chrysler Pacifica|2020": {
+  "name": "Chrysler Pacifica",
+  "year": 2020,
+  "trims": {
+   "2020 Pacifica Minivan Touring L Plus 4dr Minivan (3.6L 6cyl 9A)": {
+    "fuel": 14230,
+    "tco": 46092
+   },
+   "2020 Pacifica Minivan Limited 4dr Minivan (3.6L 6cyl 9A)": {
+    "fuel": 14230,
+    "tco": 44265
+   },
+   "2020 Pacifica Minivan Touring 4dr Minivan (3.6L 6cyl 9A)": {
+    "fuel": 14230,
+    "tco": 44337
+   },
+   "2020 Pacifica Minivan Touring L 4dr Minivan (3.6L 6cyl 9A)": {
+    "fuel": 14230,
+    "tco": 44343
+   },
+   "2020 Pacifica Minivan Hybrid Limited 4dr Minivan (3.6L 6cyl gas/electric plug-in hybrid EVT)": {
+    "fuel": 10433,
+    "tco": 44789
+   },
+   "2020 Pacifica Minivan AWD Launch Edition 4dr Minivan AWD (3.6L 6cyl 9A)": {
+    "fuel": 15649,
+    "tco": 50018
+   },
+   "2020 Pacifica Minivan Touring L 35th Anniversary Edition 4dr Minivan w/Prod. End 01/20 (3.6L 6cyl 9A)": {
+    "fuel": 14230,
+    "tco": 44315
+   },
+   "2020 Pacifica Minivan Limited 35th Anniversary Edition 4dr Minivan w/Prod. End 01/20 (3.6L 6cyl 9A)": {
+    "fuel": 14230,
+    "tco": 45631
+   },
+   "2020 Pacifica Minivan Touring L Plus 35th Anniversary Edition 4dr Minivan w/Prod. End 01/20 (3.6L 6cyl 9A)": {
+    "fuel": 14230,
+    "tco": 47366
+   },
+   "2020 Pacifica Minivan Hybrid Touring L 4dr Minivan (3.6L 6cyl gas/electric plug-in hybrid EVT)": {
+    "fuel": 10433,
+    "tco": 40778
+   },
+   "2020 Pacifica Minivan Red S 4dr Minivan (3.6L 6cyl 9A)": {
+    "fuel": 14230,
+    "tco": 49962
+   },
+   "2020 Pacifica Minivan Hybrid Touring 4dr Minivan (3.6L 6cyl gas/electric plug-in hybrid EVT)": {
+    "fuel": 10433,
+    "tco": 43503
+   },
+   "2020 Pacifica Minivan Hybrid Limited 35th Anniversary Edition 4dr Minivan w/Prod. End 01/20 (3.6L 6cyl gas/electric plug-in hybrid EVT)": {
+    "fuel": 10433,
+    "tco": 46160
+   },
+   "2020 Pacifica Minivan Hybrid Red S 4dr Minivan (3.6L 6cyl gas/electric plug-in hybrid EVT)": {
+    "fuel": 10433,
+    "tco": 45041
+   },
+   "2020 Pacifica Minivan Hybrid Touring L 35th Anniversary Edition 4dr Minivan w/Prod. End 01/20 (3.6L 6cyl gas/electric plug-in hybrid EVT)": {
+    "fuel": 10433,
+    "tco": 44694
+   }
+  },
+  "na": false,
+  "file": "01M9A2YH1W74V3T2B290P5BV45.txt"
+ }
+}
