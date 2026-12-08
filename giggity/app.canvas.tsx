@@ -1,4 +1,4 @@
-import { Page, Section, Text, Button, Input, Select, Grid, Metrics, Table, Callout, Diagram, Segmented, useState, useEffect, useRef, useGrokTheme } from "grok/canvas";
+import { Page, Section, Text, Button, Input, Select, Grid, Metrics, Table, Callout, Segmented, useState, useEffect, useRef, useGrokTheme } from "grok/canvas";
 
 // ==== GIGGITY LOGIC START ====
 type SampleCar = { year: number; make: string; model: string; mpg: number; tco5: number | null; fuel5: number | null };
@@ -3651,13 +3651,7 @@ function perHourPay(payout: number, minutes: number, o: number): number | null {
 
 // Per job type: average minutes over `runs` completed runs, and average miles over `mileRuns` runs that have odometer miles.
 type RunAvg = { type: string; runs: number; avgMin: number; mileRuns: number; avgMiles: number };
-// EXAMPLE DATA: rolling averages per job type (no odometer miles yet).
-const SAMPLE_RUNS: RunAvg[] = [
-  { type: "Roadie", runs: 12, avgMin: 48, mileRuns: 0, avgMiles: 0 },
-  { type: "DoorDash", runs: 30, avgMin: 26, mileRuns: 0, avgMiles: 0 },
-  { type: "Favor", runs: 18, avgMin: 41, mileRuns: 0, avgMiles: 0 },
-  { type: "Amazon Flex", runs: 5, avgMin: 210, mileRuns: 0, avgMiles: 0 },
-];
+// Rolling averages start empty; completed gigs in the odometer photo loop add their minutes and miles.
 function addRun(list: RunAvg[], type: string, minutes: number, gigMiles: number | null = null): RunAvg[] {
   const hasMiles = gigMiles !== null && gigMiles >= 0;
   if (!(minutes > 0)) return list;
@@ -3746,68 +3740,6 @@ const DISCLAIMER_LINES: string[] = [
 ];
 const DISCLAIMER_FOOTER = "This hourly rate undersells by an amount that can't be measured, since upkeep is covered in the daily rental number.";
 
-type FlowNode = { id: string; label: string; role: "pick" | "input" | "derived" | "promo" };
-type FlowEdge = { from: string; to: string };
-const FLOW: { own: { nodes: FlowNode[]; edges: FlowEdge[] }; rent: { nodes: FlowNode[]; edges: FlowEdge[] } } = {
-  own: {
-    nodes: [
-      { id: "pick", label: "Own or Finance", role: "pick" },
-      { id: "car", label: "Make, model, year, odometer", role: "input" },
-      { id: "m", label: "m", role: "derived" },
-      { id: "mpg", label: "mpg", role: "derived" },
-      { id: "gas", label: "$g /gallon", role: "input" },
-      { id: "disc", label: "Gas discount ¢/gallon", role: "promo" },
-      { id: "kwh", label: "Electricity ¢/kWh", role: "input" },
-      { id: "cons", label: "Consumption kWh/mile", role: "derived" },
-      { id: "g", label: "g = ($g − discount) ÷ mpg, or ¢/kWh ÷ 100 × kWh/mile", role: "derived" },
-      { id: "c", label: "c = m + g", role: "derived" },
-      { id: "payout", label: "Payout $", role: "input" },
-      { id: "promo", label: "Promo or bonus $", role: "promo" },
-      { id: "miles", label: "Miles per day", role: "input" },
-      { id: "hours", label: "Hours per week", role: "input" },
-      { id: "h", label: "h", role: "derived" },
-      { id: "o", label: "o = (m × miles + g × miles) ÷ h", role: "derived" },
-      { id: "timing", label: "Job timing", role: "input" },
-      { id: "offer", label: "Offer readouts", role: "derived" },
-    ],
-    edges: [
-      { from: "pick", to: "car" }, { from: "car", to: "m" }, { from: "car", to: "mpg" }, { from: "car", to: "cons" },
-      { from: "gas", to: "g" }, { from: "disc", to: "gas" }, { from: "mpg", to: "g" }, { from: "kwh", to: "g" }, { from: "cons", to: "g" }, { from: "m", to: "c" }, { from: "g", to: "c" },
-      { from: "hours", to: "h" }, { from: "c", to: "o" }, { from: "miles", to: "o" }, { from: "h", to: "o" },
-      { from: "g", to: "offer" }, { from: "o", to: "offer" }, { from: "timing", to: "offer" },
-      { from: "payout", to: "offer" }, { from: "promo", to: "payout" },
-    ],
-  },
-  rent: {
-    nodes: [
-      { id: "pick", label: "Rent or Lease", role: "pick" },
-      { id: "car", label: "Make, model, year, odometer", role: "input" },
-      { id: "gas", label: "$g /gallon", role: "input" },
-      { id: "disc", label: "Gas discount ¢/gallon", role: "promo" },
-      { id: "mpg", label: "mpg", role: "derived" },
-      { id: "kwh", label: "Electricity ¢/kWh", role: "input" },
-      { id: "cons", label: "Consumption kWh/mile", role: "derived" },
-      { id: "g", label: "g = ($g − discount) ÷ mpg, or ¢/kWh ÷ 100 × kWh/mile", role: "derived" },
-      { id: "payout", label: "Payout $", role: "input" },
-      { id: "promo", label: "Promo or bonus $", role: "promo" },
-      { id: "cost", label: "Total cost over months, weeks, days", role: "input" },
-      { id: "r", label: "r = total ÷ days", role: "derived" },
-      { id: "hours", label: "Hours per week", role: "input" },
-      { id: "h", label: "h", role: "derived" },
-      { id: "miles", label: "Miles per day", role: "input" },
-      { id: "o", label: "o = (r + g × miles) ÷ h", role: "derived" },
-      { id: "timing", label: "Job timing", role: "input" },
-      { id: "offer", label: "Offer readouts", role: "derived" },
-    ],
-    edges: [
-      { from: "pick", to: "car" }, { from: "disc", to: "gas" }, { from: "car", to: "mpg" }, { from: "car", to: "cons" }, { from: "gas", to: "g" }, { from: "mpg", to: "g" }, { from: "kwh", to: "g" }, { from: "cons", to: "g" },
-      { from: "payout", to: "offer" }, { from: "promo", to: "payout" },
-      { from: "cost", to: "r" }, { from: "hours", to: "h" },
-      { from: "r", to: "o" }, { from: "g", to: "o" }, { from: "miles", to: "o" }, { from: "h", to: "o" },
-      { from: "g", to: "offer" }, { from: "o", to: "offer" }, { from: "timing", to: "offer" },
-    ],
-  },
-};
 // Car picker cascade: one list of every car, gas (SAMPLE_CARS) and electric (EV_CARS) together.
 // Step 1 Make (type-in auto-suggest or dropdown), step 2 Model (that make only), step 3 Year (only years with data) + Odometer (optional, six digits).
 type CatalogCar = { year: number; make: string; model: string; electric: boolean; mpg: number | null; tco5: number | null; fuel5: number | null; kwhPerMile: number | null };
@@ -3935,6 +3867,7 @@ const GUESS_AVG_SPEED_MPH = 25; // assumed local average speed
 const GUESS_HANDLING_MIN: Record<string, number> = { Delivery: 8, "Shop & deliver": 25, Roadie: 15 };
 const GUESS_HANDLING_DEFAULT_MIN = 10; // job types not listed above
 // Job types in the app mapped to the guess categories above.
+const JOB_TYPES: string[] = ["DoorDash", "Uber", "Grubhub", "Walmart Spark", "Amazon Flex", "Favor", "Instacart", "Roadie"];
 const JOB_TYPE_GUESS_CATEGORY: Record<string, string> = { DoorDash: "Delivery", Uber: "Delivery", Grubhub: "Delivery", "Walmart Spark": "Delivery", "Amazon Flex": "Delivery", Favor: "Shop & deliver", Instacart: "Shop & deliver", Roadie: "Roadie" };
 type TimeSource = "app time" | "your average" | "estimate";
 // Shop & deliver estimate: handling = items × min per item + drop-offs × min per drop-off.
@@ -3962,36 +3895,8 @@ function chooseJobMinutes(appMin: number, avgMin: number, miles: number, jobType
   if (avgMin > 0) return { minutes: avgMin, source: "your average" };
   return { minutes: guessMinutes(miles, jobType, itemCount, minPerItem, dropCount, minPerDrop), source: "estimate" };
 }
-// Done with gig flow: decision on how many open gigs match (open and met at pickup).
-const DONE_FLOW: { nodes: { id: string; label: string; kind?: "box" | "decision" | "terminal" }[]; edges: { from: string; to: string; label?: string }[] } = {
-  nodes: [
-    { id: "done", label: "Done with gig", kind: "terminal" },
-    { id: "count", label: "How many open gigs match?", kind: "decision" },
-    { id: "none", label: "No open gigs" },
-    { id: "pick", label: "Pick list" },
-    { id: "photo", label: "Closing odometer photo" },
-    { id: "miles", label: "miles = end − start" },
-    { id: "avg", label: "Rolling average" },
-    { id: "ads", label: "Ads off for the day", kind: "terminal" },
-  ],
-  edges: [
-    { from: "done", to: "count" },
-    { from: "count", to: "none", label: "none" },
-    { from: "count", to: "photo", label: "one" },
-    { from: "count", to: "pick", label: "more than one" },
-    { from: "pick", to: "photo" },
-    { from: "photo", to: "miles" },
-    { from: "miles", to: "avg" },
-    { from: "avg", to: "ads" },
-  ],
-};
 // ==== GIGGITY LOGIC END ====
 
-const MOCK_GIGS = [
-  { gig: "Sample Roadie gig", type: "Roadie", minutes: 52 },
-  { gig: "Sample DoorDash order", type: "DoorDash", minutes: 24 },
-  { gig: "Sample Favor run", type: "Favor", minutes: 38 },
-];
 const money = (v: number) => (v < 0 ? "−$" : "$") + Math.abs(v).toFixed(2);
 const cents = (v: number) => (v < 0 ? "−" : "") + (Math.round(Math.abs(v) * 1000) / 10).toFixed(1) + "¢";
 const clock = (ms: number) => { const s = Math.max(Math.floor(ms / 1000), 0); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
@@ -4007,10 +3912,11 @@ export default function App() {
   const [model, setModel] = useState<string>("");
   const [variant, setVariant] = useState<string>("");
   const [odoPhoto, setOdoPhoto] = useState<string>("");
+  const [odoSupport, setOdoSupport] = useState<"unknown" | "yes" | "no">("unknown");
   const [accepted, setAccepted] = useState<boolean>(false);
   const [odoRun, setOdoRun] = useState<number>(0);
-  type OdoState = { status: "idle" | "checking" | "ok" | "retake" | "noocr"; reasons: string[]; sim: boolean };
-  const [odoCheck, setOdoCheck] = useState<OdoState>({ status: "idle", reasons: [], sim: false });
+  type OdoState = { status: "idle" | "checking" | "ok" | "retake" | "noocr"; reasons: string[] };
+  const [odoCheck, setOdoCheck] = useState<OdoState>({ status: "idle", reasons: [] });
   const [saved, setSaved] = useState<SavedCar | null>(null);
   const [odoDigits, setOdoDigits] = useState<string[]>(["", "", "", "", "", ""]);
   const odoRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -4039,14 +3945,15 @@ export default function App() {
   const [dropCount, setDropCount] = useState<string>(String(SHOP_DROP_COUNT_DEFAULT));
   const [minPerDrop, setMinPerDrop] = useState<string>(String(SHOP_MIN_PER_DROP_START));
   const [jobType, setJobType] = useState<string>("Roadie");
-  const [runs, setRuns] = useState<RunAvg[]>(SAMPLE_RUNS);
+  const [runs, setRuns] = useState<RunAvg[]>([]);
   const [loop, setLoop] = useState<Loop>(LOOP_START);
   const [camera, setCamera] = useState<"" | "start" | "close">("");
-  const [gigIdx, setGigIdx] = useState<number>(0);
+  const [gigName, setGigName] = useState<string>("");
+  const [nextGigType, setNextGigType] = useState<string>("Roadie");
+  const [gigSeq, setGigSeq] = useState<number>(0);
   const [doneOpen, setDoneOpen] = useState<boolean>(false);
   const [startOdo, setStartOdo] = useState<string>("");
   const [endOdo, setEndOdo] = useState<string>("");
-  const [flowView, setFlowView] = useState<"own" | "rent">("own");
   const [now, setNow] = useState<number>(Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
@@ -4103,13 +4010,17 @@ export default function App() {
   const row = { display: "flex", flexWrap: "wrap" as const, gap: 10, alignItems: "flex-end" as const };
   const resetCar = () => { setMEdit(null); setMpgEdit(null); setConsEdit(null); setVariant(""); };
   const blankOdo = ["", "", "", "", "", ""];
-  const clearOdo = () => { setOdoDigits(blankOdo); setOdoPhoto(""); setAccepted(false); setOdoCheck({ status: "idle", reasons: [], sim: false }); };
+  const clearOdo = () => { setOdoDigits(blankOdo); setOdoPhoto(""); setAccepted(false); setOdoCheck({ status: "idle", reasons: [] }); };
   // Editing make or model clears everything after it: year, variant, odometer photo and reading, gas price.
   const clearAfterEdit = () => { resetCar(); clearOdo(); if (branch === "own") { setGas(""); setGasDisc(""); setKwhPrice(""); } };
   const dirty = saved !== null && (saved.make !== make || saved.model !== model || saved.year !== year || saved.variant !== variant || saved.odo.join("") !== odoDigits.join("") || saved.photo !== odoPhoto || !accepted);
   const acceptCar = () => { setSaved({ make, model, year, variant, odo: [...odoDigits], photo: odoPhoto }); setAccepted(true); };
   const restoreCar = () => { if (!saved) return; setMake(saved.make); setModel(saved.model); setYear(saved.year); resetCar(); setVariant(saved.variant); setOdoDigits([...saved.odo]); setOdoPhoto(saved.photo); setAccepted(true); };
   // Own or finance odometer: photo in, reading out. Blur and value checks run on-device; a flagged reading forces a retake. No AI, no API calls.
+  useEffect(() => { setOdoSupport(typeof (window as any).TextDetector === "function" ? "yes" : "no"); }, []);
+  const gigLabel = gigName.trim() !== "" ? gigName.trim() : `${nextGigType} gig ${gigSeq + 1}`;
+  // Gig minutes = elapsed timer from activation (or the next-gig start) to the closing photo; no sample minutes.
+  const closedMinutes = (t: Timer | undefined) => (t && t.closedAt !== null ? (t.closedAt - t.startedAt) / 60000 : 0);
   const lastSavedOdo = saved && saved.make === make && saved.model === model && odometerFromDigits(saved.odo).state === "full" ? odometerFromDigits(saved.odo).value : null;
   const loadImg = (url: string) => new Promise<any>((res: (v: any) => void) => { const img = new Image(); img.onload = () => res(img); img.onerror = () => res(null); img.src = url; });
   const measureBlur = async (url: string): Promise<number | null> => {
@@ -4133,46 +4044,24 @@ export default function App() {
       return runs.sort((a: string, b: string) => b.length - a.length)[0] ?? "";
     } catch { return null; }
   };
-  const processPhoto = async (url: string, simRaw: string | null) => {
-    try { await processPhotoInner(url, simRaw); } finally { setOdoRun((n: number) => n + 1); }
+  const processPhoto = async (url: string) => {
+    try { await processPhotoInner(url); } finally { setOdoRun((n: number) => n + 1); }
   };
-  const processPhotoInner = async (url: string, simRaw: string | null) => {
+  const processPhotoInner = async (url: string) => {
     setOdoPhoto(url); setAccepted(false); setOdoDigits(blankOdo);
-    setOdoCheck({ status: "checking", reasons: [], sim: simRaw !== null });
+    setOdoCheck({ status: "checking", reasons: [] });
     const blur = await measureBlur(url);
-    const raw = simRaw !== null ? simRaw : await readOcr(url);
+    const raw = await readOcr(url);
     const yr = new Date(now).getFullYear();
     if (raw === null) {
       const blurry = blur !== null && blur < ODO_BLUR_MIN;
-      setOdoCheck({ status: "noocr", reasons: blurry ? ["The photo is too blurry to read. Retake it with the odometer in focus."] : [], sim: false });
+      setOdoCheck({ status: "noocr", reasons: blurry ? ["The photo is too blurry to read. Retake it with the odometer in focus."] : [] });
       return;
     }
     const r = checkOdometerReading({ raw, blur, lastSaved: lastSavedOdo, carYear: pickedCar ? pickedCar.year : yr, thisYear: yr });
-    if (r.ok) { setOdoDigits(String(r.value).padStart(6, "0").split("")); setOdoCheck({ status: "ok", reasons: [], sim: simRaw !== null }); }
-    else setOdoCheck({ status: "retake", reasons: r.reasons, sim: simRaw !== null });
+    if (r.ok) { setOdoDigits(String(r.value).padStart(6, "0").split("")); setOdoCheck({ status: "ok", reasons: [] }); }
+    else setOdoCheck({ status: "retake", reasons: r.reasons });
   };
-  // Sample photo drawn in the page (for the prototype only): a dark dash with the digits; "blurry" is the same picture shrunk and stretched back.
-  const samplePhoto = (digits: string, blurry: boolean) => {
-    const cv = document.createElement("canvas"); cv.width = 320; cv.height = 200;
-    const cx: any = cv.getContext("2d");
-    cx.fillStyle = "#1f2226"; cx.fillRect(0, 0, 320, 200);
-    cx.strokeStyle = "#6b7280"; cx.lineWidth = 4; cx.beginPath(); cx.arc(70, 100, 52, 0, Math.PI * 2); cx.stroke(); cx.beginPath(); cx.arc(250, 100, 52, 0, Math.PI * 2); cx.stroke();
-    cx.fillStyle = "#101214"; cx.fillRect(100, 78, 120, 44);
-    cx.fillStyle = "#e8e8e8"; cx.font = "bold 30px monospace"; cx.textAlign = "center"; cx.fillText(digits, 160, 112);
-    cx.font = "12px monospace"; cx.fillStyle = "#9ca3af"; cx.fillText("ODO  mi", 160, 138);
-    if (!blurry) return cv.toDataURL("image/png");
-    const sm = document.createElement("canvas"); sm.width = 20; sm.height = 12;
-    (sm.getContext("2d") as any).drawImage(cv, 0, 0, 20, 12);
-    const out = document.createElement("canvas"); out.width = 320; out.height = 200;
-    const ox: any = out.getContext("2d"); ox.imageSmoothingEnabled = true; ox.drawImage(sm, 0, 0, 320, 200);
-    return out.toDataURL("image/png");
-  };
-  const simulate = (kind: string) => {
-    const spec: Record<string, [string, boolean]> = { clear: ["075412", false], blur: ["075412", true], lower: ["061030", false], junk: ["9999999", false], old: ["199999", false] };
-    const [digits, blurry] = spec[kind];
-    processPhoto(samplePhoto(digits, blurry), digits);
-  };
-
   const chip = (name: string, value: string, formula: string) => (
     <div key={name} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minWidth: 108, padding: "12px 16px", borderRadius: 999, border: `2px solid ${theme.border.focus}`, background: theme.fill.accentSubtle, boxSizing: "border-box" }}>
       <div style={{ fontSize: theme.font.label.fontSize, color: theme.text.secondary }}>{name}</div>
@@ -4304,7 +4193,7 @@ export default function App() {
             <label style={{ ...suggestBtn, alignSelf: "flex-start", display: "inline-block" }}>
               {odoPhoto ? "Retake photo" : "Take photo"}
               <input type="file" accept="image/*" capture="environment" data-odo-photo="" style={{ display: "none" }}
-                onChange={(e: any) => { const f = e.target.files && e.target.files[0]; if (f) { processPhoto(URL.createObjectURL(f), null); e.target.value = ""; } }} />
+                onChange={(e: any) => { const f = e.target.files && e.target.files[0]; if (f) { processPhoto(URL.createObjectURL(f)); e.target.value = ""; } }} />
             </label>
             {odoPhoto && <img src={odoPhoto} alt="Odometer photo" data-odo-image="" style={{ maxWidth: "100%", maxHeight: 200, borderRadius: 12, objectFit: "contain", alignSelf: "flex-start" }} />}
             {odoCheck.status === "checking" && <div style={{ fontSize: theme.font.label.fontSize, color: theme.text.secondary }}>Checking the photo…</div>}
@@ -4314,9 +4203,12 @@ export default function App() {
                 {odoCheck.reasons.map((r2: string) => <div key={r2} style={{ fontSize: theme.font.label.fontSize, color: theme.text.primary, marginTop: 4 }}>{`• ${r2}`}</div>)}
               </div>
             )}
+            {odoSupport === "no" && odoCheck.status === "idle" && (
+              <div data-odo-empty="" style={{ fontSize: theme.font.label.fontSize, color: theme.text.secondary }}>No reading yet. The reading fills from the photo in the phone app.</div>
+            )}
             {odoCheck.status === "noocr" && (
-              <div data-odo-noocr="" style={{ fontSize: theme.font.label.fontSize, color: theme.text.danger }}>
-                {odoCheck.reasons.length > 0 ? odoCheck.reasons.join(" ") + " " : ""}This browser has no on-device text reader, so the reading can't fill in from this photo. Use a simulated photo below to try the flow.
+              <div data-odo-noocr="" style={{ fontSize: theme.font.label.fontSize, color: theme.text.secondary }}>
+                {odoCheck.reasons.length > 0 ? odoCheck.reasons.join(" ") + " " : ""}The reading fills from the photo in the phone app. This browser has no on-device text reader, so no reading was filled in.
               </div>
             )}
             {odoBoxes}
@@ -4333,14 +4225,6 @@ export default function App() {
             {odoRead.state === "full" && accepted && dirty && <div><Button label="Accept" variant="primary" onClick={acceptCar} /></div>}
             {!odoOk && <div data-odo-required="" style={{ fontSize: theme.font.label.fontSize, color: theme.text.danger }}>Required: a photo reading that passes the checks, then tap Accept to continue.</div>}
             {saved && <div><Button label="Restore" onClick={restoreCar} /></div>}
-            <div data-odo-sim="" style={{ borderTop: `1px dashed ${theme.border.default}`, paddingTop: 8 }}>
-              <div style={{ fontSize: theme.font.label.fontSize, color: theme.text.tertiary }}>Sample data · prototype: simulated photos (this build has no on-device OCR; the blur and value checks run for real)</div>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
-                {[["clear", "Clear photo · 75,412"], ["blur", "Blurry photo"], ["lower", "Lower than last saved"], ["junk", "7-digit junk"], ["old", "Too high for age"]].map((x: string[]) => (
-                  <button key={x[0]} type="button" data-sim-option={x[0]} onClick={() => simulate(x[0])} style={suggestBtn}>{x[1]}</button>
-                ))}
-              </div>
-            </div>
           </div>
         )}
         {!makeOk && make.trim() !== "" && <p style={small}>No make matches. Check the spelling or pick from the list.</p>}
@@ -4367,7 +4251,7 @@ export default function App() {
     </div>
   ) : (
     <div style={row} data-energy-inputs="gas">
-      <Input label="$g" placeholder="3.09" value={gas} onChange={(v: string) => setGas(v)} />
+      <Input label="$g" value={gas} onChange={(v: string) => setGas(v)} />
       <div style={{ paddingBottom: 12, color: theme.text.secondary }}>/gallon</div>
       <Input label="Gas discount ¢/gallon (optional)" value={gasDisc} onChange={(v: string) => setGasDisc(v)} />
       {parseNum(gasDisc) > 0 && parseNum(gas) > 0 && <div style={{ paddingBottom: 12, color: theme.text.secondary }}>{`Effective $g = ${money(effGas)}/gallon`}</div>}
@@ -4376,16 +4260,16 @@ export default function App() {
   const hoursFields = () => (
     <div style={stack}>
       <div style={row}>
-        <Input label="hrs/day" placeholder="8" value={hrsDay} onChange={(v: string) => setHrsDay(v)} />
+        <Input label="hrs/day" value={hrsDay} onChange={(v: string) => setHrsDay(v)} />
         <div style={{ paddingBottom: 12, color: theme.text.secondary }}>×</div>
-        <Input label="days/week" placeholder="5" value={daysWk} onChange={(v: string) => setDaysWk(v)} />
+        <Input label="days/week" value={daysWk} onChange={(v: string) => setDaysWk(v)} />
         <div style={{ paddingBottom: 12, color: theme.text.secondary }}>=</div>
-        <Input label="w weekly hours" placeholder="40" value={hd > 0 && dw > 0 ? String(w) : wTyped} onChange={(v: string) => { setWTyped(v); setHrsDay(""); }} />
+        <Input label="w weekly hours" value={hd > 0 && dw > 0 ? String(w) : wTyped} onChange={(v: string) => { setWTyped(v); setHrsDay(""); }} />
       </div>
       {chips([chip("hours per day", h > 0 ? h.toFixed(2) : "—", "h"), chip("weekly hours", w > 0 ? String(w) : "—", "w")])}
     </div>
   );
-  const milesField = () => <Input label="Miles per day" placeholder="150" value={mpd} onChange={(v: string) => setMpd(v)} />;
+  const milesField = () => <Input label="Miles per day" value={mpd} onChange={(v: string) => setMpd(v)} />;
 
   return (
     <Page title="Giggity" summary="Offer calculator prototype for gig drivers: set up your car once, then see per-mile and per-hour pay on every offer." width="column">
@@ -4449,10 +4333,10 @@ export default function App() {
       {branch === "rent" && (
         <Section id="rent-cost" heading="3 · Rental cost">
           <div style={row}>
-            <Input label="Total cost $" placeholder="239.46" value={rentTotal} onChange={(v: string) => setRentTotal(v)} />
-            <Input label="months" placeholder="0" value={months} onChange={(v: string) => setMonths(v)} />
-            <Input label="weeks" placeholder="1" value={weeks} onChange={(v: string) => setWeeks(v)} />
-            <Input label="days" placeholder="0" value={days} onChange={(v: string) => setDays(v)} />
+            <Input label="Total cost $" value={rentTotal} onChange={(v: string) => setRentTotal(v)} />
+            <Input label="months" value={months} onChange={(v: string) => setMonths(v)} />
+            <Input label="weeks" value={weeks} onChange={(v: string) => setWeeks(v)} />
+            <Input label="days" value={days} onChange={(v: string) => setDays(v)} />
           </div>
           {chips([chip("rental cost per day", r > 0 ? money(r) : "—", `r = total ÷ ${rDays || "days"}`)])}
           <p style={small}>A month counts as 30 days and a week as 7.</p>
@@ -4497,12 +4381,12 @@ export default function App() {
         <Section id="offer" heading="Offer calculator">
           <div style={stack}>
             <div style={row}>
-              <Input label="Payout $" placeholder="25" value={payout} onChange={(v: string) => setPayout(v)} />
+              <Input label="Payout $" value={payout} onChange={(v: string) => setPayout(v)} />
               <Input label="Promo or bonus $ (optional)" value={promo} onChange={(v: string) => setPromo(v)} />
-              <Input label="Miles" placeholder="12" value={miles} onChange={(v: string) => setMiles(v)} />
+              <Input label="Miles" value={miles} onChange={(v: string) => setMiles(v)} />
             </div>
             <div style={row}>
-              <Select label="Job type" options={runs.map((x: RunAvg) => x.type)} value={jobType} onChange={(v: string) => { setJobType(v); setMinutes(null); }} />
+              <Select label="Job type" options={JOB_TYPES} value={jobType} onChange={(v: string) => { setJobType(v); setMinutes(null); }} />
               <Input label="App says __ min" value={appMinStr} onChange={(v: string) => setMinutes(v)} />
             </div>
             {isShopAndDeliver(jobType) && (
@@ -4520,26 +4404,29 @@ export default function App() {
             { value: ph === null ? "—" : `${money(ph)}/hr`, label: "Per-hour pay", detail: `(payout + promo) ÷ job hours − o · ${minutesStr || "—"} min (${jobTime.source})` },
           ]} />
           <p style={small}>{`g = ${cents(g)}/mi · o = ${money(o)}/hr. The two readouts are separate; they share only g. Job time: the app's stated time first, then your ${jobType} rolling average, then an estimate (miles ÷ ${GUESS_AVG_SPEED_MPH} mph + handling).`}</p>
-          <Table columns={["Job type", "Runs", "Avg min", "Odo runs", "Avg mi"]} rows={runs.map((x: RunAvg) => [x.type, String(x.runs), x.avgMin.toFixed(1), String(x.mileRuns), x.mileRuns > 0 ? x.avgMiles.toFixed(1) : "—"])} />
-          <p style={small}>Rolling average of completed runs: EXAMPLE DATA. Closing a gig in the odometer photo loop adds its minutes and its odometer miles.</p>
+          {runs.length > 0
+            ? <Table columns={["Job type", "Runs", "Avg min", "Odo runs", "Avg mi"]} rows={runs.map((x: RunAvg) => [x.type, String(x.runs), x.avgMin.toFixed(1), String(x.mileRuns), x.mileRuns > 0 ? x.avgMiles.toFixed(1) : "—"])} />
+            : <p data-no-runs="" style={small}>No completed runs yet.</p>}
+          <p style={small}>Rolling average of completed runs. Closing a gig in the odometer photo loop adds its minutes and its odometer miles.</p>
         </Section>
       )}
 
       <Section id="photos" heading="Odometer photo loop">
         <Text>Accurate odometer readings help everyone see real miles per gig. Complete one odometer start and end pair for a day without ads, or pay to remove ads.</Text>
         <div style={{ ...row, marginTop: 12 }}>
-          <Select label="Next gig (from screenshot)" options={MOCK_GIGS.map((x: { gig: string }, i: number) => ({ value: String(i), label: x.gig }))} value={String(gigIdx)} onChange={(v: string) => setGigIdx(parseInt(v, 10))} />
+          <Input label="Next gig name" value={gigName} onChange={(v: string) => setGigName(v)} />
+          <Select label="Next gig type" options={JOB_TYPES} value={nextGigType} onChange={(v: string) => setNextGigType(v)} />
           <Button label="Activate" variant="primary" onClick={() => { setCamera("start"); setDoneOpen(false); }} />
         </div>
         {camera === "start" && box(
           <div>
-            <div style={{ height: 120, borderRadius: 8, background: theme.bg.subtle, display: "flex", alignItems: "center", justifyContent: "center", color: theme.text.tertiary }}>Camera · odometer (mock)</div>
+            <div style={{ height: 120, borderRadius: 8, background: theme.bg.subtle, display: "flex", alignItems: "center", justifyContent: "center", color: theme.text.tertiary }}>Camera: take an odometer photo here (phone app)</div>
             <p data-activate-notice="" style={small}>{ACTIVATE_NOTICE}</p>
             <div style={{ marginTop: 12 }}>
-              <Input label="Starting odometer reading (mock)" placeholder="37218" value={startOdo} onChange={(v: string) => setStartOdo(v)} />
+              <Input label="Starting odometer reading" value={startOdo} onChange={(v: string) => setStartOdo(v)} />
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
-              <Button label="Snap odometer photo" variant="primary" disabled={parseNum(startOdo) <= 0} onClick={() => { const x = MOCK_GIGS[gigIdx]; setLoop(loopReduce(loop, { kind: "activate", gig: x.gig, type: x.type, now: Date.now(), odo: parseNum(startOdo) })); setStartOdo(""); setCamera(""); }} />
+              <Button label="Snap odometer photo" variant="primary" disabled={parseNum(startOdo) <= 0} onClick={() => { setLoop(loopReduce(loop, { kind: "activate", gig: gigLabel, type: nextGigType, now: Date.now(), odo: parseNum(startOdo) })); setStartOdo(""); setGigSeq((n: number) => n + 1); setCamera(""); }} />
               <Button label="Cancel" onClick={() => setCamera("")} />
             </div>
           </div>, true)}
@@ -4563,7 +4450,7 @@ export default function App() {
             const only = eligible.length === 1 ? eligible[0] : null;
             setLoop(only ? loopReduce(loop, { kind: "pick", id: only.id }) : loopReduce(loop, { kind: "cancelPick" }));
           }} />
-          <Button label="Next gig starts" onClick={() => { const i = (gigIdx + 1) % MOCK_GIGS.length; const x = MOCK_GIGS[i]; setGigIdx(i); setLoop(loopReduce(loop, { kind: "nextGig", gig: x.gig, type: x.type, now: Date.now() })); setDoneOpen(false); }} />
+          <Button label="Next gig starts" onClick={() => { setLoop(loopReduce(loop, { kind: "nextGig", gig: gigLabel, type: nextGigType, now: Date.now() })); setDoneOpen(false); }} />
         </div>
         {doneOpen && !picked && box(
           <div>
@@ -4575,10 +4462,10 @@ export default function App() {
         {picked && box(
           <div>
             <div style={{ fontWeight: 600, color: theme.text.primary, marginBottom: 8 }}>{`Close out: ${picked.gig}`}</div>
-            <div style={{ height: 120, borderRadius: 8, background: theme.bg.subtle, display: "flex", alignItems: "center", justifyContent: "center", color: theme.text.tertiary }}>Camera · odometer (mock)</div>
+            <div style={{ height: 120, borderRadius: 8, background: theme.bg.subtle, display: "flex", alignItems: "center", justifyContent: "center", color: theme.text.tertiary }}>Camera: take an odometer photo here (phone app)</div>
             <p style={small}>{picked.startOdo !== null ? `Starting odometer: ${picked.startOdo.toLocaleString()}` : "No starting odometer for this gig, so its miles can't be worked out."}</p>
             <div style={{ marginTop: 12 }}>
-              <Input label="Closing odometer reading (mock)" placeholder="37230" value={endOdo} onChange={(v: string) => setEndOdo(v)} />
+              <Input label="Closing odometer reading" value={endOdo} onChange={(v: string) => setEndOdo(v)} />
             </div>
             {loop.closeError && <p style={{ ...small, color: theme.text.danger }}>{loop.closeError}</p>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
@@ -4587,24 +4474,14 @@ export default function App() {
                 setLoop(next);
                 if (next.closeError) return;
                 const closed = next.timers.find((t: Timer) => t.id === picked.id);
-                const x = MOCK_GIGS.find((y: { gig: string }) => y.gig === picked.gig);
-                setRuns(addRun(runs, picked.type, x ? x.minutes : 0, closed ? closed.miles : null));
+                                setRuns(addRun(runs, picked.type, closedMinutes(closed), closed ? closed.miles : null));
                 setEndOdo(""); setDoneOpen(false);
               }} />
               <Button label="Cancel" onClick={() => setLoop(loopReduce(loop, { kind: "cancelPick" }))} />
             </div>
           </div>, true)}
-        <div data-done-flow="" style={{ marginTop: 12 }}>
-          <Diagram direction="vertical" nodes={DONE_FLOW.nodes} edges={DONE_FLOW.edges} />
-        </div>
         <p style={small}>{`Skip the Done tap on stale gigs: the next gig's timer starts on its own and the stale one is left out. Gigs with odometer miles: ${photoPairs(loop).length}.`}</p>
       </Section>
-
-      {branch !== "" && (
-        <Section id="flow" heading="How the numbers connect" collapsible defaultOpen={false} actions={<Segmented options={[{ value: "own", label: "Own" }, { value: "rent", label: "Rent" }]} value={flowView} onChange={(v: "own" | "rent") => setFlowView(v)} />}>
-          <Diagram direction="vertical" nodes={FLOW[flowView].nodes.map((n: FlowNode) => ({ id: n.id, label: n.role === "promo" ? `★ ${n.label}` : n.label, kind: n.role === "pick" ? "terminal" : "box", series: n.role === "derived" ? 1 : n.role === "promo" ? 2 : undefined }))} edges={FLOW[flowView].edges} />
-        </Section>
-      )}
 
       <Section id="reference" heading="Reference">
         <Callout lead="Missing data: real miles per gig by car." tone="info">Nobody publishes it. Giggity collects it from the Activate and Done odometer photos, and gas cost per gig follows from the $g price and mpg.</Callout>

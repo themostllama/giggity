@@ -3650,13 +3650,7 @@ export function perHourPay(payout: number, minutes: number, o: number): number |
 
 // Per job type: average minutes over `runs` completed runs, and average miles over `mileRuns` runs that have odometer miles.
 export type RunAvg = { type: string; runs: number; avgMin: number; mileRuns: number; avgMiles: number };
-// EXAMPLE DATA: rolling averages per job type (no odometer miles yet).
-export const SAMPLE_RUNS: RunAvg[] = [
-  { type: "Roadie", runs: 12, avgMin: 48, mileRuns: 0, avgMiles: 0 },
-  { type: "DoorDash", runs: 30, avgMin: 26, mileRuns: 0, avgMiles: 0 },
-  { type: "Favor", runs: 18, avgMin: 41, mileRuns: 0, avgMiles: 0 },
-  { type: "Amazon Flex", runs: 5, avgMin: 210, mileRuns: 0, avgMiles: 0 },
-];
+// Rolling averages start empty; completed gigs in the odometer photo loop add their minutes and miles.
 export function addRun(list: RunAvg[], type: string, minutes: number, gigMiles: number | null = null): RunAvg[] {
   const hasMiles = gigMiles !== null && gigMiles >= 0;
   if (!(minutes > 0)) return list;
@@ -3745,68 +3739,6 @@ export const DISCLAIMER_LINES: string[] = [
 ];
 export const DISCLAIMER_FOOTER = "This hourly rate undersells by an amount that can't be measured, since upkeep is covered in the daily rental number.";
 
-export type FlowNode = { id: string; label: string; role: "pick" | "input" | "derived" | "promo" };
-export type FlowEdge = { from: string; to: string };
-export const FLOW: { own: { nodes: FlowNode[]; edges: FlowEdge[] }; rent: { nodes: FlowNode[]; edges: FlowEdge[] } } = {
-  own: {
-    nodes: [
-      { id: "pick", label: "Own or Finance", role: "pick" },
-      { id: "car", label: "Make, model, year, odometer", role: "input" },
-      { id: "m", label: "m", role: "derived" },
-      { id: "mpg", label: "mpg", role: "derived" },
-      { id: "gas", label: "$g /gallon", role: "input" },
-      { id: "disc", label: "Gas discount ¢/gallon", role: "promo" },
-      { id: "kwh", label: "Electricity ¢/kWh", role: "input" },
-      { id: "cons", label: "Consumption kWh/mile", role: "derived" },
-      { id: "g", label: "g = ($g − discount) ÷ mpg, or ¢/kWh ÷ 100 × kWh/mile", role: "derived" },
-      { id: "c", label: "c = m + g", role: "derived" },
-      { id: "payout", label: "Payout $", role: "input" },
-      { id: "promo", label: "Promo or bonus $", role: "promo" },
-      { id: "miles", label: "Miles per day", role: "input" },
-      { id: "hours", label: "Hours per week", role: "input" },
-      { id: "h", label: "h", role: "derived" },
-      { id: "o", label: "o = (m × miles + g × miles) ÷ h", role: "derived" },
-      { id: "timing", label: "Job timing", role: "input" },
-      { id: "offer", label: "Offer readouts", role: "derived" },
-    ],
-    edges: [
-      { from: "pick", to: "car" }, { from: "car", to: "m" }, { from: "car", to: "mpg" }, { from: "car", to: "cons" },
-      { from: "gas", to: "g" }, { from: "disc", to: "gas" }, { from: "mpg", to: "g" }, { from: "kwh", to: "g" }, { from: "cons", to: "g" }, { from: "m", to: "c" }, { from: "g", to: "c" },
-      { from: "hours", to: "h" }, { from: "c", to: "o" }, { from: "miles", to: "o" }, { from: "h", to: "o" },
-      { from: "g", to: "offer" }, { from: "o", to: "offer" }, { from: "timing", to: "offer" },
-      { from: "payout", to: "offer" }, { from: "promo", to: "payout" },
-    ],
-  },
-  rent: {
-    nodes: [
-      { id: "pick", label: "Rent or Lease", role: "pick" },
-      { id: "car", label: "Make, model, year, odometer", role: "input" },
-      { id: "gas", label: "$g /gallon", role: "input" },
-      { id: "disc", label: "Gas discount ¢/gallon", role: "promo" },
-      { id: "mpg", label: "mpg", role: "derived" },
-      { id: "kwh", label: "Electricity ¢/kWh", role: "input" },
-      { id: "cons", label: "Consumption kWh/mile", role: "derived" },
-      { id: "g", label: "g = ($g − discount) ÷ mpg, or ¢/kWh ÷ 100 × kWh/mile", role: "derived" },
-      { id: "payout", label: "Payout $", role: "input" },
-      { id: "promo", label: "Promo or bonus $", role: "promo" },
-      { id: "cost", label: "Total cost over months, weeks, days", role: "input" },
-      { id: "r", label: "r = total ÷ days", role: "derived" },
-      { id: "hours", label: "Hours per week", role: "input" },
-      { id: "h", label: "h", role: "derived" },
-      { id: "miles", label: "Miles per day", role: "input" },
-      { id: "o", label: "o = (r + g × miles) ÷ h", role: "derived" },
-      { id: "timing", label: "Job timing", role: "input" },
-      { id: "offer", label: "Offer readouts", role: "derived" },
-    ],
-    edges: [
-      { from: "pick", to: "car" }, { from: "disc", to: "gas" }, { from: "car", to: "mpg" }, { from: "car", to: "cons" }, { from: "gas", to: "g" }, { from: "mpg", to: "g" }, { from: "kwh", to: "g" }, { from: "cons", to: "g" },
-      { from: "payout", to: "offer" }, { from: "promo", to: "payout" },
-      { from: "cost", to: "r" }, { from: "hours", to: "h" },
-      { from: "r", to: "o" }, { from: "g", to: "o" }, { from: "miles", to: "o" }, { from: "h", to: "o" },
-      { from: "g", to: "offer" }, { from: "o", to: "offer" }, { from: "timing", to: "offer" },
-    ],
-  },
-};
 // Car picker cascade: one list of every car, gas (SAMPLE_CARS) and electric (EV_CARS) together.
 // Step 1 Make (type-in auto-suggest or dropdown), step 2 Model (that make only), step 3 Year (only years with data) + Odometer (optional, six digits).
 export type CatalogCar = { year: number; make: string; model: string; electric: boolean; mpg: number | null; tco5: number | null; fuel5: number | null; kwhPerMile: number | null };
@@ -3934,6 +3866,7 @@ export const GUESS_AVG_SPEED_MPH = 25; // assumed local average speed
 export const GUESS_HANDLING_MIN: Record<string, number> = { Delivery: 8, "Shop & deliver": 25, Roadie: 15 };
 export const GUESS_HANDLING_DEFAULT_MIN = 10; // job types not listed above
 // Job types in the app mapped to the guess categories above.
+export const JOB_TYPES: string[] = ["DoorDash", "Uber", "Grubhub", "Walmart Spark", "Amazon Flex", "Favor", "Instacart", "Roadie"];
 export const JOB_TYPE_GUESS_CATEGORY: Record<string, string> = { DoorDash: "Delivery", Uber: "Delivery", Grubhub: "Delivery", "Walmart Spark": "Delivery", "Amazon Flex": "Delivery", Favor: "Shop & deliver", Instacart: "Shop & deliver", Roadie: "Roadie" };
 export type TimeSource = "app time" | "your average" | "estimate";
 // Shop & deliver estimate: handling = items × min per item + drop-offs × min per drop-off.
@@ -3961,26 +3894,3 @@ export function chooseJobMinutes(appMin: number, avgMin: number, miles: number, 
   if (avgMin > 0) return { minutes: avgMin, source: "your average" };
   return { minutes: guessMinutes(miles, jobType, itemCount, minPerItem, dropCount, minPerDrop), source: "estimate" };
 }
-// Done with gig flow: decision on how many open gigs match (open and met at pickup).
-export const DONE_FLOW: { nodes: { id: string; label: string; kind?: "box" | "decision" | "terminal" }[]; edges: { from: string; to: string; label?: string }[] } = {
-  nodes: [
-    { id: "done", label: "Done with gig", kind: "terminal" },
-    { id: "count", label: "How many open gigs match?", kind: "decision" },
-    { id: "none", label: "No open gigs" },
-    { id: "pick", label: "Pick list" },
-    { id: "photo", label: "Closing odometer photo" },
-    { id: "miles", label: "miles = end − start" },
-    { id: "avg", label: "Rolling average" },
-    { id: "ads", label: "Ads off for the day", kind: "terminal" },
-  ],
-  edges: [
-    { from: "done", to: "count" },
-    { from: "count", to: "none", label: "none" },
-    { from: "count", to: "photo", label: "one" },
-    { from: "count", to: "pick", label: "more than one" },
-    { from: "pick", to: "photo" },
-    { from: "photo", to: "miles" },
-    { from: "miles", to: "avg" },
-    { from: "avg", to: "ads" },
-  ],
-};

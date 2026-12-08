@@ -79,17 +79,15 @@ test("rent branch end to end, disclaimer pop-up with Close and I got it", async 
   // offer: per-mile = 25/12 − g = 1.99; minutes prefilled 48 (Roadie avg) → 25/0.8 − 5.98 = 25.27
   await type("Payout $", "25"); await type("Miles", "12");
   assert.equal(await p.$eval('input[aria-label="App says __ min"]', (e) => e.value), "", "App says is empty by default");
-  assert.match(await p.$eval('[data-metric="Per-hour pay"] small', (e) => e.textContent), /48 min \(your average\)/, "rolling average used");
+  assert.match(await p.$eval('[data-metric="Per-hour pay"] small', (e) => e.textContent), /43.8 min \(estimate\)/, "no runs yet: estimate (12 mi at 25 mph + 15 min Roadie handling)");
   assert.equal(await metric("Per-mile pay"), "$1.99/mi");
-  assert.equal(await metric("Per-hour pay"), "$25.27/hr");
+  assert.equal(await metric("Per-hour pay"), "$28.27/hr", "25 ÷ (43.8/60) − o 5.98");
   // changing r leaves per-mile alone
   await type("Total cost $", "400");
   assert.equal(await metric("Per-mile pay"), "$1.99/mi");
   assert.notEqual(await metric("Per-hour pay"), "$25.27/hr");
-  // rent flowchart data has no odometer→total cost edge
-  await click("Rent");
-  const d = JSON.parse(await p.$eval("[data-diagram]", (e) => e.getAttribute("data-diagram")));
-  assert.ok(!d.edges.some((e) => e.from === "car" && e.to === "cost"));
+  // the "How the numbers connect" flowchart was removed from the Page (spec notes only)
+  assert.equal((await p.$$("[data-diagram]")).length, 0, "no flowchart rendered");
 });
 
 test("own branch: m, g, c and o on screen", async () => {
@@ -114,7 +112,7 @@ test("odometer photo loop UI and ad-free today", async () => {
   await click("Activate"); assert.match(await text(), /Camera/);
   const notice = await p.$eval("[data-activate-notice]", (e) => e.textContent);
   assert.equal(notice, "Snap your odometer at the start and end of a gig to remove ads for the day. You only need to do it once per day. Doing it more often improves the accuracy of your numbers over time.");
-  await type("Starting odometer reading (mock)", "37218");
+  await type("Starting odometer reading", "37218");
   await click("Snap odometer photo");
   let t = await text();
   assert.match(t, /37,218/, "starting odometer recorded");
@@ -124,21 +122,21 @@ test("odometer photo loop UI and ad-free today", async () => {
   assert.match(await text(), /No open gigs\./, "zero matches");
   await click("Met (screenshot)");
   await click("Done with gig");
-  assert.match(await text(), /Close out: Sample Roadie gig/, "one match goes straight to the closing photo");
-  await type("Closing odometer reading (mock)", "37200");
+  assert.match(await text(), /Close out: Roadie gig 1/, "one match goes straight to the closing photo");
+  await type("Closing odometer reading", "37200");
   await click("Snap closing odometer photo");
   assert.match(await text(), /lower than the starting 37218/, "lower reading rejected");
-  await type("Closing odometer reading (mock)", "37230");
+  await type("Closing odometer reading", "37230");
   await click("Snap closing odometer photo");
   t = await text();
   assert.match(t, /Closed/); assert.match(t, /Gigs with odometer miles: 1/);
   assert.doesNotMatch(t, /lower than the starting/);
-  assert.match(t, /Roadie\s+13\s+48\.3\s+1\s+12\.0/, "rolling avg: minutes (12×48+52)/13 and 12 odometer miles");
+  assert.match(t, /Roadie\s+1\s+[\d.]+\s+1\s+12\.0/, "rolling avg starts empty: 1 run, 12 odometer miles");
   assert.match(t, /Ad-free today/, "completed pair removes ads for the day");
   assert.doesNotMatch(t, /Ad slot/);
   assert.doesNotMatch(t, /2:00:00|2 hours/i);
   await click("Activate");
-  await type("Starting odometer reading (mock)", "37230");
+  await type("Starting odometer reading", "37230");
   await click("Snap odometer photo");
   await click("Next gig starts");
   t = await text();
@@ -320,18 +318,17 @@ test("own odometer: read-only boxes filled from the photo; blurry, junk, lower-t
   assert.deepEqual(errs, []);
 });
 
-test("simulated sample photos run the same checks; Restore brings the saved profile back; year edit clears variant and photo; make edit clears all", async () => {
+test("photo upload runs the checks (OCR stubbed); Restore brings the saved profile back; year edit clears variant and photo; make edit clears all", async () => {
   await p.reload(); await click("Own or Finance");
   await pickCar("Toyota", "Camry", "2022");
-  assert.match(await p.$eval("[data-sim-option=clear]", (e) => e.closest("[data-odo-sim]").innerText), /Sample data · prototype: simulated/);
-  await p.click("[data-sim-option=clear]");
-  await p.waitForFunction(() => /We read: 75,412/.test(document.body.innerText));
+  assert.doesNotMatch(await text(), /Sample data|simulated/i, "no simulated-photo panel on the Page");
+  await photoRead(75412);
   await p.click("[data-variant-option='0']");
   assert.match(await p.$eval("[data-car-display]", (e) => e.innerText), /^2022 Toyota Camry LE\/SE FWD$/);
   await click("Accept");
-  await p.click("[data-sim-option=blur]"); await p.waitForFunction(() => /too blurry/.test(document.body.innerText));
-  await p.click("[data-sim-option=lower]"); await p.waitForFunction(() => /lower than your last saved/.test(document.body.innerText));
-  await p.click("[data-sim-option=junk]"); await p.waitForFunction(() => /digits/.test(document.body.innerText));
+  await photoRead(80100, "odo-blurry.png"); assert.match(await text(), /too blurry/);
+  await photoRead(61030); assert.match(await text(), /lower than your last saved/);
+  await photoRead(9999999); assert.match(await text(), /digits/);
   assert.equal((await p.$$('input[aria-label="$g"]')).length, 0, "flagged: blocked");
   await click("Restore");
   assert.equal(await odoVals(), "075412"); assert.match(await text(), /Saved: 75,412 mi/);
@@ -357,27 +354,28 @@ test("job time: app time beats average; average beats estimate; estimate when bo
   await p.reload(); await click("Rent or Lease");
   await type("Payout $", "25"); await type("Miles", "12");
   const detail = () => p.$eval('[data-metric="Per-hour pay"] small', (e) => e.textContent);
-  assert.match(await detail(), /48 min \(your average\)/);
+  assert.match(await detail(), /min \(estimate\)/, "no runs yet: estimate");
+  assert.doesNotMatch(await detail(), /your average/);
   await type("App says __ min", "30");
   assert.match(await detail(), /30 min \(app time\)/);
   await type("App says __ min", "");
-  assert.match(await detail(), /48 min \(your average\)/, "clearing app time falls back to the average");
+  assert.match(await detail(), /min \(estimate\)/, "clearing app time falls back to the estimate (no runs yet)");
 });
 
 test("Done with gig: one match skips the list and opens the closing photo; several matches show the list first", async () => {
   await p.reload();
   // one open gig, met at pickup
-  await click("Activate"); await type("Starting odometer reading (mock)", "1000"); await click("Snap odometer photo");
+  await click("Activate"); await type("Starting odometer reading", "1000"); await click("Snap odometer photo");
   await click("Met (screenshot)");
   await click("Done with gig");
   let t = await text();
-  assert.match(t, /Close out: Sample Roadie gig/, "one match: straight to closing photo");
+  assert.match(t, /Close out: Roadie gig 1/, "one match: straight to closing photo");
   assert.doesNotMatch(t, /Open timers, met at pickup/, "one match: no candidate list");
   // close it
-  await type("Closing odometer reading (mock)", "1010"); await click("Snap closing odometer photo");
+  await type("Closing odometer reading", "1010"); await click("Snap closing odometer photo");
   // two open gigs, both met
-  await click("Activate"); await type("Starting odometer reading (mock)", "1010"); await click("Snap odometer photo");
-  await click("Activate"); await type("Starting odometer reading (mock)", "1015"); await click("Snap odometer photo");
+  await click("Activate"); await type("Starting odometer reading", "1010"); await click("Snap odometer photo");
+  await click("Activate"); await type("Starting odometer reading", "1015"); await click("Snap odometer photo");
   const mets = await p.$$eval("button", (bs) => bs.filter((b) => b.innerText.trim() === "Met (screenshot)").length);
   for (let i = 0; i < mets; i++) await click("Met (screenshot)");
   await click("Done with gig");
@@ -417,5 +415,26 @@ test("maintenance: YourMechanic odometer brackets on Own; Rent tab hides the m l
   await pickCar("Nissan", "Sentra", "2025", "037218");
   assert.equal((await p.$$('input[aria-label="m ($/mile, editable)"]')).length, 0, "rent hides m input");
   assert.doesNotMatch(await text(), /YourMechanic odometer bracket/, "rent hides m line");
+  assert.deepEqual(errs, []);
+});
+
+test("no sample data and no flowcharts on the live Page", async () => {
+  await p.reload();
+  assert.equal((await p.$$("[data-diagram],[data-done-flow],section[data-id=flow]")).length, 0);
+  assert.doesNotMatch(await text(), /How the numbers connect|Sample|EXAMPLE|simulated/i);
+  for (const tab of ["Own or Finance", "Rent or Lease"]) {
+    await p.reload(); await click(tab);
+    await pickCar("Nissan", "Sentra", "2025", "37218");
+    const vals = await p.$$eval("input", (es) => es.filter((e) => e.type !== "file").map((e) => [e.getAttribute("aria-label"), e.value, e.getAttribute("placeholder")]));
+    for (const [label, v, ph] of vals) {
+      if (/^Odometer digit/.test(label || "") || label === "make" || label === "model") continue;
+      if (label === "Minutes per item" || label === "Minutes per drop-off" || label === "Drop-off count") continue; // documented starter seeds
+      if (label === "mpg (editable)" || label === "m ($/mile, editable)" || label === "Consumption kWh/mile") continue; // filled from the EPA catalog / odometer bracket
+      if (v !== "" && label === "Job type") continue;
+      assert.equal(v, "", `${tab}: ${label} should start blank, got ${v}`);
+      assert.ok(!ph || !/\d/.test(ph), `${tab}: ${label} placeholder has a number: ${ph}`);
+    }
+    assert.doesNotMatch(await text(), /Sample|EXAMPLE|simulated/i);
+  }
   assert.deepEqual(errs, []);
 });

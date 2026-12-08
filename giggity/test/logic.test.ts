@@ -1,7 +1,32 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+// The flowcharts are no longer on the Page (spec notes only): parse the mermaid in SPEC-FLOWS.md.
+type FlowNode = { id: string; label: string; role: "pick" | "input" | "derived" | "promo"; kind?: string };
+type FlowEdge = { from: string; to: string; label?: string };
+function specFlow(section: string): { nodes: FlowNode[]; edges: FlowEdge[] } {
+  const md = readFileSync(new URL("../SPEC-FLOWS.md", import.meta.url), "utf8");
+  const body = md.split("## " + section)[1].split("```mermaid")[1].split("```")[0];
+  const nodes: FlowNode[] = []; const edges: FlowEdge[] = [];
+  for (const line of body.split("\n")) {
+    let m = line.match(/^\s+(\w+)(\[|\{)"(.*)"(\]|\})\s*$/);
+    if (m) { const promo = m[3].startsWith("★ "); nodes.push({ id: m[1], label: promo ? m[3].slice(2) : m[3], role: promo ? "promo" : "input", kind: m[2] === "{" ? "decision" : "box" }); continue; }
+    m = line.match(/^\s+(\w+) -->\|?([^|>]*)\|? (\w+)\s*$/);
+    if (m) edges.push({ from: m[1], to: m[3], ...(m[2] ? { label: m[2].trim() } : {}) });
+  }
+  return { nodes, edges };
+}
+const FLOW = { own: specFlow("How the numbers connect: Own or Finance"), rent: specFlow("How the numbers connect: Rent or Lease") };
+const DONE_FLOW = specFlow("Done with gig");
+
 import * as L from "../giggity-logic.ts";
 
+// Test fixture only (the Page itself starts with no runs).
+const SAMPLE_RUNS: L.RunAvg[] = [
+  { type: "Roadie", runs: 12, avgMin: 48, mileRuns: 0, avgMiles: 0 },
+  { type: "DoorDash", runs: 30, avgMin: 26, mileRuns: 0, avgMiles: 0 },
+];
 const close = (a: number | null, b: number, eps = 1e-9) => assert.ok(a !== null && Math.abs(a - b) < eps, `${a} != ${b}`);
 
 test("1a own: m = YourMechanic odometer bracket, plain steps; no blank-odometer fallback", () => {
@@ -49,10 +74,10 @@ test("1b own: c = m + g where g = $g ÷ mpg", () => {
 });
 
 test("1c own: rolling average updates when a run completes", () => {
-  const next = L.addRun(L.SAMPLE_RUNS, "Roadie", 60); // 12 runs at 48 → 13 runs
+  const next = L.addRun(SAMPLE_RUNS, "Roadie", 60); // 12 runs at 48 → 13 runs
   close(L.avgMinutesFor(next, "Roadie"), (48 * 12 + 60) / 13);
   assert.equal(next.find((r) => r.type === "Roadie")!.runs, 13);
-  assert.equal(L.avgMinutesFor(L.SAMPLE_RUNS, "Roadie"), 48, "input list not mutated");
+  assert.equal(L.avgMinutesFor(SAMPLE_RUNS, "Roadie"), 48, "input list not mutated");
   assert.equal(L.avgMinutesFor(L.addRun(next, "Shipt", 30), "Shipt"), 30);
 });
 
@@ -191,18 +216,18 @@ test("8 disclaimer text is exact", () => {
 });
 
 test("9 rent flow has no edge from make/model/odometer to total cost", () => {
-  const car = L.FLOW.rent.nodes.find((n) => n.label.toLowerCase().includes("odometer"))!;
-  const cost = L.FLOW.rent.nodes.find((n) => n.label.toLowerCase().includes("total cost"))!;
+  const car = FLOW.rent.nodes.find((n) => n.label.toLowerCase().includes("odometer"))!;
+  const cost = FLOW.rent.nodes.find((n) => n.label.toLowerCase().includes("total cost"))!;
   assert.ok(car && cost);
-  assert.ok(!L.FLOW.rent.edges.some((e) => e.from === car.id && e.to === cost.id), "no direct edge");
+  assert.ok(!FLOW.rent.edges.some((e) => e.from === car.id && e.to === cost.id), "no direct edge");
   // nor any path from car to cost
   const reach = new Set([car.id]); let grew = true;
-  while (grew) { grew = false; for (const e of L.FLOW.rent.edges) if (reach.has(e.from) && !reach.has(e.to)) { reach.add(e.to); grew = true; } }
+  while (grew) { grew = false; for (const e of FLOW.rent.edges) if (reach.has(e.from) && !reach.has(e.to)) { reach.add(e.to); grew = true; } }
   assert.ok(!reach.has(cost.id), "no path");
-  for (const b of ["own", "rent"] as const) for (const e of L.FLOW[b].edges) {
-    assert.ok(L.FLOW[b].nodes.some((n) => n.id === e.from) && L.FLOW[b].nodes.some((n) => n.id === e.to), `${b} edge ${e.from}->${e.to} valid`);
+  for (const b of ["own", "rent"] as const) for (const e of FLOW[b].edges) {
+    assert.ok(FLOW[b].nodes.some((n) => n.id === e.from) && FLOW[b].nodes.some((n) => n.id === e.to), `${b} edge ${e.from}->${e.to} valid`);
   }
-  assert.ok(!L.FLOW.own.nodes.some((n) => /total cost|payment/i.test(n.label)), "own has no total cost or car payment");
+  assert.ok(!FLOW.own.nodes.some((n) => /total cost|payment/i.test(n.label)), "own has no total cost or car payment");
 });
 
 test("no mention of insurance anywhere in the page source", async () => {
@@ -228,13 +253,13 @@ test("odometer: miles = end − start; lower closing reading is rejected; feeds 
   assert.equal(s.timers[0].status, "closed");
   assert.equal(s.timers[0].miles, 12);
   // rolling average: minutes and odometer miles per job type
-  const r1 = L.addRun(L.SAMPLE_RUNS, "Roadie", 52, s.timers[0].miles);
+  const r1 = L.addRun(SAMPLE_RUNS, "Roadie", 52, s.timers[0].miles);
   const r2 = L.addRun(r1, "Roadie", 40, 8);
   const roadie = r2.find((r) => r.type === "Roadie")!;
   assert.equal(roadie.runs, 14);
   assert.equal(roadie.mileRuns, 2);
   assert.ok(Math.abs(roadie.avgMiles - 10) < 1e-9);
-  const noOdo = L.addRun(L.SAMPLE_RUNS, "Roadie", 52, null).find((r) => r.type === "Roadie")!;
+  const noOdo = L.addRun(SAMPLE_RUNS, "Roadie", 52, null).find((r) => r.type === "Roadie")!;
   assert.equal(noOdo.runs, 13); assert.equal(noOdo.mileRuns, 0);
 });
 
@@ -306,7 +331,7 @@ test("promotions: promo or bonus raises both readouts; 0 changes nothing", () =>
 
 test("promotions: both flowcharts have promo input boxes wired to $g and to payout", () => {
   for (const b of ["own", "rent"] as const) {
-    const f = L.FLOW[b];
+    const f = FLOW[b];
     const disc = f.nodes.find((n) => n.id === "disc")!;
     const promo = f.nodes.find((n) => n.id === "promo")!;
     assert.equal(disc.role, "promo"); assert.equal(promo.role, "promo");
@@ -377,13 +402,13 @@ test("job time priority: app time > rolling average > estimate; source label", (
 });
 
 test("rent flowchart: car before gas", () => {
-  const ids = L.FLOW.rent.nodes.map((n) => n.id);
+  const ids = FLOW.rent.nodes.map((n) => n.id);
   assert.ok(ids.indexOf("car") < ids.indexOf("gas"));
-  assert.ok(L.FLOW.rent.edges.some((e) => e.from === "pick" && e.to === "car"));
+  assert.ok(FLOW.rent.edges.some((e) => e.from === "pick" && e.to === "car"));
 });
 
 test("Done with gig flow: none -> No open gigs; one -> closing photo; more than one -> pick list -> photo; then miles, rolling average, ads off", () => {
-  const f = L.DONE_FLOW;
+  const f = DONE_FLOW;
   assert.equal(f.nodes.find((n) => n.id === "count")!.kind, "decision");
   const out = (id: string) => f.edges.filter((e) => e.from === id).map((e) => `${e.label ?? ""}>${e.to}`).sort();
   assert.deepEqual(out("done"), [">count"]);
