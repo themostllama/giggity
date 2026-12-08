@@ -92,20 +92,21 @@ test("5 separation: r, m, h, w don't move per-mile pay; g moves both", () => {
 });
 
 test("6 photo loop: activate, done list, close-out, stale skip, auto-start", () => {
-  let s = L.loopReduce(L.LOOP_START, { kind: "activate", gig: "A", type: "Roadie", now: 1000, photo: true });
+  let s = L.loopReduce(L.LOOP_START, { kind: "activate", gig: "A", type: "Roadie", now: 1000, odo: 37218 });
   assert.equal(s.timers.length, 1);
   assert.equal(s.timers[0].status, "open");
   assert.equal(s.timers[0].startedAt, 1000);
-  s = L.loopReduce(s, { kind: "activate", gig: "B", type: "DoorDash", now: 2000, photo: true });
+  s = L.loopReduce(s, { kind: "activate", gig: "B", type: "DoorDash", now: 2000, odo: 37230 });
   assert.deepEqual(L.doneList(s), [], "nothing listed before a pickup meetup");
   s = L.loopReduce(s, { kind: "met", id: 2 });
   assert.deepEqual(L.doneList(s).map((t) => t.gig), ["B"], "only met-at-pickup open timers");
   assert.equal(L.loopReduce(s, { kind: "pick", id: 1 }).pickId, null, "cannot pick a gig not met at pickup");
   s = L.loopReduce(s, { kind: "pick", id: 2 });
   assert.equal(s.pickId, 2, "picking prompts close-out photo");
-  s = L.loopReduce(s, { kind: "closePhoto", now: 5000 });
+  s = L.loopReduce(s, { kind: "closePhoto", now: 5000, odo: 37236 });
   const b = s.timers.find((t) => t.id === 2)!;
-  assert.equal(b.status, "closed"); assert.equal(b.endPhoto, true); assert.equal(b.closedAt, 5000);
+  assert.equal(b.status, "closed"); assert.equal(b.endOdo, 37236); assert.equal(b.closedAt, 5000);
+  assert.equal(b.miles, 6, "gig miles = closing − starting odometer");
   assert.equal(L.photoPairs(s).length, 1);
   // A is stale (Done skipped). Next gig: one new timer only, A goes stale.
   const before = s.timers.length;
@@ -119,9 +120,9 @@ test("6 photo loop: activate, done list, close-out, stale skip, auto-start", () 
 
 test("7 ad-free reward granted on photo submit, expires at exactly 2 hours", () => {
   const t0 = 1_000_000;
-  let s = L.loopReduce(L.LOOP_START, { kind: "activate", gig: "A", type: "Roadie", now: t0, photo: false });
+  let s = L.loopReduce(L.LOOP_START, { kind: "activate", gig: "A", type: "Roadie", now: t0, odo: null });
   assert.equal(s.adFreeUntil, null, "no photo, no reward");
-  s = L.loopReduce(L.LOOP_START, { kind: "activate", gig: "A", type: "Roadie", now: t0, photo: true });
+  s = L.loopReduce(L.LOOP_START, { kind: "activate", gig: "A", type: "Roadie", now: t0, odo: 37218 });
   assert.equal(s.adFreeUntil, t0 + 7_200_000);
   assert.equal(L.isAdFree(s.adFreeUntil, t0), true);
   assert.equal(L.isAdFree(s.adFreeUntil, t0 + 7_199_999), true);
@@ -160,4 +161,43 @@ test("9 rent flow has no edge from make/model/odometer to total cost", () => {
 test("no mention of insurance anywhere in the page source", async () => {
   const { readFileSync } = await import("node:fs");
   assert.ok(!/insurance/i.test(readFileSync(new URL("../app.canvas.tsx", import.meta.url), "utf8")));
+});
+
+test("odometer: miles = end − start; lower closing reading is rejected; feeds rolling average miles", () => {
+  assert.equal(L.gigMilesFromOdo(37218, 37230), 12);
+  assert.equal(L.gigMilesFromOdo(37218, 37218), 0);
+  assert.equal(L.gigMilesFromOdo(37218, 37200), null);
+  assert.equal(L.gigMilesFromOdo(null, 37230), null);
+  let s = L.loopReduce(L.LOOP_START, { kind: "activate", gig: "A", type: "Roadie", now: 1000, odo: 37218 });
+  assert.equal(s.timers[0].startOdo, 37218, "Activate records the starting odometer");
+  s = L.loopReduce(s, { kind: "met", id: 1 });
+  s = L.loopReduce(s, { kind: "pick", id: 1 });
+  const bad = L.loopReduce(s, { kind: "closePhoto", now: 2000, odo: 37200 });
+  assert.equal(bad.timers[0].status, "open", "lower reading rejected");
+  assert.match(bad.closeError ?? "", /lower than the starting/);
+  assert.equal(L.loopReduce(s, { kind: "closePhoto", now: 2000, odo: null }).timers[0].status, "open", "missing reading rejected");
+  s = L.loopReduce(bad, { kind: "closePhoto", now: 3000, odo: 37230 });
+  assert.equal(s.closeError, null);
+  assert.equal(s.timers[0].status, "closed");
+  assert.equal(s.timers[0].miles, 12);
+  // rolling average: minutes and odometer miles per job type
+  const r1 = L.addRun(L.SAMPLE_RUNS, "Roadie", 52, s.timers[0].miles);
+  const r2 = L.addRun(r1, "Roadie", 40, 8);
+  const roadie = r2.find((r) => r.type === "Roadie")!;
+  assert.equal(roadie.runs, 14);
+  assert.equal(roadie.mileRuns, 2);
+  assert.ok(Math.abs(roadie.avgMiles - 10) < 1e-9);
+  const noOdo = L.addRun(L.SAMPLE_RUNS, "Roadie", 52, null).find((r) => r.type === "Roadie")!;
+  assert.equal(noOdo.runs, 13); assert.equal(noOdo.mileRuns, 0);
+});
+
+test("nothing in the source mentions a tank or gas-level photo", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../app.canvas.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(src, /tank/i);
+  assert.doesNotMatch(src, /gas[- ]level/i);
+  assert.doesNotMatch(src, /gas photo/i);
+  assert.doesNotMatch(src, /fuel gauge/i);
+  assert.match(src, /Snap odometer photo/);
+  assert.match(src, /Snap closing odometer photo/);
 });

@@ -81,13 +81,15 @@ test("own branch: m, g, c and o on screen", async () => {
   assert.equal(await metric("Per-mile pay"), "$1.99/mi", "m does not move per-mile pay");
 });
 
-test("photo loop UI and ad-free countdown", async () => {
+test("odometer photo loop UI and ad-free countdown", async () => {
   await p.reload();
   assert.match(await text(), /Ad slot/);
   await click("Rent or Lease");
   await click("Activate"); assert.match(await text(), /Camera/);
-  await click("Snap tank photo");
+  await type("Starting odometer reading (mock)", "37218");
+  await click("Snap odometer photo");
   let t = await text();
+  assert.match(t, /37,218/, "starting odometer recorded");
   assert.doesNotMatch(t, /Ad slot/); assert.match(t, /Ads off · (2:00:00|1:59:5\d) left/);
   await click("Done with gig");
   assert.match(await text(), /Only gigs where you met up at the pickup spot show here/);
@@ -95,11 +97,18 @@ test("photo loop UI and ad-free countdown", async () => {
   await click("Done with gig");
   await click("Sample Roadie gig");
   assert.match(await text(), /Close out: Sample Roadie gig/);
-  await click("Snap closing tank photo");
+  await type("Closing odometer reading (mock)", "37200");
+  await click("Snap closing odometer photo");
+  assert.match(await text(), /lower than the starting 37218/, "lower reading rejected");
+  await type("Closing odometer reading (mock)", "37230");
+  await click("Snap closing odometer photo");
   t = await text();
-  assert.match(t, /Closed/); assert.match(t, /Photo pairs collected: 1/);
-  assert.match(t, /Roadie\s+13\s+48\.3/, "rolling avg updated (12×48+52)/13");
-  await click("Activate"); await click("Snap tank photo");
+  assert.match(t, /Closed/); assert.match(t, /Gigs with odometer miles: 1/);
+  assert.doesNotMatch(t, /lower than the starting/);
+  assert.match(t, /Roadie\s+13\s+48\.3\s+1\s+12\.0/, "rolling avg: minutes (12×48+52)/13 and 12 odometer miles");
+  await click("Activate");
+  await type("Starting odometer reading (mock)", "37230");
+  await click("Snap odometer photo");
   await click("Next gig starts");
   t = await text();
   assert.match(t, /Stale, skipped/);

@@ -3,7 +3,7 @@ import * as React from "react";
 import { useState, useEffect, useMemo, useRef } from "react";
 export { useState, useEffect, useMemo, useRef };
 export const useGrokTheme = () => ({
-  text: { primary: "#111", secondary: "#666", tertiary: "#999", onColor: "#fff" },
+  text: { primary: "#111", secondary: "#666", tertiary: "#999", onColor: "#fff", danger: "#b91c1c" },
   bg: { base: "#fff", subtle: "#eee", elevated: "#fff" },
   border: { default: "#ccc", subtle: "#ddd", strong: "#888", focus: "#2563eb" },
   fill: { accentSubtle: "#e8f0fe" },

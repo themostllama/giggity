@@ -85,35 +85,42 @@ export function perHourPay(payout: number, minutes: number, o: number): number |
   return payout > 0 && minutes > 0 ? payout / (minutes / 60) - o : null;
 }
 
-export type RunAvg = { type: string; runs: number; avgMin: number };
-// EXAMPLE DATA: rolling average minutes per job type.
+// Per job type: average minutes over `runs` completed runs, and average miles over `mileRuns` runs that have odometer miles.
+export type RunAvg = { type: string; runs: number; avgMin: number; mileRuns: number; avgMiles: number };
+// EXAMPLE DATA: rolling averages per job type (no odometer miles yet).
 export const SAMPLE_RUNS: RunAvg[] = [
-  { type: "Roadie", runs: 12, avgMin: 48 },
-  { type: "DoorDash", runs: 30, avgMin: 26 },
-  { type: "Favor", runs: 18, avgMin: 41 },
-  { type: "Amazon Flex", runs: 5, avgMin: 210 },
+  { type: "Roadie", runs: 12, avgMin: 48, mileRuns: 0, avgMiles: 0 },
+  { type: "DoorDash", runs: 30, avgMin: 26, mileRuns: 0, avgMiles: 0 },
+  { type: "Favor", runs: 18, avgMin: 41, mileRuns: 0, avgMiles: 0 },
+  { type: "Amazon Flex", runs: 5, avgMin: 210, mileRuns: 0, avgMiles: 0 },
 ];
-export function addRun(list: RunAvg[], type: string, minutes: number): RunAvg[] {
+export function addRun(list: RunAvg[], type: string, minutes: number, gigMiles: number | null = null): RunAvg[] {
+  const hasMiles = gigMiles !== null && gigMiles >= 0;
   if (!(minutes > 0)) return list;
   const hit = list.find((r: RunAvg) => r.type === type);
-  if (!hit) return [...list, { type, runs: 1, avgMin: minutes }];
-  return list.map((r: RunAvg) => (r.type === type ? { type, runs: r.runs + 1, avgMin: (r.avgMin * r.runs + minutes) / (r.runs + 1) } : r));
+  if (!hit) return [...list, { type, runs: 1, avgMin: minutes, mileRuns: hasMiles ? 1 : 0, avgMiles: hasMiles ? (gigMiles as number) : 0 }];
+  return list.map((r: RunAvg) => {
+    if (r.type !== type) return r;
+    const mileRuns = r.mileRuns + (hasMiles ? 1 : 0);
+    const avgMiles = hasMiles ? (r.avgMiles * r.mileRuns + (gigMiles as number)) / mileRuns : r.avgMiles;
+    return { type, runs: r.runs + 1, avgMin: (r.avgMin * r.runs + minutes) / (r.runs + 1), mileRuns, avgMiles };
+  });
 }
 export function avgMinutesFor(list: RunAvg[], type: string): number {
   const hit = list.find((r: RunAvg) => r.type === type);
   return hit ? hit.avgMin : 0;
 }
 
-export type Timer = { id: number; gig: string; type: string; startedAt: number; startPhoto: boolean; metAtPickup: boolean; status: "open" | "closed" | "stale"; closedAt: number | null; endPhoto: boolean };
-export type Loop = { timers: Timer[]; nextId: number; pickId: number | null; adFreeUntil: number | null };
+export type Timer = { id: number; gig: string; type: string; startedAt: number; startOdo: number | null; metAtPickup: boolean; status: "open" | "closed" | "stale"; closedAt: number | null; endOdo: number | null; miles: number | null };
+export type Loop = { timers: Timer[]; nextId: number; pickId: number | null; adFreeUntil: number | null; closeError: string | null };
 export type LoopAction =
-  | { kind: "activate"; gig: string; type: string; now: number; photo: boolean }
+  | { kind: "activate"; gig: string; type: string; now: number; odo: number | null }
   | { kind: "met"; id: number }
   | { kind: "pick"; id: number }
   | { kind: "cancelPick" }
-  | { kind: "closePhoto"; now: number }
+  | { kind: "closePhoto"; now: number; odo: number | null }
   | { kind: "nextGig"; gig: string; type: string; now: number };
-export const LOOP_START: Loop = { timers: [], nextId: 1, pickId: null, adFreeUntil: null };
+export const LOOP_START: Loop = { timers: [], nextId: 1, pickId: null, adFreeUntil: null, closeError: null };
 
 export function grantAdFree(now: number): number {
   return now + AD_FREE_MS;
@@ -131,15 +138,21 @@ export function countdown(until: number | null, now: number): string {
 export function doneList(s: Loop): Timer[] {
   return s.timers.filter((t: Timer) => t.status === "open" && t.metAtPickup);
 }
-export function photoPairs(s: Loop): Timer[] {
-  return s.timers.filter((t: Timer) => t.status === "closed" && t.startPhoto && t.endPhoto);
+// Gig miles = closing odometer − starting odometer; null when either reading is missing or the closing reading is lower.
+export function gigMilesFromOdo(start: number | null, end: number | null): number | null {
+  if (start === null || end === null || end < start) return null;
+  return end - start;
 }
-export function newTimer(s: Loop, gig: string, type: string, now: number, photo: boolean): Timer {
-  return { id: s.nextId, gig, type, startedAt: now, startPhoto: photo, metAtPickup: false, status: "open", closedAt: null, endPhoto: false };
+export function photoPairs(s: Loop): Timer[] {
+  return s.timers.filter((t: Timer) => t.status === "closed" && t.miles !== null);
+}
+export function newTimer(s: Loop, gig: string, type: string, now: number, odo: number | null): Timer {
+  return { id: s.nextId, gig, type, startedAt: now, startOdo: odo, metAtPickup: false, status: "open", closedAt: null, endOdo: null, miles: null };
 }
 export function loopReduce(s: Loop, a: LoopAction): Loop {
   if (a.kind === "activate") {
-    return { ...s, timers: [...s.timers, newTimer(s, a.gig, a.type, a.now, a.photo)], nextId: s.nextId + 1, adFreeUntil: a.photo ? grantAdFree(a.now) : s.adFreeUntil };
+    const photo = a.odo !== null;
+    return { ...s, timers: [...s.timers, newTimer(s, a.gig, a.type, a.now, a.odo)], nextId: s.nextId + 1, adFreeUntil: photo ? grantAdFree(a.now) : s.adFreeUntil, closeError: null };
   }
   if (a.kind === "met") {
     return { ...s, timers: s.timers.map((t: Timer) => (t.id === a.id ? { ...t, metAtPickup: true } : t)) };
@@ -147,15 +160,19 @@ export function loopReduce(s: Loop, a: LoopAction): Loop {
   if (a.kind === "pick") {
     return doneList(s).some((t: Timer) => t.id === a.id) ? { ...s, pickId: a.id } : s;
   }
-  if (a.kind === "cancelPick") return { ...s, pickId: null };
+  if (a.kind === "cancelPick") return { ...s, pickId: null, closeError: null };
   if (a.kind === "closePhoto") {
     if (s.pickId === null) return s;
     const id = s.pickId;
-    return { ...s, pickId: null, adFreeUntil: grantAdFree(a.now), timers: s.timers.map((t: Timer) => (t.id === id ? { ...t, status: "closed", closedAt: a.now, endPhoto: true } : t)) };
+    const t0 = s.timers.find((t: Timer) => t.id === id)!;
+    if (a.odo === null) return { ...s, closeError: "Enter the closing odometer reading." };
+    if (t0.startOdo !== null && a.odo < t0.startOdo) return { ...s, closeError: `Closing odometer ${a.odo} is lower than the starting ${t0.startOdo}. Check the photo.` };
+    const miles = gigMilesFromOdo(t0.startOdo, a.odo);
+    return { ...s, pickId: null, closeError: null, adFreeUntil: grantAdFree(a.now), timers: s.timers.map((t: Timer) => (t.id === id ? { ...t, status: "closed", closedAt: a.now, endOdo: a.odo, miles } : t)) };
   }
-  // nextGig: open timers whose Done tap was skipped go stale (no close-out photo, left out of fuel data); the next gig's timer starts on its own.
+  // nextGig: open timers whose Done tap was skipped go stale (no closing odometer photo, left out of the miles data); the next gig's timer starts on its own.
   const aged: Timer[] = s.timers.map((t: Timer) => (t.status === "open" ? { ...t, status: "stale" } : t));
-  return { ...s, pickId: null, timers: [...aged, newTimer(s, a.gig, a.type, a.now, false)], nextId: s.nextId + 1 };
+  return { ...s, pickId: null, closeError: null, timers: [...aged, newTimer(s, a.gig, a.type, a.now, null)], nextId: s.nextId + 1 };
 }
 
 export const DISCLAIMER_INTRO = "These apply only to the per-hour cost estimate, which becomes overhead in the main equation.";

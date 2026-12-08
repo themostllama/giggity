@@ -86,35 +86,42 @@ function perHourPay(payout: number, minutes: number, o: number): number | null {
   return payout > 0 && minutes > 0 ? payout / (minutes / 60) - o : null;
 }
 
-type RunAvg = { type: string; runs: number; avgMin: number };
-// EXAMPLE DATA: rolling average minutes per job type.
+// Per job type: average minutes over `runs` completed runs, and average miles over `mileRuns` runs that have odometer miles.
+type RunAvg = { type: string; runs: number; avgMin: number; mileRuns: number; avgMiles: number };
+// EXAMPLE DATA: rolling averages per job type (no odometer miles yet).
 const SAMPLE_RUNS: RunAvg[] = [
-  { type: "Roadie", runs: 12, avgMin: 48 },
-  { type: "DoorDash", runs: 30, avgMin: 26 },
-  { type: "Favor", runs: 18, avgMin: 41 },
-  { type: "Amazon Flex", runs: 5, avgMin: 210 },
+  { type: "Roadie", runs: 12, avgMin: 48, mileRuns: 0, avgMiles: 0 },
+  { type: "DoorDash", runs: 30, avgMin: 26, mileRuns: 0, avgMiles: 0 },
+  { type: "Favor", runs: 18, avgMin: 41, mileRuns: 0, avgMiles: 0 },
+  { type: "Amazon Flex", runs: 5, avgMin: 210, mileRuns: 0, avgMiles: 0 },
 ];
-function addRun(list: RunAvg[], type: string, minutes: number): RunAvg[] {
+function addRun(list: RunAvg[], type: string, minutes: number, gigMiles: number | null = null): RunAvg[] {
+  const hasMiles = gigMiles !== null && gigMiles >= 0;
   if (!(minutes > 0)) return list;
   const hit = list.find((r: RunAvg) => r.type === type);
-  if (!hit) return [...list, { type, runs: 1, avgMin: minutes }];
-  return list.map((r: RunAvg) => (r.type === type ? { type, runs: r.runs + 1, avgMin: (r.avgMin * r.runs + minutes) / (r.runs + 1) } : r));
+  if (!hit) return [...list, { type, runs: 1, avgMin: minutes, mileRuns: hasMiles ? 1 : 0, avgMiles: hasMiles ? (gigMiles as number) : 0 }];
+  return list.map((r: RunAvg) => {
+    if (r.type !== type) return r;
+    const mileRuns = r.mileRuns + (hasMiles ? 1 : 0);
+    const avgMiles = hasMiles ? (r.avgMiles * r.mileRuns + (gigMiles as number)) / mileRuns : r.avgMiles;
+    return { type, runs: r.runs + 1, avgMin: (r.avgMin * r.runs + minutes) / (r.runs + 1), mileRuns, avgMiles };
+  });
 }
 function avgMinutesFor(list: RunAvg[], type: string): number {
   const hit = list.find((r: RunAvg) => r.type === type);
   return hit ? hit.avgMin : 0;
 }
 
-type Timer = { id: number; gig: string; type: string; startedAt: number; startPhoto: boolean; metAtPickup: boolean; status: "open" | "closed" | "stale"; closedAt: number | null; endPhoto: boolean };
-type Loop = { timers: Timer[]; nextId: number; pickId: number | null; adFreeUntil: number | null };
+type Timer = { id: number; gig: string; type: string; startedAt: number; startOdo: number | null; metAtPickup: boolean; status: "open" | "closed" | "stale"; closedAt: number | null; endOdo: number | null; miles: number | null };
+type Loop = { timers: Timer[]; nextId: number; pickId: number | null; adFreeUntil: number | null; closeError: string | null };
 type LoopAction =
-  | { kind: "activate"; gig: string; type: string; now: number; photo: boolean }
+  | { kind: "activate"; gig: string; type: string; now: number; odo: number | null }
   | { kind: "met"; id: number }
   | { kind: "pick"; id: number }
   | { kind: "cancelPick" }
-  | { kind: "closePhoto"; now: number }
+  | { kind: "closePhoto"; now: number; odo: number | null }
   | { kind: "nextGig"; gig: string; type: string; now: number };
-const LOOP_START: Loop = { timers: [], nextId: 1, pickId: null, adFreeUntil: null };
+const LOOP_START: Loop = { timers: [], nextId: 1, pickId: null, adFreeUntil: null, closeError: null };
 
 function grantAdFree(now: number): number {
   return now + AD_FREE_MS;
@@ -132,15 +139,21 @@ function countdown(until: number | null, now: number): string {
 function doneList(s: Loop): Timer[] {
   return s.timers.filter((t: Timer) => t.status === "open" && t.metAtPickup);
 }
-function photoPairs(s: Loop): Timer[] {
-  return s.timers.filter((t: Timer) => t.status === "closed" && t.startPhoto && t.endPhoto);
+// Gig miles = closing odometer − starting odometer; null when either reading is missing or the closing reading is lower.
+function gigMilesFromOdo(start: number | null, end: number | null): number | null {
+  if (start === null || end === null || end < start) return null;
+  return end - start;
 }
-function newTimer(s: Loop, gig: string, type: string, now: number, photo: boolean): Timer {
-  return { id: s.nextId, gig, type, startedAt: now, startPhoto: photo, metAtPickup: false, status: "open", closedAt: null, endPhoto: false };
+function photoPairs(s: Loop): Timer[] {
+  return s.timers.filter((t: Timer) => t.status === "closed" && t.miles !== null);
+}
+function newTimer(s: Loop, gig: string, type: string, now: number, odo: number | null): Timer {
+  return { id: s.nextId, gig, type, startedAt: now, startOdo: odo, metAtPickup: false, status: "open", closedAt: null, endOdo: null, miles: null };
 }
 function loopReduce(s: Loop, a: LoopAction): Loop {
   if (a.kind === "activate") {
-    return { ...s, timers: [...s.timers, newTimer(s, a.gig, a.type, a.now, a.photo)], nextId: s.nextId + 1, adFreeUntil: a.photo ? grantAdFree(a.now) : s.adFreeUntil };
+    const photo = a.odo !== null;
+    return { ...s, timers: [...s.timers, newTimer(s, a.gig, a.type, a.now, a.odo)], nextId: s.nextId + 1, adFreeUntil: photo ? grantAdFree(a.now) : s.adFreeUntil, closeError: null };
   }
   if (a.kind === "met") {
     return { ...s, timers: s.timers.map((t: Timer) => (t.id === a.id ? { ...t, metAtPickup: true } : t)) };
@@ -148,15 +161,19 @@ function loopReduce(s: Loop, a: LoopAction): Loop {
   if (a.kind === "pick") {
     return doneList(s).some((t: Timer) => t.id === a.id) ? { ...s, pickId: a.id } : s;
   }
-  if (a.kind === "cancelPick") return { ...s, pickId: null };
+  if (a.kind === "cancelPick") return { ...s, pickId: null, closeError: null };
   if (a.kind === "closePhoto") {
     if (s.pickId === null) return s;
     const id = s.pickId;
-    return { ...s, pickId: null, adFreeUntil: grantAdFree(a.now), timers: s.timers.map((t: Timer) => (t.id === id ? { ...t, status: "closed", closedAt: a.now, endPhoto: true } : t)) };
+    const t0 = s.timers.find((t: Timer) => t.id === id)!;
+    if (a.odo === null) return { ...s, closeError: "Enter the closing odometer reading." };
+    if (t0.startOdo !== null && a.odo < t0.startOdo) return { ...s, closeError: `Closing odometer ${a.odo} is lower than the starting ${t0.startOdo}. Check the photo.` };
+    const miles = gigMilesFromOdo(t0.startOdo, a.odo);
+    return { ...s, pickId: null, closeError: null, adFreeUntil: grantAdFree(a.now), timers: s.timers.map((t: Timer) => (t.id === id ? { ...t, status: "closed", closedAt: a.now, endOdo: a.odo, miles } : t)) };
   }
-  // nextGig: open timers whose Done tap was skipped go stale (no close-out photo, left out of fuel data); the next gig's timer starts on its own.
+  // nextGig: open timers whose Done tap was skipped go stale (no closing odometer photo, left out of the miles data); the next gig's timer starts on its own.
   const aged: Timer[] = s.timers.map((t: Timer) => (t.status === "open" ? { ...t, status: "stale" } : t));
-  return { ...s, pickId: null, timers: [...aged, newTimer(s, a.gig, a.type, a.now, false)], nextId: s.nextId + 1 };
+  return { ...s, pickId: null, closeError: null, timers: [...aged, newTimer(s, a.gig, a.type, a.now, null)], nextId: s.nextId + 1 };
 }
 
 const DISCLAIMER_INTRO = "These apply only to the per-hour cost estimate, which becomes overhead in the main equation.";
@@ -259,6 +276,8 @@ export default function App() {
   const [camera, setCamera] = useState<"" | "start" | "close">("");
   const [gigIdx, setGigIdx] = useState<number>(0);
   const [doneOpen, setDoneOpen] = useState<boolean>(false);
+  const [startOdo, setStartOdo] = useState<string>("");
+  const [endOdo, setEndOdo] = useState<string>("");
   const [flowView, setFlowView] = useState<"own" | "rent">("own");
   const [now, setNow] = useState<number>(Date.now());
   useEffect(() => {
@@ -360,7 +379,7 @@ export default function App() {
       <Section id="start" heading="Start">
         {adFree
           ? <p style={{ ...small, margin: 0 }}>{`Ads off · ${countdown(loop.adFreeUntil, now)} left`}</p>
-          : <div style={{ border: `2px dashed ${theme.border.default}`, borderRadius: 12, padding: 14, textAlign: "center", color: theme.text.tertiary, fontSize: theme.font.label.fontSize }}>Ad slot · send tank photos to hide ads for 2 hours</div>}
+          : <div style={{ border: `2px dashed ${theme.border.default}`, borderRadius: 12, padding: 14, textAlign: "center", color: theme.text.tertiary, fontSize: theme.font.label.fontSize }}>Ad slot · send odometer photos to hide ads for 2 hours</div>}
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 16 }}>
           {tile("own", "Own or Finance", "Your own car")}
           {tile("rent", "Rent or Lease", "Rental covers upkeep")}
@@ -474,30 +493,36 @@ export default function App() {
             { value: ph === null ? "—" : `${money(ph)}/hr`, label: "Per-hour pay", detail: "payout ÷ job hours − o" },
           ]} />
           <p style={small}>{`g = ${cents(g)}/mi · o = ${money(o)}/hr. The two readouts are separate; they share only g. Minutes prefill from the ${jobType} rolling average.`}</p>
-          <Table columns={["Job type", "Runs", "Avg min"]} rows={runs.map((x: RunAvg) => [x.type, String(x.runs), x.avgMin.toFixed(1)])} />
-          <p style={small}>Rolling average of completed runs: EXAMPLE DATA. Closing a gig in the photo loop adds a run.</p>
+          <Table columns={["Job type", "Runs", "Avg min", "Odo runs", "Avg mi"]} rows={runs.map((x: RunAvg) => [x.type, String(x.runs), x.avgMin.toFixed(1), String(x.mileRuns), x.mileRuns > 0 ? x.avgMiles.toFixed(1) : "—"])} />
+          <p style={small}>Rolling average of completed runs: EXAMPLE DATA. Closing a gig in the odometer photo loop adds its minutes and its odometer miles.</p>
         </Section>
       )}
 
-      <Section id="photos" heading="Gas photo loop">
-        <Text>Accurate readings help everyone. Keep sending tank photos for ad-free time, or pay to remove ads.</Text>
+      <Section id="photos" heading="Odometer photo loop">
+        <Text>Accurate odometer readings help everyone see real miles per gig. Keep sending odometer photos for ad-free time, or pay to remove ads.</Text>
         <div style={{ ...row, marginTop: 12 }}>
           <Select label="Next gig (from screenshot)" options={MOCK_GIGS.map((x: { gig: string }, i: number) => ({ value: String(i), label: x.gig }))} value={String(gigIdx)} onChange={(v: string) => setGigIdx(parseInt(v, 10))} />
           <Button label="Activate" variant="primary" onClick={() => { setCamera("start"); setDoneOpen(false); }} />
         </div>
         {camera === "start" && box(
           <div>
-            <div style={{ height: 120, borderRadius: 8, background: theme.bg.subtle, display: "flex", alignItems: "center", justifyContent: "center", color: theme.text.tertiary }}>Camera · fuel gauge (mock)</div>
+            <div style={{ height: 120, borderRadius: 8, background: theme.bg.subtle, display: "flex", alignItems: "center", justifyContent: "center", color: theme.text.tertiary }}>Camera · odometer (mock)</div>
+            <div style={{ marginTop: 12 }}>
+              <Input label="Starting odometer reading (mock)" placeholder="37218" value={startOdo} onChange={(v: string) => setStartOdo(v)} />
+            </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
-              <Button label="Snap tank photo" variant="primary" onClick={() => { const x = MOCK_GIGS[gigIdx]; setLoop(loopReduce(loop, { kind: "activate", gig: x.gig, type: x.type, now: Date.now(), photo: true })); setCamera(""); }} />
+              <Button label="Snap odometer photo" variant="primary" disabled={parseNum(startOdo) <= 0} onClick={() => { const x = MOCK_GIGS[gigIdx]; setLoop(loopReduce(loop, { kind: "activate", gig: x.gig, type: x.type, now: Date.now(), odo: parseNum(startOdo) })); setStartOdo(""); setCamera(""); }} />
               <Button label="Cancel" onClick={() => setCamera("")} />
             </div>
           </div>, true)}
         {loop.timers.length > 0 && (
           <div style={{ marginTop: 12 }}>
-            <Table columns={["Gig", "Timer", "Pickup", "Status"]} rows={loop.timers.map((t: Timer) => [
+            <Table columns={["Gig", "Timer", "Odo start", "Odo end", "Miles", "Pickup", "Status"]} rows={loop.timers.map((t: Timer) => [
               t.gig,
               t.status === "open" ? clock(now - t.startedAt) : clock((t.closedAt ?? t.startedAt) - t.startedAt),
+              t.startOdo !== null ? t.startOdo.toLocaleString() : "—",
+              t.endOdo !== null ? t.endOdo.toLocaleString() : "—",
+              t.miles !== null ? t.miles.toLocaleString() : "—",
               t.metAtPickup ? "Met" : t.status === "open" ? <Button label="Met (screenshot)" onClick={() => setLoop(loopReduce(loop, { kind: "met", id: t.id }))} /> : "—",
               t.status === "closed" ? { text: "Closed", tone: "success" } : t.status === "stale" ? "Stale, skipped" : "Open",
             ])} />
@@ -517,13 +542,26 @@ export default function App() {
         {picked && box(
           <div>
             <div style={{ fontWeight: 600, color: theme.text.primary, marginBottom: 8 }}>{`Close out: ${picked.gig}`}</div>
-            <div style={{ height: 120, borderRadius: 8, background: theme.bg.subtle, display: "flex", alignItems: "center", justifyContent: "center", color: theme.text.tertiary }}>Camera · fuel gauge (mock)</div>
+            <div style={{ height: 120, borderRadius: 8, background: theme.bg.subtle, display: "flex", alignItems: "center", justifyContent: "center", color: theme.text.tertiary }}>Camera · odometer (mock)</div>
+            <p style={small}>{picked.startOdo !== null ? `Starting odometer: ${picked.startOdo.toLocaleString()}` : "No starting odometer for this gig, so its miles can't be worked out."}</p>
+            <div style={{ marginTop: 12 }}>
+              <Input label="Closing odometer reading (mock)" placeholder="37230" value={endOdo} onChange={(v: string) => setEndOdo(v)} />
+            </div>
+            {loop.closeError && <p style={{ ...small, color: theme.text.danger }}>{loop.closeError}</p>}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
-              <Button label="Snap closing tank photo" variant="primary" onClick={() => { const x = MOCK_GIGS.find((y: { gig: string }) => y.gig === picked.gig); setLoop(loopReduce(loop, { kind: "closePhoto", now: Date.now() })); setRuns(addRun(runs, picked.type, x ? x.minutes : 0)); setDoneOpen(false); }} />
+              <Button label="Snap closing odometer photo" variant="primary" disabled={parseNum(endOdo) <= 0} onClick={() => {
+                const next = loopReduce(loop, { kind: "closePhoto", now: Date.now(), odo: parseNum(endOdo) });
+                setLoop(next);
+                if (next.closeError) return;
+                const closed = next.timers.find((t: Timer) => t.id === picked.id);
+                const x = MOCK_GIGS.find((y: { gig: string }) => y.gig === picked.gig);
+                setRuns(addRun(runs, picked.type, x ? x.minutes : 0, closed ? closed.miles : null));
+                setEndOdo(""); setDoneOpen(false);
+              }} />
               <Button label="Cancel" onClick={() => setLoop(loopReduce(loop, { kind: "cancelPick" }))} />
             </div>
           </div>, true)}
-        <p style={small}>{`Skip the Done tap on stale gigs: the next gig's timer starts on its own and the stale one is left out. Photo pairs collected: ${photoPairs(loop).length}.`}</p>
+        <p style={small}>{`Skip the Done tap on stale gigs: the next gig's timer starts on its own and the stale one is left out. Gigs with odometer miles: ${photoPairs(loop).length}.`}</p>
       </Section>
 
       {branch !== "" && (
@@ -533,7 +571,7 @@ export default function App() {
       )}
 
       <Section id="reference" heading="Reference">
-        <Callout lead="Missing data: per-gig gas cost by car." tone="info">Nobody publishes it. Giggity collects it from the Activate and Done tank photos.</Callout>
+        <Callout lead="Missing data: real miles per gig by car." tone="info">Nobody publishes it. Giggity collects it from the Activate and Done odometer photos, and gas cost per gig follows from the $g price and mpg.</Callout>
         <Table columns={["App", "Gridwise 2025 $/hr"]} rows={[["Walmart Spark", "$26.35"], ["Uber", "$23.88"], ["Amazon Flex", "$22.60"], ["DoorDash", "$12.43"], ["Roadie", "Not in main table"]]} />
         <p style={small}>Gross, tips included, per active hour. Roadie: $13.84 in a Gridwise blog post, $9.66 from Solo for 2026. Company figures run higher.</p>
       </Section>
