@@ -201,3 +201,30 @@ test("nothing in the source mentions a tank or gas-level photo", async () => {
   assert.match(src, /Snap odometer photo/);
   assert.match(src, /Snap closing odometer photo/);
 });
+
+test("vehicle dropdowns: makes, models by make, years by make and model", () => {
+  const makes = L.carMakes();
+  assert.ok(makes.includes("Nissan") && makes.includes("Toyota") && makes.includes("Honda"));
+  assert.deepEqual([...makes].sort(), makes);
+  const nm = L.carModels("Nissan");
+  assert.ok(nm.includes("Sentra") && !nm.includes("Civic"));
+  assert.deepEqual(L.carYears("Nissan", "Sentra"), ["2025", "2020"]);
+  assert.deepEqual(L.carYears("Honda", "Civic"), ["2025", "2023", "2021", "2020"]);
+});
+
+test("every car in the table has mpg and the Edmunds numbers, so m is filled for each make, model and year", () => {
+  assert.ok(L.SAMPLE_CARS.length >= 43, `cars: ${L.SAMPLE_CARS.length}`);
+  const keys = new Set<string>();
+  for (const car of L.SAMPLE_CARS) {
+    const k = `${car.year} ${car.make} ${car.model}`;
+    assert.ok(!keys.has(k), `duplicate ${k}`); keys.add(k);
+    assert.ok(car.mpg > 0, `${k} mpg`);
+    assert.ok(car.tco5 > 0 && car.fuel5 > 0 && car.tco5 > car.fuel5, `${k} Edmunds`);
+    const m = L.maintPerMile(car, L.ageMileageFactor(car.year, 0, 2026));
+    assert.ok(m > 0 && isFinite(m), `${k} m`);
+    assert.ok(L.carYears(car.make, car.model).includes(String(car.year)));
+  }
+  for (const [y, mk, md] of [[2025, "Nissan", "Sentra"], [2025, "Toyota", "Corolla"], [2025, "Toyota", "Camry (hybrid)"], [2025, "Honda", "Civic"], [2020, "Honda", "Civic"], [2020, "Toyota", "Corolla"]] as const) {
+    assert.ok(L.findCar(y, mk, md), `${y} ${mk} ${md}`);
+  }
+});

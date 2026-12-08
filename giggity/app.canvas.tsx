@@ -2,14 +2,51 @@ import { Page, Section, Text, Button, Input, Select, Grid, Metrics, Table, Callo
 
 // ==== GIGGITY LOGIC START ====
 type SampleCar = { year: number; make: string; model: string; mpg: number; tco5: number; fuel5: number };
-// EXAMPLE DATA: Edmunds 5-year cost to own and its fuel part, plus EPA combined mpg, for a few common cars.
+// Car table: EPA combined mpg (fueleconomy.gov) and Edmunds 5-year cost to own with its fuel part. Every row has mpg and the Edmunds numbers m needs.
 const SAMPLE_CARS: SampleCar[] = [
-  { year: 2025, make: "Nissan", model: "Sentra", mpg: 34, tco5: 34747, fuel5: 9202 },
-  { year: 2025, make: "Toyota", model: "Corolla", mpg: 35, tco5: 33274, fuel5: 8952 },
-  { year: 2025, make: "Toyota", model: "Camry", mpg: 51, tco5: 32111, fuel5: 6104 },
-  { year: 2025, make: "Honda", model: "Civic", mpg: 36, tco5: 32871, fuel5: 8701 },
+  { year: 2020, make: "Chevrolet", model: "Equinox", mpg: 28, tco5: 38251, fuel5: 11184 },
+  { year: 2025, make: "Chevrolet", model: "Equinox", mpg: 27, tco5: 47186, fuel5: 11601 },
+  { year: 2020, make: "Chevrolet", model: "Trax", mpg: 28, tco5: 35715, fuel5: 11184 },
+  { year: 2025, make: "Chevrolet", model: "Trax", mpg: 30, tco5: 39745, fuel5: 10433 },
+  { year: 2020, make: "Chrysler", model: "Pacifica", mpg: 22, tco5: 44337, fuel5: 14230 },
+  { year: 2025, make: "Chrysler", model: "Pacifica", mpg: 22, tco5: 59252, fuel5: 14230 },
+  { year: 2020, make: "Honda", model: "Accord", mpg: 33, tco5: 37153, fuel5: 9494 },
+  { year: 2025, make: "Honda", model: "Accord", mpg: 32, tco5: 36069, fuel5: 9785 },
+  { year: 2020, make: "Honda", model: "CR-V", mpg: 30, tco5: 37752, fuel5: 10433 },
+  { year: 2025, make: "Honda", model: "CR-V", mpg: 30, tco5: 40433, fuel5: 10433 },
   { year: 2020, make: "Honda", model: "Civic", mpg: 33, tco5: 33813, fuel5: 9494 },
+  { year: 2021, make: "Honda", model: "Civic", mpg: 33, tco5: 36913, fuel5: 9494 },
+  { year: 2023, make: "Honda", model: "Civic", mpg: 35, tco5: 35412, fuel5: 8952 },
+  { year: 2025, make: "Honda", model: "Civic", mpg: 36, tco5: 32871, fuel5: 8701 },
+  { year: 2025, make: "Honda", model: "HR-V", mpg: 28, tco5: 37932, fuel5: 11184 },
+  { year: 2025, make: "Honda", model: "Odyssey", mpg: 22, tco5: 50364, fuel5: 14230 },
+  { year: 2025, make: "Hyundai", model: "Elantra", mpg: 36, tco5: 31135, fuel5: 8701 },
+  { year: 2025, make: "Hyundai", model: "Kona", mpg: 31, tco5: 37054, fuel5: 10098 },
+  { year: 2025, make: "Hyundai", model: "Sonata", mpg: 32, tco5: 37741, fuel5: 9785 },
+  { year: 2025, make: "Hyundai", model: "Tucson", mpg: 28, tco5: 40818, fuel5: 11184 },
+  { year: 2024, make: "Kia", model: "Forte", mpg: 34, tco5: 34442, fuel5: 9202 },
+  { year: 2025, make: "Kia", model: "K5", mpg: 30, tco5: 41454, fuel5: 10433 },
+  { year: 2025, make: "Kia", model: "Seltos", mpg: 31, tco5: 37591, fuel5: 10098 },
+  { year: 2025, make: "Kia", model: "Soul", mpg: 30, tco5: 34417, fuel5: 10433 },
+  { year: 2025, make: "Mazda", model: "CX-5", mpg: 25, tco5: 42172, fuel5: 12520 },
+  { year: 2025, make: "Mazda", model: "Mazda3", mpg: 31, tco5: 34958, fuel5: 10098 },
+  { year: 2025, make: "Nissan", model: "Altima", mpg: 31, tco5: 40582, fuel5: 10098 },
+  { year: 2025, make: "Nissan", model: "Rogue", mpg: 33, tco5: 42434, fuel5: 9494 },
+  { year: 2020, make: "Nissan", model: "Sentra", mpg: 33, tco5: 34704, fuel5: 9494 },
+  { year: 2025, make: "Nissan", model: "Sentra", mpg: 34, tco5: 34747, fuel5: 9202 },
+  { year: 2025, make: "Nissan", model: "Versa", mpg: 35, tco5: 33015, fuel5: 8952 },
+  { year: 2025, make: "Subaru", model: "Crosstrek", mpg: 29, tco5: 37704, fuel5: 10788 },
+  { year: 2025, make: "Subaru", model: "Impreza", mpg: 30, tco5: 37186, fuel5: 10433 },
+  { year: 2024, make: "Toyota", model: "Camry (gas)", mpg: 32, tco5: 37904, fuel5: 9785 },
+  { year: 2025, make: "Toyota", model: "Camry (hybrid)", mpg: 51, tco5: 32111, fuel5: 6104 },
   { year: 2020, make: "Toyota", model: "Corolla", mpg: 33, tco5: 34495, fuel5: 9494 },
+  { year: 2025, make: "Toyota", model: "Corolla", mpg: 35, tco5: 33274, fuel5: 8952 },
+  { year: 2025, make: "Toyota", model: "Corolla Cross", mpg: 32, tco5: 34505, fuel5: 9785 },
+  { year: 2025, make: "Toyota", model: "Highlander", mpg: 25, tco5: 51310, fuel5: 12520 },
+  { year: 2025, make: "Toyota", model: "Prius", mpg: 57, tco5: 33007, fuel5: 5488 },
+  { year: 2025, make: "Toyota", model: "RAV4", mpg: 30, tco5: 39460, fuel5: 10433 },
+  { year: 2025, make: "Toyota", model: "Sienna (hybrid)", mpg: 36, tco5: 40718, fuel5: 8701 },
+  { year: 2025, make: "Volkswagen", model: "Jetta", mpg: 33, tco5: 35177, fuel5: 9494 },
 ];
 const EDMUNDS_MILES = 75000;
 const MR_SHARE = 0.1013;
@@ -236,6 +273,16 @@ const FLOW: { own: { nodes: FlowNode[]; edges: FlowEdge[] }; rent: { nodes: Flow
     ],
   },
 };
+// Vehicle entry dropdowns: Make, then Model (filtered by make), then Year (only years in the table for that make and model), then Odometer.
+function carMakes(): string[] {
+  return Array.from(new Set(SAMPLE_CARS.map((c: SampleCar) => c.make))).sort();
+}
+function carModels(make: string): string[] {
+  return Array.from(new Set(SAMPLE_CARS.filter((c: SampleCar) => c.make === make).map((c: SampleCar) => c.model))).sort();
+}
+function carYears(make: string, model: string): string[] {
+  return Array.from(new Set(SAMPLE_CARS.filter((c: SampleCar) => c.make === make && c.model === model).map((c: SampleCar) => String(c.year)))).sort().reverse();
+}
 // ==== GIGGITY LOGIC END ====
 
 const MOCK_GIGS = [
@@ -285,7 +332,9 @@ export default function App() {
     return () => clearInterval(t);
   }, []);
 
-  const car = findCar(parseNum(year), make, model);
+  const car = make && model && year ? findCar(parseNum(year), make, model) : null;
+  const models = make ? carModels(make) : [];
+  const years = make && model ? carYears(make, model) : [];
   const f = car ? ageMileageFactor(car.year, parseNum(odo), new Date().getFullYear()) : 1;
   const mAuto = car ? maintPerMile(car, f) : 0;
   const m = mEdit !== null ? parseNum(mEdit) : mAuto;
@@ -340,16 +389,15 @@ export default function App() {
 
   const carFields = (withM: boolean) => (
     <div style={stack}>
-      <div style={row}>
-        <Input label="Year" placeholder="2025" value={year} onChange={(v: string) => { setYear(v); resetCar(); }} />
-        <Input label="Make" placeholder="Nissan" value={make} onChange={(v: string) => { setMake(v); resetCar(); }} />
-        <Input label="Model" placeholder="Sentra" value={model} onChange={(v: string) => { setModel(v); resetCar(); }} />
-        <Input label="Odometer" placeholder="37218" value={odo} onChange={(v: string) => setOdo(v)} />
+      <div data-vehicle-entry={withM ? "own" : "rent"} style={stack}>
+        <Select label="Make" placeholder="Pick a make" options={carMakes()} value={make} onChange={(v: string) => { setMake(v); setModel(""); setYear(""); resetCar(); }} />
+        {make && <Select label="Model" placeholder="Pick a model" options={models} value={model} onChange={(v: string) => { setModel(v); setYear(""); resetCar(); }} />}
+        {make && model && <Select label="Year" placeholder="Pick a year" options={years} value={year} onChange={(v: string) => { setYear(v); resetCar(); }} />}
+        {year && <Input label="Odometer" value={odo} onChange={(v: string) => setOdo(v)} />}
       </div>
-      <p style={small}>{car ? `Matched EXAMPLE DATA: ${car.year} ${car.make} ${car.model}.` : "EXAMPLE DATA covers 2025 Sentra, Corolla, Camry, Civic and 2020 Civic, Corolla. Other cars: type m and mpg."}</p>
       <div style={row}>
-        {withM && <Input label="m ($/mile, editable)" placeholder="0.33" value={mEdit !== null ? mEdit : car ? mAuto.toFixed(4) : ""} onChange={(v: string) => setMEdit(v)} />}
-        <Input label="mpg (editable)" placeholder="34" value={mpgEdit !== null ? mpgEdit : car ? String(car.mpg) : ""} onChange={(v: string) => setMpgEdit(v)} />
+        {withM && <Input label="m ($/mile, editable)" value={mEdit !== null ? mEdit : car ? mAuto.toFixed(4) : ""} onChange={(v: string) => setMEdit(v)} />}
+        <Input label="mpg (editable)" value={mpgEdit !== null ? mpgEdit : car ? String(car.mpg) : ""} onChange={(v: string) => setMpgEdit(v)} />
       </div>
       {withM && car && mEdit === null && <p style={small}>{`m = (${car.tco5.toLocaleString()} − ${car.fuel5.toLocaleString()}) ÷ 75,000 + 0.1013 × (f − 1), f = ${f.toFixed(3)}`}</p>}
     </div>
