@@ -1,0 +1,163 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import * as L from "../giggity-logic.ts";
+
+const close = (a: number | null, b: number, eps = 1e-9) => assert.ok(a !== null && Math.abs(a - b) < eps, `${a} != ${b}`);
+
+test("1a own: m from year, make, model, odometer (EXAMPLE table)", () => {
+  const car = L.findCar(2025, " nissan ", "SENTRA");
+  assert.ok(car, "Sentra in sample table");
+  const f = L.ageMileageFactor(2025, 37218, 2026); // effective age = 37218 / 15000 = 2.4812 years
+  const curve = (a: number) => 0.07 + (0.245 * (a - 1)) / 14;
+  close(f, curve(37218 / 15000) / curve(3));
+  close(L.maintPerMile(car!, f), (34747 - 9202) / 75000 + 0.1013 * (f - 1));
+  close(L.maintPerMile(car!, f), 0.331841, 1e-6);
+  assert.equal(L.findCar(2019, "Kia", "Rio"), null);
+});
+
+test("1b own: c = m + g where g = $g ÷ mpg", () => {
+  const g = L.gasPerMile(3.09, 34);
+  close(g, 3.09 / 34);
+  close(L.costPerMile(0.331841, g), 0.331841 + 3.09 / 34);
+  assert.equal(L.gasPerMile(3.09, 0), 0);
+});
+
+test("1c own: rolling average updates when a run completes", () => {
+  const next = L.addRun(L.SAMPLE_RUNS, "Roadie", 60); // 12 runs at 48 → 13 runs
+  close(L.avgMinutesFor(next, "Roadie"), (48 * 12 + 60) / 13);
+  assert.equal(next.find((r) => r.type === "Roadie")!.runs, 13);
+  assert.equal(L.avgMinutesFor(L.SAMPLE_RUNS, "Roadie"), 48, "input list not mutated");
+  assert.equal(L.avgMinutesFor(L.addRun(next, "Shipt", 30), "Shipt"), 30);
+});
+
+test("2a rent: gas price parses with or without $ and /gallon", () => {
+  for (const s of ["3.09", "$3.09", "3.09/gallon", "$3.09 /gallon", " $3.09/gal ", "3.09 gallon"]) close(L.parseNum(s), 3.09);
+  assert.equal(L.parseNum(""), 0);
+  assert.equal(L.parseNum("abc"), 0);
+  assert.equal(L.parseNum("37,218"), 37218);
+});
+
+test("2b rent: months, weeks, days convert to r (month = 30, week = 7)", () => {
+  assert.equal(L.rentalDays(1, 0, 0), 30);
+  assert.equal(L.rentalDays(0, 1, 0), 7);
+  assert.equal(L.rentalDays(1, 1, 2), 39);
+  close(L.rentPerDay(239.46, L.rentalDays(0, 1, 0)), 239.46 / 7);
+  close(L.rentPerDay(900, L.rentalDays(1, 0, 0)), 30);
+  assert.equal(L.rentPerDay(239.46, 0), 0);
+});
+
+test("3 per-hour overhead includes gas and equals the weekly version", () => {
+  const r = 239.46 / 7, g = 3.09 / 34, mpd = 150, h = 8, daysWorked = 5;
+  const o = L.overheadPerHour(r, g, mpd, h);
+  close(o, (r + g * mpd) / h);
+  assert.ok(o > r / h, "gas is included");
+  close(L.overheadPerHourWeekly(r * daysWorked, g, mpd * daysWorked, h * daysWorked), o);
+  // own: vehicle cost per day = m × miles per day, so o = c × miles ÷ h
+  const m = 0.331841, vOwn = L.vehicleCostPerDay("own", r, m, mpd);
+  close(vOwn, m * mpd);
+  close(L.overheadPerHour(vOwn, g, mpd, h), L.costPerMile(m, g) * mpd / h);
+  close(L.overheadPerHourWeekly(vOwn * daysWorked, g, mpd * daysWorked, h * daysWorked), L.overheadPerHour(vOwn, g, mpd, h));
+  assert.equal(L.vehicleCostPerDay("rent", r, m, mpd), r);
+  // h from typed weekly hours
+  assert.equal(L.hoursPerDay(0, 5, 40), 8);
+  assert.equal(L.hoursPerDay(0, 0, 42), 6);
+  assert.equal(L.weeklyHours(8, 5), 40);
+});
+
+test("4 per-mile pay = payout ÷ miles − g, standalone", () => {
+  const g = 3.09 / 34;
+  close(L.perMilePay(25, 12, g), 25 / 12 - g);
+  assert.equal(L.perMilePay(25, 0, g), null);
+  close(L.perHourPay(25, 45, 5), 25 / 0.75 - 5);
+});
+
+test("5 separation: r, m, h, w don't move per-mile pay; g moves both", () => {
+  const payout = 25, miles = 12, minutes = 45, mpd = 150;
+  const run = (o: { r: number; m: number; h: number; w: number; g: number; branch: "own" | "rent" }) => {
+    const hh = o.h > 0 ? o.h : L.hoursPerDay(0, 5, o.w);
+    const oo = L.overheadPerHour(L.vehicleCostPerDay(o.branch, o.r, o.m, mpd), o.g, mpd, hh);
+    return { pm: L.perMilePay(payout, miles, o.g)!, ph: L.perHourPay(payout, minutes, oo)! };
+  };
+  for (const branch of ["own", "rent"] as const) {
+    const base = { r: 34.2, m: 0.33, h: 8, w: 0, g: 0.09, branch };
+    const b = run(base);
+    for (const change of [{ r: 50 }, { m: 0.5 }, { h: 10 }, { h: 0, w: 55 }]) {
+      const x = run({ ...base, ...change });
+      assert.equal(x.pm, b.pm, `per-mile unchanged by ${JSON.stringify(change)}`);
+    }
+    const ch = run({ ...base, g: 0.12 });
+    assert.notEqual(ch.pm, b.pm);
+    assert.notEqual(ch.ph, b.ph);
+  }
+});
+
+test("6 photo loop: activate, done list, close-out, stale skip, auto-start", () => {
+  let s = L.loopReduce(L.LOOP_START, { kind: "activate", gig: "A", type: "Roadie", now: 1000, photo: true });
+  assert.equal(s.timers.length, 1);
+  assert.equal(s.timers[0].status, "open");
+  assert.equal(s.timers[0].startedAt, 1000);
+  s = L.loopReduce(s, { kind: "activate", gig: "B", type: "DoorDash", now: 2000, photo: true });
+  assert.deepEqual(L.doneList(s), [], "nothing listed before a pickup meetup");
+  s = L.loopReduce(s, { kind: "met", id: 2 });
+  assert.deepEqual(L.doneList(s).map((t) => t.gig), ["B"], "only met-at-pickup open timers");
+  assert.equal(L.loopReduce(s, { kind: "pick", id: 1 }).pickId, null, "cannot pick a gig not met at pickup");
+  s = L.loopReduce(s, { kind: "pick", id: 2 });
+  assert.equal(s.pickId, 2, "picking prompts close-out photo");
+  s = L.loopReduce(s, { kind: "closePhoto", now: 5000 });
+  const b = s.timers.find((t) => t.id === 2)!;
+  assert.equal(b.status, "closed"); assert.equal(b.endPhoto, true); assert.equal(b.closedAt, 5000);
+  assert.equal(L.photoPairs(s).length, 1);
+  // A is stale (Done skipped). Next gig: one new timer only, A goes stale.
+  const before = s.timers.length;
+  s = L.loopReduce(s, { kind: "nextGig", gig: "C", type: "Favor", now: 9000 });
+  assert.equal(s.timers.length, before + 1, "no extra timer for the skipped gig");
+  assert.equal(s.timers.find((t) => t.id === 1)!.status, "stale");
+  const c = s.timers[s.timers.length - 1];
+  assert.equal(c.gig, "C"); assert.equal(c.status, "open"); assert.equal(c.startedAt, 9000);
+  assert.equal(L.doneList(s).length, 0);
+});
+
+test("7 ad-free reward granted on photo submit, expires at exactly 2 hours", () => {
+  const t0 = 1_000_000;
+  let s = L.loopReduce(L.LOOP_START, { kind: "activate", gig: "A", type: "Roadie", now: t0, photo: false });
+  assert.equal(s.adFreeUntil, null, "no photo, no reward");
+  s = L.loopReduce(L.LOOP_START, { kind: "activate", gig: "A", type: "Roadie", now: t0, photo: true });
+  assert.equal(s.adFreeUntil, t0 + 7_200_000);
+  assert.equal(L.isAdFree(s.adFreeUntil, t0), true);
+  assert.equal(L.isAdFree(s.adFreeUntil, t0 + 7_199_999), true);
+  assert.equal(L.isAdFree(s.adFreeUntil, t0 + 7_200_000), false);
+  assert.equal(L.countdown(s.adFreeUntil, t0), "2:00:00");
+  assert.equal(L.countdown(s.adFreeUntil, t0 + 7_200_000), "0:00:00");
+});
+
+test("8 disclaimer text is exact", () => {
+  assert.equal(L.DISCLAIMER_INTRO, "These apply only to the per-hour cost estimate, which becomes overhead in the main equation.");
+  assert.deepEqual(L.DISCLAIMER_LINES, [
+    "Assumes a full-time job",
+    "No maintenance costs",
+    "Personal use of the car not counted",
+    "Gig and delivery driving use",
+    "Working exactly the hours entered (more hours = lower overhead per hour)",
+  ]);
+  assert.equal(L.DISCLAIMER_FOOTER, "This hourly rate undersells by an amount that can't be measured, since upkeep is covered in the daily rental number.");
+});
+
+test("9 rent flow has no edge from make/model/odometer to total cost", () => {
+  const car = L.FLOW.rent.nodes.find((n) => n.label.toLowerCase().includes("odometer"))!;
+  const cost = L.FLOW.rent.nodes.find((n) => n.label.toLowerCase().includes("total cost"))!;
+  assert.ok(car && cost);
+  assert.ok(!L.FLOW.rent.edges.some((e) => e.from === car.id && e.to === cost.id), "no direct edge");
+  // nor any path from car to cost
+  const reach = new Set([car.id]); let grew = true;
+  while (grew) { grew = false; for (const e of L.FLOW.rent.edges) if (reach.has(e.from) && !reach.has(e.to)) { reach.add(e.to); grew = true; } }
+  assert.ok(!reach.has(cost.id), "no path");
+  for (const b of ["own", "rent"] as const) for (const e of L.FLOW[b].edges) {
+    assert.ok(L.FLOW[b].nodes.some((n) => n.id === e.from) && L.FLOW[b].nodes.some((n) => n.id === e.to), `${b} edge ${e.from}->${e.to} valid`);
+  }
+  assert.ok(!L.FLOW.own.nodes.some((n) => /total cost|payment/i.test(n.label)), "own has no total cost or car payment");
+});
+
+test("no mention of insurance anywhere in the page source", async () => {
+  const { readFileSync } = await import("node:fs");
+  assert.ok(!/insurance/i.test(readFileSync(new URL("../app.canvas.tsx", import.meta.url), "utf8")));
+});

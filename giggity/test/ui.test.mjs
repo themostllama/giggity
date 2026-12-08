@@ -1,0 +1,109 @@
+// Renders the real page source (with a stub kit) in headless Chrome and clicks through it.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+const require = createRequire("/workspace/dgp-car/harness/package.json");
+const puppeteer = require("puppeteer-core");
+const LINES = ["Assumes a full-time job", "No maintenance costs", "Personal use of the car not counted", "Gig and delivery driving use", "Working exactly the hours entered (more hours = lower overhead per hour)"];
+
+let b, p; const errs = [];
+before(async () => {
+  execFileSync(new URL("./build.sh", import.meta.url).pathname);
+  writeFileSync("/tmp/giggity-test/index.html", '<!doctype html><html><body><div id="root"></div><script src="bundle.js"></script></body></html>');
+  b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox"] });
+  p = await b.newPage(); await p.setViewport({ width: 390, height: 800 });
+  p.on("pageerror", (e) => errs.push(String(e)));
+  await p.goto("file:///tmp/giggity-test/index.html");
+});
+after(async () => { await b?.close(); });
+const click = async (t, nth = 0) => { const ok = await p.evaluate((t, nth) => { const els = [...document.querySelectorAll("button,[role=button]")].filter((e) => e.innerText.trim().split("\n")[0] === t); if (!els[nth]) return false; els[nth].click(); return true; }, t, nth); assert.ok(ok, "button " + t); };
+const type = async (label, v) => { const sel = `input[aria-label="${label}"]`; await p.click(sel); await p.keyboard.down("Control"); await p.keyboard.press("A"); await p.keyboard.up("Control"); await p.keyboard.press("Backspace"); await p.type(sel, v); };
+const text = () => p.evaluate(() => document.body.innerText);
+const metric = (l) => p.evaluate((l) => document.querySelector(`[data-metric="${l}"] b`)?.textContent, l);
+
+test("renders with no errors", async () => {
+  assert.match(await text(), /Own or Finance/);
+  assert.match(await text(), /Rent or Lease/);
+  assert.deepEqual(errs, []);
+});
+
+test("rent branch end to end, disclaimer pop-up with Close and I got it", async () => {
+  await click("Rent or Lease");
+  await type("$g", "$3.09/gallon");
+  await type("Year", "2025"); await type("Make", "Nissan"); await type("Model", "Sentra"); await type("Odometer", "37218");
+  await type("Total cost $", "239.46"); await type("weeks", "1");
+  await type("hrs/day", "8"); await type("days/week", "5");
+  await type("Miles per day", "150");
+  const t = await text();
+  assert.match(t, /9\.1¢/, "g = 3.09/34");
+  assert.match(t, /\$34\.21/, "r = 239.46/7");
+  assert.match(t, /\$5\.98/, "o = (r + g×150)/8");
+  assert.doesNotMatch(t, /insurance/i);
+  await click("ⓘ");
+  const lines = await p.evaluate(() => [...document.querySelectorAll("[data-disclaimer-line]")].map((e) => e.textContent));
+  assert.deepEqual(lines, LINES.map((l) => "• " + l));
+  const dlg = await p.evaluate(() => document.querySelector("[role=dialog]")?.innerText ?? "");
+  assert.match(dlg, /Close/); assert.match(dlg, /I got it/);
+  assert.match(dlg, /undersells by an amount that can't be measured/);
+  await click("Close");
+  assert.equal(await p.$("[role=dialog]"), null, "Close hides it");
+  await click("ⓘ"); await click("I got it");
+  assert.equal(await p.$("[role=dialog]"), null, "I got it hides it");
+  // offer: per-mile = 25/12 − g = 1.99; minutes prefilled 48 (Roadie avg) → 25/0.8 − 5.98 = 25.27
+  await type("Payout $", "25"); await type("Miles", "12");
+  assert.equal(await p.$eval('input[aria-label="Minutes"]', (e) => e.value), "48");
+  assert.equal(await metric("Per-mile pay"), "$1.99/mi");
+  assert.equal(await metric("Per-hour pay"), "$25.27/hr");
+  // changing r leaves per-mile alone
+  await type("Total cost $", "400");
+  assert.equal(await metric("Per-mile pay"), "$1.99/mi");
+  assert.notEqual(await metric("Per-hour pay"), "$25.27/hr");
+  // rent flowchart data has no odometer→total cost edge
+  await click("Rent");
+  const d = JSON.parse(await p.$eval("[data-diagram]", (e) => e.getAttribute("data-diagram")));
+  assert.ok(!d.edges.some((e) => e.from === "car" && e.to === "cost"));
+});
+
+test("own branch: m, g, c and o on screen", async () => {
+  await p.reload();
+  await click("Own or Finance");
+  await type("Year", "2025"); await type("Make", "nissan"); await type("Model", "sentra"); await type("Odometer", "37218");
+  await type("$g", "3.09"); await type("Miles per day", "150"); await type("w weekly hours", "40"); await type("days/week", "5");
+  const t = await text();
+  assert.match(t, /33\.2¢/, "m"); assert.match(t, /9\.1¢/, "g"); assert.match(t, /42\.3¢/, "c");
+  assert.match(t, /\$7\.93/, "o = c×150/8");
+  assert.doesNotMatch(t, /payment|insurance/i);
+  await type("Payout $", "25"); await type("Miles", "12");
+  assert.equal(await metric("Per-mile pay"), "$1.99/mi");
+  await type("m ($/mile, editable)", "0.5");
+  assert.equal(await metric("Per-mile pay"), "$1.99/mi", "m does not move per-mile pay");
+});
+
+test("photo loop UI and ad-free countdown", async () => {
+  await p.reload();
+  assert.match(await text(), /Ad slot/);
+  await click("Rent or Lease");
+  await click("Activate"); assert.match(await text(), /Camera/);
+  await click("Snap tank photo");
+  let t = await text();
+  assert.doesNotMatch(t, /Ad slot/); assert.match(t, /Ads off · (2:00:00|1:59:5\d) left/);
+  await click("Done with gig");
+  assert.match(await text(), /Only gigs where you met up at the pickup spot show here/);
+  await click("Met (screenshot)");
+  await click("Done with gig");
+  await click("Sample Roadie gig");
+  assert.match(await text(), /Close out: Sample Roadie gig/);
+  await click("Snap closing tank photo");
+  t = await text();
+  assert.match(t, /Closed/); assert.match(t, /Photo pairs collected: 1/);
+  assert.match(t, /Roadie\s+13\s+48\.3/, "rolling avg updated (12×48+52)/13");
+  await click("Activate"); await click("Snap tank photo");
+  await click("Next gig starts");
+  t = await text();
+  assert.match(t, /Stale, skipped/);
+  const rows = await p.evaluate(() => [...document.querySelectorAll("section[data-id=photos] tbody tr")].length);
+  assert.equal(rows, 3, "closed + stale + auto-started, no extra");
+  assert.deepEqual(errs, []);
+});

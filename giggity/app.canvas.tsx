@@ -1,0 +1,542 @@
+import { Page, Section, Text, Button, Input, Select, Grid, Metrics, Table, Callout, Diagram, Segmented, useState, useEffect, useGrokTheme } from "grok/canvas";
+
+// ==== GIGGITY LOGIC START ====
+type SampleCar = { year: number; make: string; model: string; mpg: number; tco5: number; fuel5: number };
+// EXAMPLE DATA: Edmunds 5-year cost to own and its fuel part, plus EPA combined mpg, for a few common cars.
+const SAMPLE_CARS: SampleCar[] = [
+  { year: 2025, make: "Nissan", model: "Sentra", mpg: 34, tco5: 34747, fuel5: 9202 },
+  { year: 2025, make: "Toyota", model: "Corolla", mpg: 35, tco5: 33274, fuel5: 8952 },
+  { year: 2025, make: "Toyota", model: "Camry", mpg: 51, tco5: 32111, fuel5: 6104 },
+  { year: 2025, make: "Honda", model: "Civic", mpg: 36, tco5: 32871, fuel5: 8701 },
+  { year: 2020, make: "Honda", model: "Civic", mpg: 33, tco5: 33813, fuel5: 9494 },
+  { year: 2020, make: "Toyota", model: "Corolla", mpg: 33, tco5: 34495, fuel5: 9494 },
+];
+const EDMUNDS_MILES = 75000;
+const MR_SHARE = 0.1013;
+const MILES_PER_YEAR = 15000;
+const MONTH_DAYS = 30;
+const WEEK_DAYS = 7;
+const AD_FREE_MS = 2 * 60 * 60 * 1000;
+
+function parseNum(s: string): number {
+  const t = String(s ?? "").trim().replace(/[$,\s]/g, "").replace(/\/?(gallons?|gal)$/i, "");
+  if (!/^\d*\.?\d+$/.test(t)) return 0;
+  const n = parseFloat(t);
+  return isFinite(n) && n > 0 ? n : 0;
+}
+function findCar(year: number, make: string, model: string): SampleCar | null {
+  const k = (s: string) => s.trim().toLowerCase();
+  return SAMPLE_CARS.find((c: SampleCar) => c.year === year && k(c.make) === k(make) && k(c.model) === k(model)) ?? null;
+}
+function fleetCurve(age: number): number {
+  const a = Math.min(Math.max(age, 1), 15);
+  return 0.07 + ((0.315 - 0.07) * (a - 1)) / 14;
+}
+// f: age/mileage factor. Effective age is the older of calendar age and odometer ÷ 15,000 miles a year; 1.00 = a 3-year-old car.
+function ageMileageFactor(year: number, odometer: number, nowYear: number): number {
+  const age = Math.max(nowYear - year, 1);
+  const milesAge = odometer > 0 ? odometer / MILES_PER_YEAR : 0;
+  return fleetCurve(Math.max(age, milesAge)) / fleetCurve(3);
+}
+// m = (Edmunds 5-year cost to own − fuel) ÷ 75,000 + 0.1013 × (f − 1)
+function maintPerMile(car: SampleCar, f: number): number {
+  return (car.tco5 - car.fuel5) / EDMUNDS_MILES + MR_SHARE * (f - 1);
+}
+function gasPerMile(gasPrice: number, mpg: number): number {
+  return gasPrice > 0 && mpg > 0 ? gasPrice / mpg : 0;
+}
+function costPerMile(m: number, g: number): number {
+  return m + g;
+}
+function rentalDays(months: number, weeks: number, days: number): number {
+  return months * MONTH_DAYS + weeks * WEEK_DAYS + days;
+}
+function rentPerDay(total: number, days: number): number {
+  return total > 0 && days > 0 ? total / days : 0;
+}
+function weeklyHours(hrsPerDay: number, daysPerWeek: number): number {
+  return hrsPerDay * daysPerWeek;
+}
+// h: hours per day. Typed w with no days entered is spread over 7 days.
+function hoursPerDay(hrsPerDay: number, daysPerWeek: number, weeklyTyped: number): number {
+  if (hrsPerDay > 0) return hrsPerDay;
+  if (weeklyTyped > 0) return weeklyTyped / (daysPerWeek > 0 ? daysPerWeek : WEEK_DAYS);
+  return 0;
+}
+// Vehicle cost per day: r for rent; m × miles per day for own or finance.
+function vehicleCostPerDay(branch: "own" | "rent", r: number, m: number, milesPerDay: number): number {
+  return branch === "rent" ? r : m * milesPerDay;
+}
+function dailyOverhead(vehicleDay: number, g: number, milesPerDay: number): number {
+  return vehicleDay + g * milesPerDay;
+}
+// o = (vehicle cost per day + g × miles per day) ÷ h
+function overheadPerHour(vehicleDay: number, g: number, milesPerDay: number, h: number): number {
+  return h > 0 ? dailyOverhead(vehicleDay, g, milesPerDay) / h : 0;
+}
+function overheadPerHourWeekly(weeklyVehicleCost: number, g: number, weeklyMiles: number, w: number): number {
+  return w > 0 ? (weeklyVehicleCost + g * weeklyMiles) / w : 0;
+}
+// Per-mile pay = payout ÷ miles − g (gas only; shares nothing with the per-hour readout except g)
+function perMilePay(payout: number, miles: number, g: number): number | null {
+  return payout > 0 && miles > 0 ? payout / miles - g : null;
+}
+// Per-hour pay = payout ÷ job hours − o
+function perHourPay(payout: number, minutes: number, o: number): number | null {
+  return payout > 0 && minutes > 0 ? payout / (minutes / 60) - o : null;
+}
+
+type RunAvg = { type: string; runs: number; avgMin: number };
+// EXAMPLE DATA: rolling average minutes per job type.
+const SAMPLE_RUNS: RunAvg[] = [
+  { type: "Roadie", runs: 12, avgMin: 48 },
+  { type: "DoorDash", runs: 30, avgMin: 26 },
+  { type: "Favor", runs: 18, avgMin: 41 },
+  { type: "Amazon Flex", runs: 5, avgMin: 210 },
+];
+function addRun(list: RunAvg[], type: string, minutes: number): RunAvg[] {
+  if (!(minutes > 0)) return list;
+  const hit = list.find((r: RunAvg) => r.type === type);
+  if (!hit) return [...list, { type, runs: 1, avgMin: minutes }];
+  return list.map((r: RunAvg) => (r.type === type ? { type, runs: r.runs + 1, avgMin: (r.avgMin * r.runs + minutes) / (r.runs + 1) } : r));
+}
+function avgMinutesFor(list: RunAvg[], type: string): number {
+  const hit = list.find((r: RunAvg) => r.type === type);
+  return hit ? hit.avgMin : 0;
+}
+
+type Timer = { id: number; gig: string; type: string; startedAt: number; startPhoto: boolean; metAtPickup: boolean; status: "open" | "closed" | "stale"; closedAt: number | null; endPhoto: boolean };
+type Loop = { timers: Timer[]; nextId: number; pickId: number | null; adFreeUntil: number | null };
+type LoopAction =
+  | { kind: "activate"; gig: string; type: string; now: number; photo: boolean }
+  | { kind: "met"; id: number }
+  | { kind: "pick"; id: number }
+  | { kind: "cancelPick" }
+  | { kind: "closePhoto"; now: number }
+  | { kind: "nextGig"; gig: string; type: string; now: number };
+const LOOP_START: Loop = { timers: [], nextId: 1, pickId: null, adFreeUntil: null };
+
+function grantAdFree(now: number): number {
+  return now + AD_FREE_MS;
+}
+function isAdFree(until: number | null, now: number): boolean {
+  return until !== null && now < until;
+}
+function countdown(until: number | null, now: number): string {
+  const ms = until === null ? 0 : Math.min(Math.max(until - now, 0), AD_FREE_MS);
+  const s = Math.ceil(ms / 1000);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${Math.floor(s / 3600)}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`;
+}
+// Done list: open timers where the driver met up at the pickup spot (read from the screenshot).
+function doneList(s: Loop): Timer[] {
+  return s.timers.filter((t: Timer) => t.status === "open" && t.metAtPickup);
+}
+function photoPairs(s: Loop): Timer[] {
+  return s.timers.filter((t: Timer) => t.status === "closed" && t.startPhoto && t.endPhoto);
+}
+function newTimer(s: Loop, gig: string, type: string, now: number, photo: boolean): Timer {
+  return { id: s.nextId, gig, type, startedAt: now, startPhoto: photo, metAtPickup: false, status: "open", closedAt: null, endPhoto: false };
+}
+function loopReduce(s: Loop, a: LoopAction): Loop {
+  if (a.kind === "activate") {
+    return { ...s, timers: [...s.timers, newTimer(s, a.gig, a.type, a.now, a.photo)], nextId: s.nextId + 1, adFreeUntil: a.photo ? grantAdFree(a.now) : s.adFreeUntil };
+  }
+  if (a.kind === "met") {
+    return { ...s, timers: s.timers.map((t: Timer) => (t.id === a.id ? { ...t, metAtPickup: true } : t)) };
+  }
+  if (a.kind === "pick") {
+    return doneList(s).some((t: Timer) => t.id === a.id) ? { ...s, pickId: a.id } : s;
+  }
+  if (a.kind === "cancelPick") return { ...s, pickId: null };
+  if (a.kind === "closePhoto") {
+    if (s.pickId === null) return s;
+    const id = s.pickId;
+    return { ...s, pickId: null, adFreeUntil: grantAdFree(a.now), timers: s.timers.map((t: Timer) => (t.id === id ? { ...t, status: "closed", closedAt: a.now, endPhoto: true } : t)) };
+  }
+  // nextGig: open timers whose Done tap was skipped go stale (no close-out photo, left out of fuel data); the next gig's timer starts on its own.
+  const aged: Timer[] = s.timers.map((t: Timer) => (t.status === "open" ? { ...t, status: "stale" } : t));
+  return { ...s, pickId: null, timers: [...aged, newTimer(s, a.gig, a.type, a.now, false)], nextId: s.nextId + 1 };
+}
+
+const DISCLAIMER_INTRO = "These apply only to the per-hour cost estimate, which becomes overhead in the main equation.";
+const DISCLAIMER_LINES: string[] = [
+  "Assumes a full-time job",
+  "No maintenance costs",
+  "Personal use of the car not counted",
+  "Gig and delivery driving use",
+  "Working exactly the hours entered (more hours = lower overhead per hour)",
+];
+const DISCLAIMER_FOOTER = "This hourly rate undersells by an amount that can't be measured, since upkeep is covered in the daily rental number.";
+
+type FlowNode = { id: string; label: string; role: "pick" | "input" | "derived" };
+type FlowEdge = { from: string; to: string };
+const FLOW: { own: { nodes: FlowNode[]; edges: FlowEdge[] }; rent: { nodes: FlowNode[]; edges: FlowEdge[] } } = {
+  own: {
+    nodes: [
+      { id: "pick", label: "Own or Finance", role: "pick" },
+      { id: "car", label: "Year, make, model, odometer", role: "input" },
+      { id: "m", label: "m", role: "derived" },
+      { id: "mpg", label: "mpg", role: "derived" },
+      { id: "gas", label: "$g /gallon", role: "input" },
+      { id: "g", label: "g = $g ÷ mpg", role: "derived" },
+      { id: "c", label: "c = m + g", role: "derived" },
+      { id: "miles", label: "Miles per day", role: "input" },
+      { id: "hours", label: "Hours per week", role: "input" },
+      { id: "h", label: "h", role: "derived" },
+      { id: "o", label: "o = (m × miles + g × miles) ÷ h", role: "derived" },
+      { id: "timing", label: "Job timing", role: "input" },
+      { id: "offer", label: "Offer readouts", role: "derived" },
+    ],
+    edges: [
+      { from: "pick", to: "car" }, { from: "car", to: "m" }, { from: "car", to: "mpg" },
+      { from: "gas", to: "g" }, { from: "mpg", to: "g" }, { from: "m", to: "c" }, { from: "g", to: "c" },
+      { from: "hours", to: "h" }, { from: "c", to: "o" }, { from: "miles", to: "o" }, { from: "h", to: "o" },
+      { from: "g", to: "offer" }, { from: "o", to: "offer" }, { from: "timing", to: "offer" },
+    ],
+  },
+  rent: {
+    nodes: [
+      { id: "pick", label: "Rent or Lease", role: "pick" },
+      { id: "gas", label: "$g /gallon", role: "input" },
+      { id: "car", label: "Make, model, year, odometer", role: "input" },
+      { id: "mpg", label: "mpg", role: "derived" },
+      { id: "g", label: "g = $g ÷ mpg", role: "derived" },
+      { id: "cost", label: "Total cost over months, weeks, days", role: "input" },
+      { id: "r", label: "r = total ÷ days", role: "derived" },
+      { id: "hours", label: "Hours per week", role: "input" },
+      { id: "h", label: "h", role: "derived" },
+      { id: "miles", label: "Miles per day", role: "input" },
+      { id: "o", label: "o = (r + g × miles) ÷ h", role: "derived" },
+      { id: "timing", label: "Job timing", role: "input" },
+      { id: "offer", label: "Offer readouts", role: "derived" },
+    ],
+    edges: [
+      { from: "pick", to: "gas" }, { from: "car", to: "mpg" }, { from: "gas", to: "g" }, { from: "mpg", to: "g" },
+      { from: "cost", to: "r" }, { from: "hours", to: "h" },
+      { from: "r", to: "o" }, { from: "g", to: "o" }, { from: "miles", to: "o" }, { from: "h", to: "o" },
+      { from: "g", to: "offer" }, { from: "o", to: "offer" }, { from: "timing", to: "offer" },
+    ],
+  },
+};
+// ==== GIGGITY LOGIC END ====
+
+const MOCK_GIGS = [
+  { gig: "Sample Roadie gig", type: "Roadie", minutes: 52 },
+  { gig: "Sample DoorDash order", type: "DoorDash", minutes: 24 },
+  { gig: "Sample Favor run", type: "Favor", minutes: 38 },
+];
+const money = (v: number) => (v < 0 ? "−$" : "$") + Math.abs(v).toFixed(2);
+const cents = (v: number) => (v < 0 ? "−" : "") + (Math.round(Math.abs(v) * 1000) / 10).toFixed(1) + "¢";
+const clock = (ms: number) => { const s = Math.max(Math.floor(ms / 1000), 0); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+
+export default function App() {
+  const theme = useGrokTheme();
+  const [branch, setBranch] = useState<"" | "own" | "rent">("");
+  const [year, setYear] = useState<string>("");
+  const [make, setMake] = useState<string>("");
+  const [model, setModel] = useState<string>("");
+  const [odo, setOdo] = useState<string>("");
+  const [mEdit, setMEdit] = useState<string | null>(null);
+  const [mpgEdit, setMpgEdit] = useState<string | null>(null);
+  const [gas, setGas] = useState<string>("");
+  const [rentTotal, setRentTotal] = useState<string>("");
+  const [months, setMonths] = useState<string>("");
+  const [weeks, setWeeks] = useState<string>("");
+  const [days, setDays] = useState<string>("");
+  const [hrsDay, setHrsDay] = useState<string>("");
+  const [daysWk, setDaysWk] = useState<string>("");
+  const [wTyped, setWTyped] = useState<string>("");
+  const [mpd, setMpd] = useState<string>("");
+  const [info, setInfo] = useState<boolean>(false);
+  const [ack, setAck] = useState<boolean>(false);
+  const [payout, setPayout] = useState<string>("");
+  const [miles, setMiles] = useState<string>("");
+  const [minutes, setMinutes] = useState<string | null>(null);
+  const [jobType, setJobType] = useState<string>("Roadie");
+  const [runs, setRuns] = useState<RunAvg[]>(SAMPLE_RUNS);
+  const [loop, setLoop] = useState<Loop>(LOOP_START);
+  const [camera, setCamera] = useState<"" | "start" | "close">("");
+  const [gigIdx, setGigIdx] = useState<number>(0);
+  const [doneOpen, setDoneOpen] = useState<boolean>(false);
+  const [flowView, setFlowView] = useState<"own" | "rent">("own");
+  const [now, setNow] = useState<number>(Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  const car = findCar(parseNum(year), make, model);
+  const f = car ? ageMileageFactor(car.year, parseNum(odo), new Date().getFullYear()) : 1;
+  const mAuto = car ? maintPerMile(car, f) : 0;
+  const m = mEdit !== null ? parseNum(mEdit) : mAuto;
+  const mpg = mpgEdit !== null ? parseNum(mpgEdit) : car ? car.mpg : 0;
+  const g = gasPerMile(parseNum(gas), mpg);
+  const c = costPerMile(m, g);
+  const rDays = rentalDays(parseNum(months), parseNum(weeks), parseNum(days));
+  const r = rentPerDay(parseNum(rentTotal), rDays);
+  const hd = parseNum(hrsDay);
+  const dw = parseNum(daysWk);
+  const wt = parseNum(wTyped);
+  const w = hd > 0 && dw > 0 ? weeklyHours(hd, dw) : wt;
+  const h = hoursPerDay(hd, dw, wt);
+  const milesDay = parseNum(mpd);
+  const vDay = vehicleCostPerDay(branch === "rent" ? "rent" : "own", r, m, milesDay);
+  const o = overheadPerHour(vDay, g, milesDay, h);
+  const avgMin = avgMinutesFor(runs, jobType);
+  const minutesStr = minutes !== null ? minutes : avgMin > 0 ? String(Math.round(avgMin)) : "";
+  const pm = perMilePay(parseNum(payout), parseNum(miles), g);
+  const ph = perHourPay(parseNum(payout), parseNum(minutesStr), o);
+  const adFree = isAdFree(loop.adFreeUntil, now);
+  const open = loop.timers.filter((t: Timer) => t.status === "open");
+  const eligible = doneList(loop);
+  const picked = loop.timers.find((t: Timer) => t.id === loop.pickId) ?? null;
+
+  const small = { fontSize: theme.font.label.fontSize, color: theme.text.secondary, margin: "8px 0 0" };
+  const stack = { display: "flex", flexDirection: "column" as const, gap: 12 };
+  const row = { display: "flex", flexWrap: "wrap" as const, gap: 10, alignItems: "flex-end" as const };
+  const resetCar = () => { setMEdit(null); setMpgEdit(null); };
+
+  const chip = (name: string, value: string, formula: string) => (
+    <div key={name} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minWidth: 108, padding: "12px 16px", borderRadius: 999, border: `2px solid ${theme.border.focus}`, background: theme.fill.accentSubtle, boxSizing: "border-box" }}>
+      <div style={{ fontSize: theme.font.label.fontSize, color: theme.text.secondary }}>{name}</div>
+      <div style={{ fontSize: theme.font.heading3.fontSize, fontWeight: 600, color: theme.text.primary }}>{value}</div>
+      <div style={{ fontSize: theme.font.label.fontSize, color: theme.text.tertiary }}>{formula}</div>
+    </div>
+  );
+  const chips = (items: ReturnType<typeof chip>[]) => <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>{items}</div>;
+  const tile = (value: "own" | "rent", title: string, sub: string) => {
+    const on = branch === value;
+    return (
+      <div role="button" tabIndex={0} onClick={() => setBranch(value)}
+        style={{ flex: "1 1 140px", minHeight: 84, padding: 16, boxSizing: "border-box", cursor: "pointer", borderRadius: 16, border: `2px solid ${on ? theme.border.focus : theme.border.default}`, background: on ? theme.fill.accentSubtle : "transparent" }}>
+        <div style={{ fontSize: theme.font.heading3.fontSize, fontWeight: 600, color: theme.text.primary }}>{title}</div>
+        <div style={{ fontSize: theme.font.label.fontSize, color: theme.text.secondary }}>{sub}</div>
+      </div>
+    );
+  };
+  const box = (children: ReturnType<typeof chip>, dashed: boolean) => (
+    <div style={{ border: `${dashed ? "2px dashed" : "1px solid"} ${theme.border.default}`, borderRadius: 12, padding: 16, marginTop: 12 }}>{children}</div>
+  );
+
+  const carFields = (withM: boolean) => (
+    <div style={stack}>
+      <div style={row}>
+        <Input label="Year" placeholder="2025" value={year} onChange={(v: string) => { setYear(v); resetCar(); }} />
+        <Input label="Make" placeholder="Nissan" value={make} onChange={(v: string) => { setMake(v); resetCar(); }} />
+        <Input label="Model" placeholder="Sentra" value={model} onChange={(v: string) => { setModel(v); resetCar(); }} />
+        <Input label="Odometer" placeholder="37218" value={odo} onChange={(v: string) => setOdo(v)} />
+      </div>
+      <p style={small}>{car ? `Matched EXAMPLE DATA: ${car.year} ${car.make} ${car.model}.` : "EXAMPLE DATA covers 2025 Sentra, Corolla, Camry, Civic and 2020 Civic, Corolla. Other cars: type m and mpg."}</p>
+      <div style={row}>
+        {withM && <Input label="m ($/mile, editable)" placeholder="0.33" value={mEdit !== null ? mEdit : car ? mAuto.toFixed(4) : ""} onChange={(v: string) => setMEdit(v)} />}
+        <Input label="mpg (editable)" placeholder="34" value={mpgEdit !== null ? mpgEdit : car ? String(car.mpg) : ""} onChange={(v: string) => setMpgEdit(v)} />
+      </div>
+      {withM && car && mEdit === null && <p style={small}>{`m = (${car.tco5.toLocaleString()} − ${car.fuel5.toLocaleString()}) ÷ 75,000 + 0.1013 × (f − 1), f = ${f.toFixed(3)}`}</p>}
+    </div>
+  );
+  const gasField = () => (
+    <div style={row}>
+      <Input label="$g" placeholder="3.09" value={gas} onChange={(v: string) => setGas(v)} />
+      <div style={{ paddingBottom: 12, color: theme.text.secondary }}>/gallon</div>
+    </div>
+  );
+  const hoursFields = () => (
+    <div style={stack}>
+      <div style={row}>
+        <Input label="hrs/day" placeholder="8" value={hrsDay} onChange={(v: string) => setHrsDay(v)} />
+        <div style={{ paddingBottom: 12, color: theme.text.secondary }}>×</div>
+        <Input label="days/week" placeholder="5" value={daysWk} onChange={(v: string) => setDaysWk(v)} />
+        <div style={{ paddingBottom: 12, color: theme.text.secondary }}>=</div>
+        <Input label="w weekly hours" placeholder="40" value={hd > 0 && dw > 0 ? String(w) : wTyped} onChange={(v: string) => { setWTyped(v); setHrsDay(""); }} />
+      </div>
+      {chips([chip("hours per day", h > 0 ? h.toFixed(2) : "—", "h"), chip("weekly hours", w > 0 ? String(w) : "—", "w")])}
+    </div>
+  );
+  const milesField = () => <Input label="Miles per day" placeholder="150" value={mpd} onChange={(v: string) => setMpd(v)} />;
+
+  return (
+    <Page title="Giggity" summary="Offer calculator prototype for gig drivers: set up your car once, then see per-mile and per-hour pay on every offer." width="column">
+      <Section id="start" heading="Start">
+        {adFree
+          ? <p style={{ ...small, margin: 0 }}>{`Ads off · ${countdown(loop.adFreeUntil, now)} left`}</p>
+          : <div style={{ border: `2px dashed ${theme.border.default}`, borderRadius: 12, padding: 14, textAlign: "center", color: theme.text.tertiary, fontSize: theme.font.label.fontSize }}>Ad slot · send tank photos to hide ads for 2 hours</div>}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 16 }}>
+          {tile("own", "Own or Finance", "Your own car")}
+          {tile("rent", "Rent or Lease", "Rental covers upkeep")}
+        </div>
+      </Section>
+
+      {branch === "own" && (
+        <Section id="own-car" heading="1 · Year, make, model and odometer">
+          {carFields(true)}
+        </Section>
+      )}
+      {branch === "own" && (
+        <Section id="own-gas" heading="2 · Gas price">
+          {gasField()}
+        </Section>
+      )}
+      {branch === "own" && (
+        <Section id="own-cost" heading="3 · Cost per mile">
+          {chips([chip("maintenance and wear", m > 0 ? cents(m) : "—", "m"), chip("gas cost per mile", g > 0 ? cents(g) : "—", "g = $g ÷ mpg"), chip("cost per mile", m + g > 0 ? cents(c) : "—", "c = m + g")])}
+        </Section>
+      )}
+      {branch === "own" && (
+        <Section id="own-timing" heading="4 · Job timing">
+          <Text>Minutes per job come from offer screenshots and screen reads, and the rolling average of completed runs fills them in on each offer.</Text>
+        </Section>
+      )}
+      {branch === "own" && (
+        <Section id="own-overhead" heading="5 · Miles and hours">
+          <div style={stack}>
+            {milesField()}
+            {hoursFields()}
+          </div>
+          {chips([chip("per-hour overhead", h > 0 ? money(o) : "—", "o = (m × miles + g × miles) ÷ h")])}
+          <p style={small}>{`Vehicle cost per day m × miles = ${money(vDay)}. Daily overhead with gas = ${money(dailyOverhead(vDay, g, milesDay))}.`}</p>
+        </Section>
+      )}
+
+      {branch === "rent" && (
+        <Section id="rent-gas" heading="1 · Gas price">
+          {gasField()}
+        </Section>
+      )}
+      {branch === "rent" && (
+        <Section id="rent-car" heading="2 · Make, model, year and odometer">
+          {carFields(false)}
+          {chips([chip("miles per gallon", mpg > 0 ? String(mpg) : "—", "mpg"), chip("gas cost per mile", g > 0 ? cents(g) : "—", "g = $g ÷ mpg")])}
+          <p style={small}>Per-mile overhead for renters is gas only, since the rental covers maintenance.</p>
+        </Section>
+      )}
+      {branch === "rent" && (
+        <Section id="rent-cost" heading="3 · Rental cost">
+          <div style={row}>
+            <Input label="Total cost $" placeholder="239.46" value={rentTotal} onChange={(v: string) => setRentTotal(v)} />
+            <Input label="months" placeholder="0" value={months} onChange={(v: string) => setMonths(v)} />
+            <Input label="weeks" placeholder="1" value={weeks} onChange={(v: string) => setWeeks(v)} />
+            <Input label="days" placeholder="0" value={days} onChange={(v: string) => setDays(v)} />
+          </div>
+          {chips([chip("rental cost per day", r > 0 ? money(r) : "—", `r = total ÷ ${rDays || "days"}`)])}
+          <p style={small}>A month counts as 30 days and a week as 7.</p>
+        </Section>
+      )}
+      {branch === "rent" && (
+        <Section id="rent-hours" heading="4 · About how many hours are you gonna work per week?">
+          {hoursFields()}
+        </Section>
+      )}
+      {branch === "rent" && (
+        <Section id="rent-miles" heading="5 · Miles per day">
+          {milesField()}
+        </Section>
+      )}
+      {branch === "rent" && (
+        <Section id="rent-overhead" heading="6 · Per-hour overhead">
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
+            {chip("per-hour overhead", h > 0 ? money(o) : "—", "o = (r + g × miles) ÷ h")}
+            <Button label="ⓘ" onClick={() => setInfo(true)} />
+          </div>
+          <p style={small}>{`Daily overhead r + g × miles/day = ${money(dailyOverhead(r, g, milesDay))}.`}</p>
+          {info && (
+            <div role="dialog" style={{ border: `1px solid ${theme.border.strong}`, borderRadius: 16, padding: 16, marginTop: 12, background: theme.bg.elevated }}>
+              <div style={{ fontWeight: 600, color: theme.text.primary, marginBottom: 6 }}>ⓘ Disclaimers</div>
+              <div style={{ color: theme.text.primary }}>{DISCLAIMER_INTRO}</div>
+              <div style={{ margin: "8px 0" }}>
+                {DISCLAIMER_LINES.map((l: string) => <div key={l} data-disclaimer-line="" style={{ color: theme.text.primary, padding: "2px 0" }}>{`• ${l}`}</div>)}
+              </div>
+              <div style={{ color: theme.text.secondary, fontStyle: "italic" }}>{DISCLAIMER_FOOTER}</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
+                <Button label="Close" onClick={() => setInfo(false)} />
+                <Button label="I got it" variant="primary" onClick={() => { setAck(true); setInfo(false); }} />
+              </div>
+            </div>
+          )}
+          {ack && !info && <p style={small}>Disclaimers read.</p>}
+        </Section>
+      )}
+
+      {branch !== "" && (
+        <Section id="offer" heading="Offer calculator">
+          <div style={stack}>
+            <div style={row}>
+              <Input label="Payout $" placeholder="25" value={payout} onChange={(v: string) => setPayout(v)} />
+              <Input label="Miles" placeholder="12" value={miles} onChange={(v: string) => setMiles(v)} />
+            </div>
+            <div style={row}>
+              <Select label="Job type" options={runs.map((x: RunAvg) => x.type)} value={jobType} onChange={(v: string) => { setJobType(v); setMinutes(null); }} />
+              <Input label="Minutes" placeholder="45" value={minutesStr} onChange={(v: string) => setMinutes(v)} />
+            </div>
+          </div>
+          <Metrics metrics={[
+            { value: pm === null ? "—" : `${money(pm)}/mi`, label: "Per-mile pay", detail: "payout ÷ miles − g" },
+            { value: ph === null ? "—" : `${money(ph)}/hr`, label: "Per-hour pay", detail: "payout ÷ job hours − o" },
+          ]} />
+          <p style={small}>{`g = ${cents(g)}/mi · o = ${money(o)}/hr. The two readouts are separate; they share only g. Minutes prefill from the ${jobType} rolling average.`}</p>
+          <Table columns={["Job type", "Runs", "Avg min"]} rows={runs.map((x: RunAvg) => [x.type, String(x.runs), x.avgMin.toFixed(1)])} />
+          <p style={small}>Rolling average of completed runs: EXAMPLE DATA. Closing a gig in the photo loop adds a run.</p>
+        </Section>
+      )}
+
+      <Section id="photos" heading="Gas photo loop">
+        <Text>Accurate readings help everyone. Keep sending tank photos for ad-free time, or pay to remove ads.</Text>
+        <div style={{ ...row, marginTop: 12 }}>
+          <Select label="Next gig (from screenshot)" options={MOCK_GIGS.map((x: { gig: string }, i: number) => ({ value: String(i), label: x.gig }))} value={String(gigIdx)} onChange={(v: string) => setGigIdx(parseInt(v, 10))} />
+          <Button label="Activate" variant="primary" onClick={() => { setCamera("start"); setDoneOpen(false); }} />
+        </div>
+        {camera === "start" && box(
+          <div>
+            <div style={{ height: 120, borderRadius: 8, background: theme.bg.subtle, display: "flex", alignItems: "center", justifyContent: "center", color: theme.text.tertiary }}>Camera · fuel gauge (mock)</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
+              <Button label="Snap tank photo" variant="primary" onClick={() => { const x = MOCK_GIGS[gigIdx]; setLoop(loopReduce(loop, { kind: "activate", gig: x.gig, type: x.type, now: Date.now(), photo: true })); setCamera(""); }} />
+              <Button label="Cancel" onClick={() => setCamera("")} />
+            </div>
+          </div>, true)}
+        {loop.timers.length > 0 && (
+          <div style={{ marginTop: 12 }}>
+            <Table columns={["Gig", "Timer", "Pickup", "Status"]} rows={loop.timers.map((t: Timer) => [
+              t.gig,
+              t.status === "open" ? clock(now - t.startedAt) : clock((t.closedAt ?? t.startedAt) - t.startedAt),
+              t.metAtPickup ? "Met" : t.status === "open" ? <Button label="Met (screenshot)" onClick={() => setLoop(loopReduce(loop, { kind: "met", id: t.id }))} /> : "—",
+              t.status === "closed" ? { text: "Closed", tone: "success" } : t.status === "stale" ? "Stale, skipped" : "Open",
+            ])} />
+          </div>
+        )}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
+          <Button label="Done with gig" onClick={() => { setDoneOpen(true); setCamera(""); }} disabled={open.length === 0} />
+          <Button label="Next gig starts" onClick={() => { const i = (gigIdx + 1) % MOCK_GIGS.length; const x = MOCK_GIGS[i]; setGigIdx(i); setLoop(loopReduce(loop, { kind: "nextGig", gig: x.gig, type: x.type, now: Date.now() })); setDoneOpen(false); }} />
+        </div>
+        {doneOpen && !picked && box(
+          <div>
+            <div style={{ fontWeight: 600, color: theme.text.primary, marginBottom: 8 }}>Open timers, met at pickup</div>
+            {eligible.length > 0
+              ? <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>{eligible.map((t: Timer) => <Button key={t.id} label={t.gig} onClick={() => setLoop(loopReduce(loop, { kind: "pick", id: t.id }))} />)}</div>
+              : <div style={{ color: theme.text.secondary }}>Only gigs where you met up at the pickup spot show here.</div>}
+          </div>, false)}
+        {picked && box(
+          <div>
+            <div style={{ fontWeight: 600, color: theme.text.primary, marginBottom: 8 }}>{`Close out: ${picked.gig}`}</div>
+            <div style={{ height: 120, borderRadius: 8, background: theme.bg.subtle, display: "flex", alignItems: "center", justifyContent: "center", color: theme.text.tertiary }}>Camera · fuel gauge (mock)</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
+              <Button label="Snap closing tank photo" variant="primary" onClick={() => { const x = MOCK_GIGS.find((y: { gig: string }) => y.gig === picked.gig); setLoop(loopReduce(loop, { kind: "closePhoto", now: Date.now() })); setRuns(addRun(runs, picked.type, x ? x.minutes : 0)); setDoneOpen(false); }} />
+              <Button label="Cancel" onClick={() => setLoop(loopReduce(loop, { kind: "cancelPick" }))} />
+            </div>
+          </div>, true)}
+        <p style={small}>{`Skip the Done tap on stale gigs: the next gig's timer starts on its own and the stale one is left out. Photo pairs collected: ${photoPairs(loop).length}.`}</p>
+      </Section>
+
+      {branch !== "" && (
+        <Section id="flow" heading="How the numbers connect" collapsible defaultOpen={false} actions={<Segmented options={[{ value: "own", label: "Own" }, { value: "rent", label: "Rent" }]} value={flowView} onChange={(v: "own" | "rent") => setFlowView(v)} />}>
+          <Diagram direction="vertical" nodes={FLOW[flowView].nodes.map((n: FlowNode) => ({ id: n.id, label: n.label, kind: n.role === "pick" ? "terminal" : "box", series: n.role === "derived" ? 1 : undefined }))} edges={FLOW[flowView].edges} />
+        </Section>
+      )}
+
+      <Section id="reference" heading="Reference">
+        <Callout lead="Missing data: per-gig gas cost by car." tone="info">Nobody publishes it. Giggity collects it from the Activate and Done tank photos.</Callout>
+        <Table columns={["App", "Gridwise 2025 $/hr"]} rows={[["Walmart Spark", "$26.35"], ["Uber", "$23.88"], ["Amazon Flex", "$22.60"], ["DoorDash", "$12.43"], ["Roadie", "Not in main table"]]} />
+        <p style={small}>Gross, tips included, per active hour. Roadie: $13.84 in a Gridwise blog post, $9.66 from Solo for 2026. Company figures run higher.</p>
+      </Section>
+    </Page>
+  );
+}
