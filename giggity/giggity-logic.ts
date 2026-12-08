@@ -3855,6 +3855,9 @@ export const JOB_TYPE_GUESS_CATEGORY: Record<string, string> = { DoorDash: "Deli
 export type TimeSource = "app time" | "your average" | "estimate";
 // Shop & deliver estimate: handling = items × min per item + drop-offs × min per drop-off.
 // Min per item starts at 2 and min per drop-off at 5; both are adjustable; the driver's own tracked averages replace them later.
+// Minutes per item (shop-and-deliver) is a single combined average: it covers shopping, checkout (getting items on the belt,
+// bagging, payment) and everything else in the store. It is not a separate checkout line item. It starts at 2 minutes and
+// narrows to the driver's real average as trips are logged.
 // Drop-off count defaults to 1. With no item count, the old flat handling (25 min) is used.
 export const SHOP_MIN_PER_ITEM_START = 2;
 export const SHOP_MIN_PER_DROP_START = 5;

@@ -329,7 +329,7 @@ test("Done with gig: one match skips the list and opens the closing photo; sever
 test("shop & deliver: item/drop-off inputs with starting values 2 and 5, drop-offs default 1; starting values labeled as the app's initial estimate", async () => {
   await p.reload(); await click("Rent or Lease");
   assert.equal((await p.$$("[data-shop-items]")).length, 0, "not shown for Roadie");
-  assert.match(await p.$eval("[data-estimate-starts]", (e) => e.textContent), /App's initial estimate until your real trip data replaces it: 2 min per item, 5 min per drop-off, drive time at 25 mph\./);
+  assert.match(await p.$eval("[data-estimate-starts]", (e) => e.textContent), /App's initial estimate until your real trip data replaces it: 2 min per item \(includes shopping and checkout\), 5 min per drop-off, drive time at 25 mph\./);
   await sel("Job type", "Favor");
   assert.equal((await p.$$("[data-shop-items]")).length, 1);
   assert.equal(await p.$eval('input[aria-label="Item count"]', (e) => e.value), "");
