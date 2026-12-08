@@ -78,6 +78,14 @@ function ageMileageFactor(year: number, odometer: number, nowYear: number): numb
 function maintPerMile(car: SampleCar, f: number): number {
   return (car.tco5 - car.fuel5) / EDMUNDS_MILES + MR_SHARE * (f - 1);
 }
+// Promotions (optional, default 0). Effective $g = $g − gas discount (cents per gallon ÷ 100), never below 0.
+function effectiveGasPrice(gasPrice: number, discountCents: number): number {
+  return gasPrice > 0 ? Math.max(gasPrice - discountCents / 100, 0) : 0;
+}
+// Promo or bonus in dollars (peak pay, quest, promo-code credit) adds to the offer payout for both readouts.
+function payoutWithPromo(payout: number, promo: number): number {
+  return payout + promo;
+}
 function gasPerMile(gasPrice: number, mpg: number): number {
   return gasPrice > 0 && mpg > 0 ? gasPrice / mpg : 0;
 }
@@ -219,7 +227,7 @@ const DISCLAIMER_LINES: string[] = [
 ];
 const DISCLAIMER_FOOTER = "This hourly rate undersells by an amount that can't be measured, since upkeep is covered in the daily rental number.";
 
-type FlowNode = { id: string; label: string; role: "pick" | "input" | "derived" };
+type FlowNode = { id: string; label: string; role: "pick" | "input" | "derived" | "promo" };
 type FlowEdge = { from: string; to: string };
 const FLOW: { own: { nodes: FlowNode[]; edges: FlowEdge[] }; rent: { nodes: FlowNode[]; edges: FlowEdge[] } } = {
   own: {
@@ -229,8 +237,11 @@ const FLOW: { own: { nodes: FlowNode[]; edges: FlowEdge[] }; rent: { nodes: Flow
       { id: "m", label: "m", role: "derived" },
       { id: "mpg", label: "mpg", role: "derived" },
       { id: "gas", label: "$g /gallon", role: "input" },
-      { id: "g", label: "g = $g ÷ mpg", role: "derived" },
+      { id: "disc", label: "Gas discount ¢/gallon", role: "promo" },
+      { id: "g", label: "g = ($g − discount) ÷ mpg", role: "derived" },
       { id: "c", label: "c = m + g", role: "derived" },
+      { id: "payout", label: "Payout $", role: "input" },
+      { id: "promo", label: "Promo or bonus $", role: "promo" },
       { id: "miles", label: "Miles per day", role: "input" },
       { id: "hours", label: "Hours per week", role: "input" },
       { id: "h", label: "h", role: "derived" },
@@ -240,18 +251,22 @@ const FLOW: { own: { nodes: FlowNode[]; edges: FlowEdge[] }; rent: { nodes: Flow
     ],
     edges: [
       { from: "pick", to: "car" }, { from: "car", to: "m" }, { from: "car", to: "mpg" },
-      { from: "gas", to: "g" }, { from: "mpg", to: "g" }, { from: "m", to: "c" }, { from: "g", to: "c" },
+      { from: "gas", to: "g" }, { from: "disc", to: "gas" }, { from: "mpg", to: "g" }, { from: "m", to: "c" }, { from: "g", to: "c" },
       { from: "hours", to: "h" }, { from: "c", to: "o" }, { from: "miles", to: "o" }, { from: "h", to: "o" },
       { from: "g", to: "offer" }, { from: "o", to: "offer" }, { from: "timing", to: "offer" },
+      { from: "payout", to: "offer" }, { from: "promo", to: "payout" },
     ],
   },
   rent: {
     nodes: [
       { id: "pick", label: "Rent or Lease", role: "pick" },
       { id: "gas", label: "$g /gallon", role: "input" },
+      { id: "disc", label: "Gas discount ¢/gallon", role: "promo" },
       { id: "car", label: "Make, model, year, odometer", role: "input" },
       { id: "mpg", label: "mpg", role: "derived" },
-      { id: "g", label: "g = $g ÷ mpg", role: "derived" },
+      { id: "g", label: "g = ($g − discount) ÷ mpg", role: "derived" },
+      { id: "payout", label: "Payout $", role: "input" },
+      { id: "promo", label: "Promo or bonus $", role: "promo" },
       { id: "cost", label: "Total cost over months, weeks, days", role: "input" },
       { id: "r", label: "r = total ÷ days", role: "derived" },
       { id: "hours", label: "Hours per week", role: "input" },
@@ -262,7 +277,8 @@ const FLOW: { own: { nodes: FlowNode[]; edges: FlowEdge[] }; rent: { nodes: Flow
       { id: "offer", label: "Offer readouts", role: "derived" },
     ],
     edges: [
-      { from: "pick", to: "gas" }, { from: "car", to: "mpg" }, { from: "gas", to: "g" }, { from: "mpg", to: "g" },
+      { from: "pick", to: "gas" }, { from: "disc", to: "gas" }, { from: "car", to: "mpg" }, { from: "gas", to: "g" }, { from: "mpg", to: "g" },
+      { from: "payout", to: "offer" }, { from: "promo", to: "payout" },
       { from: "cost", to: "r" }, { from: "hours", to: "h" },
       { from: "r", to: "o" }, { from: "g", to: "o" }, { from: "miles", to: "o" }, { from: "h", to: "o" },
       { from: "g", to: "offer" }, { from: "o", to: "offer" }, { from: "timing", to: "offer" },
@@ -300,6 +316,8 @@ export default function App() {
   const [mEdit, setMEdit] = useState<string | null>(null);
   const [mpgEdit, setMpgEdit] = useState<string | null>(null);
   const [gas, setGas] = useState<string>("");
+  const [gasDisc, setGasDisc] = useState<string>("");
+  const [promo, setPromo] = useState<string>("");
   const [rentTotal, setRentTotal] = useState<string>("");
   const [months, setMonths] = useState<string>("");
   const [weeks, setWeeks] = useState<string>("");
@@ -335,7 +353,8 @@ export default function App() {
   const mAuto = car ? maintPerMile(car, f) : 0;
   const m = mEdit !== null ? parseNum(mEdit) : mAuto;
   const mpg = mpgEdit !== null ? parseNum(mpgEdit) : car ? car.mpg : 0;
-  const g = gasPerMile(parseNum(gas), mpg);
+  const effGas = effectiveGasPrice(parseNum(gas), parseNum(gasDisc));
+  const g = gasPerMile(effGas, mpg);
   const c = costPerMile(m, g);
   const rDays = rentalDays(parseNum(months), parseNum(weeks), parseNum(days));
   const r = rentPerDay(parseNum(rentTotal), rDays);
@@ -349,8 +368,9 @@ export default function App() {
   const o = overheadPerHour(vDay, g, milesDay, h);
   const avgMin = avgMinutesFor(runs, jobType);
   const minutesStr = minutes !== null ? minutes : avgMin > 0 ? String(Math.round(avgMin)) : "";
-  const pm = perMilePay(parseNum(payout), parseNum(miles), g);
-  const ph = perHourPay(parseNum(payout), parseNum(minutesStr), o);
+  const payTotal = payoutWithPromo(parseNum(payout), parseNum(promo));
+  const pm = perMilePay(payTotal, parseNum(miles), g);
+  const ph = perHourPay(payTotal, parseNum(minutesStr), o);
   const adFree = isAdFree(loop.adFreeUntil, now);
   const open = loop.timers.filter((t: Timer) => t.status === "open");
   const eligible = doneList(loop);
@@ -402,6 +422,8 @@ export default function App() {
     <div style={row}>
       <Input label="$g" placeholder="3.09" value={gas} onChange={(v: string) => setGas(v)} />
       <div style={{ paddingBottom: 12, color: theme.text.secondary }}>/gallon</div>
+      <Input label="Gas discount ¢/gallon (optional)" value={gasDisc} onChange={(v: string) => setGasDisc(v)} />
+      {parseNum(gasDisc) > 0 && parseNum(gas) > 0 && <div style={{ paddingBottom: 12, color: theme.text.secondary }}>{`Effective $g = ${money(effGas)}/gallon`}</div>}
     </div>
   );
   const hoursFields = () => (
@@ -525,6 +547,7 @@ export default function App() {
           <div style={stack}>
             <div style={row}>
               <Input label="Payout $" placeholder="25" value={payout} onChange={(v: string) => setPayout(v)} />
+              <Input label="Promo or bonus $ (optional)" value={promo} onChange={(v: string) => setPromo(v)} />
               <Input label="Miles" placeholder="12" value={miles} onChange={(v: string) => setMiles(v)} />
             </div>
             <div style={row}>
@@ -533,8 +556,8 @@ export default function App() {
             </div>
           </div>
           <Metrics metrics={[
-            { value: pm === null ? "—" : `${money(pm)}/mi`, label: "Per-mile pay", detail: "payout ÷ miles − g" },
-            { value: ph === null ? "—" : `${money(ph)}/hr`, label: "Per-hour pay", detail: "payout ÷ job hours − o" },
+            { value: pm === null ? "—" : `${money(pm)}/mi`, label: "Per-mile pay", detail: "(payout + promo) ÷ miles − g" },
+            { value: ph === null ? "—" : `${money(ph)}/hr`, label: "Per-hour pay", detail: "(payout + promo) ÷ job hours − o" },
           ]} />
           <p style={small}>{`g = ${cents(g)}/mi · o = ${money(o)}/hr. The two readouts are separate; they share only g. Minutes prefill from the ${jobType} rolling average.`}</p>
           <Table columns={["Job type", "Runs", "Avg min", "Odo runs", "Avg mi"]} rows={runs.map((x: RunAvg) => [x.type, String(x.runs), x.avgMin.toFixed(1), String(x.mileRuns), x.mileRuns > 0 ? x.avgMiles.toFixed(1) : "—"])} />
@@ -611,7 +634,7 @@ export default function App() {
 
       {branch !== "" && (
         <Section id="flow" heading="How the numbers connect" collapsible defaultOpen={false} actions={<Segmented options={[{ value: "own", label: "Own" }, { value: "rent", label: "Rent" }]} value={flowView} onChange={(v: "own" | "rent") => setFlowView(v)} />}>
-          <Diagram direction="vertical" nodes={FLOW[flowView].nodes.map((n: FlowNode) => ({ id: n.id, label: n.label, kind: n.role === "pick" ? "terminal" : "box", series: n.role === "derived" ? 1 : undefined }))} edges={FLOW[flowView].edges} />
+          <Diagram direction="vertical" nodes={FLOW[flowView].nodes.map((n: FlowNode) => ({ id: n.id, label: n.role === "promo" ? `★ ${n.label}` : n.label, kind: n.role === "pick" ? "terminal" : "box", series: n.role === "derived" ? 1 : n.role === "promo" ? 2 : undefined }))} edges={FLOW[flowView].edges} />
         </Section>
       )}
 

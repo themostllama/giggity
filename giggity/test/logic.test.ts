@@ -249,3 +249,44 @@ test("every car in the table has mpg and the Edmunds numbers, so m is filled for
     assert.ok(L.findCar(y, mk, md), `${y} ${mk} ${md}`);
   }
 });
+
+test("promotions: gas discount lowers g, per-mile and o; 0 changes nothing", () => {
+  const mpg = 34, m = 0.331841, mpd = 150, h = 8, r = 239.46 / 7;
+  assert.ok(Math.abs(L.effectiveGasPrice(3.09, 10) - 2.99) < 1e-12);
+  assert.equal(L.effectiveGasPrice(3.09, 0), 3.09);
+  assert.equal(L.effectiveGasPrice(3.09, 400), 0, "never below 0");
+  assert.equal(L.effectiveGasPrice(0, 10), 0);
+  const g0 = L.gasPerMile(L.effectiveGasPrice(3.09, 0), mpg);
+  const g1 = L.gasPerMile(L.effectiveGasPrice(3.09, 10), mpg);
+  assert.ok(g1 < g0, "discount lowers g");
+  assert.ok(L.perMilePay(25, 12, g1)! > L.perMilePay(25, 12, g0)!, "lower g raises per-mile pay (lowers gas cost)");
+  for (const branch of ["own", "rent"] as const) {
+    const o0 = L.overheadPerHour(L.vehicleCostPerDay(branch, r, m, mpd), g0, mpd, h);
+    const o1 = L.overheadPerHour(L.vehicleCostPerDay(branch, r, m, mpd), g1, mpd, h);
+    assert.ok(o1 < o0, `${branch}: discount lowers o`);
+  }
+  assert.ok(L.costPerMile(m, g1) < L.costPerMile(m, g0), "discount lowers c");
+});
+
+test("promotions: promo or bonus raises both readouts; 0 changes nothing", () => {
+  const g = 3.09 / 34, o = 6;
+  assert.equal(L.payoutWithPromo(25, 0), 25);
+  assert.equal(L.payoutWithPromo(25, 5), 30);
+  assert.equal(L.perMilePay(L.payoutWithPromo(25, 0), 12, g), L.perMilePay(25, 12, g));
+  assert.equal(L.perHourPay(L.payoutWithPromo(25, 0), 45, o), L.perHourPay(25, 45, o));
+  assert.ok(L.perMilePay(L.payoutWithPromo(25, 5), 12, g)! > L.perMilePay(25, 12, g)!);
+  assert.ok(L.perHourPay(L.payoutWithPromo(25, 5), 45, o)! > L.perHourPay(25, 45, o)!);
+  assert.ok(Math.abs(L.perHourPay(30, 45, o)! - L.perHourPay(25, 45, o)! - 5 / 0.75) < 1e-9);
+});
+
+test("promotions: both flowcharts have promo input boxes wired to $g and to payout", () => {
+  for (const b of ["own", "rent"] as const) {
+    const f = L.FLOW[b];
+    const disc = f.nodes.find((n) => n.id === "disc")!;
+    const promo = f.nodes.find((n) => n.id === "promo")!;
+    assert.equal(disc.role, "promo"); assert.equal(promo.role, "promo");
+    assert.ok(f.edges.some((e) => e.from === "disc" && e.to === "gas"), `${b}: discount -> $g`);
+    assert.ok(f.edges.some((e) => e.from === "promo" && e.to === "payout"), `${b}: promo -> payout`);
+    assert.ok(f.edges.some((e) => e.from === "payout" && e.to === "offer"), `${b}: payout -> readouts`);
+  }
+});

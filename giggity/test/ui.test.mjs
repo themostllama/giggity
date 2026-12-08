@@ -157,3 +157,35 @@ test("vehicle entry dropdowns on both tabs: Make, Model, Year after both, Odomet
   }
   assert.deepEqual(errs, []);
 });
+
+test("promotions UI on both tabs: gas discount lowers g, per-mile and o; promo raises both readouts; 0 changes nothing", async () => {
+  for (const tab of ["Own or Finance", "Rent or Lease"]) {
+    await p.reload();
+    await click(tab);
+    await pickCar("Nissan", "Sentra", "2025", "37218");
+    await type("$g", "3.09"); await type("Miles per day", "150"); await type("hrs/day", "8"); await type("days/week", "5");
+    if (tab === "Rent or Lease") { await type("Total cost $", "239.46"); await type("weeks", "1"); }
+    await type("Payout $", "25"); await type("Miles", "12"); await type("Minutes", "45");
+    const read = async () => (await text());
+    const base = { pm: await metric("Per-mile pay"), ph: await metric("Per-hour pay"), t: await read() };
+    const go = (t) => (t.match(/o = \$[\d.]+\/hr/) || [""])[0];
+    assert.equal(await p.$eval('input[aria-label="Gas discount ¢/gallon (optional)"]', (e) => e.value), "", "discount empty by default (= 0)");
+    assert.equal(await p.$eval('input[aria-label="Promo or bonus $ (optional)"]', (e) => e.value), "", "promo empty by default (= 0)");
+    await type("Gas discount ¢/gallon (optional)", "0"); await type("Promo or bonus $ (optional)", "0");
+    assert.equal(await metric("Per-mile pay"), base.pm, "0 discount/promo: per-mile unchanged");
+    assert.equal(await metric("Per-hour pay"), base.ph, "0 discount/promo: per-hour unchanged");
+    await type("Gas discount ¢/gallon (optional)", "10");
+    const t1 = await read();
+    assert.match(t1, /Effective \$g = \$2\.99\/gallon/);
+    const num = (v) => parseFloat(v.replace(/[^0-9.\-−]/g, "").replace("−", "-"));
+    assert.ok(num(await metric("Per-mile pay")) > num(base.pm), `${tab}: discount raises per-mile pay`);
+    assert.ok(parseFloat(go(t1).slice(5)) < parseFloat(go(base.t).slice(5)), `${tab}: discount lowers o (${go(base.t)} -> ${go(t1)})`);
+    const pm1 = num(await metric("Per-mile pay")), ph1 = num(await metric("Per-hour pay"));
+    await type("Promo or bonus $ (optional)", "5");
+    assert.ok(num(await metric("Per-mile pay")) > pm1, `${tab}: promo raises per-mile`);
+    assert.ok(num(await metric("Per-hour pay")) > ph1, `${tab}: promo raises per-hour`);
+    const pm2 = num(await metric("Per-mile pay"));
+    assert.ok(Math.abs(pm2 - pm1 - 5 / 12) < 0.011, `promo adds 5/12 per mile (${pm1} -> ${pm2}, tab ${tab})`);
+  }
+  assert.deepEqual(errs, []);
+});

@@ -77,6 +77,14 @@ export function ageMileageFactor(year: number, odometer: number, nowYear: number
 export function maintPerMile(car: SampleCar, f: number): number {
   return (car.tco5 - car.fuel5) / EDMUNDS_MILES + MR_SHARE * (f - 1);
 }
+// Promotions (optional, default 0). Effective $g = $g − gas discount (cents per gallon ÷ 100), never below 0.
+export function effectiveGasPrice(gasPrice: number, discountCents: number): number {
+  return gasPrice > 0 ? Math.max(gasPrice - discountCents / 100, 0) : 0;
+}
+// Promo or bonus in dollars (peak pay, quest, promo-code credit) adds to the offer payout for both readouts.
+export function payoutWithPromo(payout: number, promo: number): number {
+  return payout + promo;
+}
 export function gasPerMile(gasPrice: number, mpg: number): number {
   return gasPrice > 0 && mpg > 0 ? gasPrice / mpg : 0;
 }
@@ -218,7 +226,7 @@ export const DISCLAIMER_LINES: string[] = [
 ];
 export const DISCLAIMER_FOOTER = "This hourly rate undersells by an amount that can't be measured, since upkeep is covered in the daily rental number.";
 
-export type FlowNode = { id: string; label: string; role: "pick" | "input" | "derived" };
+export type FlowNode = { id: string; label: string; role: "pick" | "input" | "derived" | "promo" };
 export type FlowEdge = { from: string; to: string };
 export const FLOW: { own: { nodes: FlowNode[]; edges: FlowEdge[] }; rent: { nodes: FlowNode[]; edges: FlowEdge[] } } = {
   own: {
@@ -228,8 +236,11 @@ export const FLOW: { own: { nodes: FlowNode[]; edges: FlowEdge[] }; rent: { node
       { id: "m", label: "m", role: "derived" },
       { id: "mpg", label: "mpg", role: "derived" },
       { id: "gas", label: "$g /gallon", role: "input" },
-      { id: "g", label: "g = $g ÷ mpg", role: "derived" },
+      { id: "disc", label: "Gas discount ¢/gallon", role: "promo" },
+      { id: "g", label: "g = ($g − discount) ÷ mpg", role: "derived" },
       { id: "c", label: "c = m + g", role: "derived" },
+      { id: "payout", label: "Payout $", role: "input" },
+      { id: "promo", label: "Promo or bonus $", role: "promo" },
       { id: "miles", label: "Miles per day", role: "input" },
       { id: "hours", label: "Hours per week", role: "input" },
       { id: "h", label: "h", role: "derived" },
@@ -239,18 +250,22 @@ export const FLOW: { own: { nodes: FlowNode[]; edges: FlowEdge[] }; rent: { node
     ],
     edges: [
       { from: "pick", to: "car" }, { from: "car", to: "m" }, { from: "car", to: "mpg" },
-      { from: "gas", to: "g" }, { from: "mpg", to: "g" }, { from: "m", to: "c" }, { from: "g", to: "c" },
+      { from: "gas", to: "g" }, { from: "disc", to: "gas" }, { from: "mpg", to: "g" }, { from: "m", to: "c" }, { from: "g", to: "c" },
       { from: "hours", to: "h" }, { from: "c", to: "o" }, { from: "miles", to: "o" }, { from: "h", to: "o" },
       { from: "g", to: "offer" }, { from: "o", to: "offer" }, { from: "timing", to: "offer" },
+      { from: "payout", to: "offer" }, { from: "promo", to: "payout" },
     ],
   },
   rent: {
     nodes: [
       { id: "pick", label: "Rent or Lease", role: "pick" },
       { id: "gas", label: "$g /gallon", role: "input" },
+      { id: "disc", label: "Gas discount ¢/gallon", role: "promo" },
       { id: "car", label: "Make, model, year, odometer", role: "input" },
       { id: "mpg", label: "mpg", role: "derived" },
-      { id: "g", label: "g = $g ÷ mpg", role: "derived" },
+      { id: "g", label: "g = ($g − discount) ÷ mpg", role: "derived" },
+      { id: "payout", label: "Payout $", role: "input" },
+      { id: "promo", label: "Promo or bonus $", role: "promo" },
       { id: "cost", label: "Total cost over months, weeks, days", role: "input" },
       { id: "r", label: "r = total ÷ days", role: "derived" },
       { id: "hours", label: "Hours per week", role: "input" },
@@ -261,7 +276,8 @@ export const FLOW: { own: { nodes: FlowNode[]; edges: FlowEdge[] }; rent: { node
       { id: "offer", label: "Offer readouts", role: "derived" },
     ],
     edges: [
-      { from: "pick", to: "gas" }, { from: "car", to: "mpg" }, { from: "gas", to: "g" }, { from: "mpg", to: "g" },
+      { from: "pick", to: "gas" }, { from: "disc", to: "gas" }, { from: "car", to: "mpg" }, { from: "gas", to: "g" }, { from: "mpg", to: "g" },
+      { from: "payout", to: "offer" }, { from: "promo", to: "payout" },
       { from: "cost", to: "r" }, { from: "hours", to: "h" },
       { from: "r", to: "o" }, { from: "g", to: "o" }, { from: "miles", to: "o" }, { from: "h", to: "o" },
       { from: "g", to: "offer" }, { from: "o", to: "offer" }, { from: "timing", to: "offer" },
