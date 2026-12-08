@@ -4,7 +4,7 @@ import * as L from "../giggity-logic.ts";
 
 const close = (a: number | null, b: number, eps = 1e-9) => assert.ok(a !== null && Math.abs(a - b) < eps, `${a} != ${b}`);
 
-test("1a own: m = YourMechanic odometer bracket, plain steps; blank odometer → 0–50k bracket", () => {
+test("1a own: m = YourMechanic odometer bracket, plain steps; no blank-odometer fallback", () => {
   // Hertz Sentra at 37,218 mi → 0–50k → 7.2¢
   close(L.maintPerMile(37218), 0.072);
   // boundaries belong to the lower bracket
@@ -16,15 +16,17 @@ test("1a own: m = YourMechanic odometer bracket, plain steps; blank odometer →
   close(L.maintPerMile(150000), 0.17);
   close(L.maintPerMile(150001), 0.196);
   close(L.maintPerMile(240000), 0.196);
-  // blank / partial odometer
-  close(L.maintPerMile(L.odometerFromDigits(["", "", "", "", "", ""]).value), 0.072);
-  close(L.maintPerMile(L.odometerFromDigits(["1", "2", "", "", "", ""]).value), 0.072);
+  // no blank-odometer fallback: a missing or partial reading gives no bracket and m = 0 (the UI requires an accepted reading)
+  assert.equal(L.maintBracket(L.odometerFromDigits(["", "", "", "", "", ""]).value), null);
+  assert.equal(L.maintPerMile(L.odometerFromDigits(["", "", "", "", "", ""]).value), 0);
+  assert.equal(L.maintPerMile(L.odometerFromDigits(["1", "2", "", "", "", ""]).value), 0);
+  assert.equal(L.maintPerMile(NaN), 0);
   // matches the source: 25k-band costs combined into 50k brackets
   close(L.maintPerMile(10000), (1400 + 2200) / 50000);
   close(L.maintPerMile(60000), (3000 + 3900) / 50000);
   close(L.maintPerMile(120000), (4100 + 4400) / 50000);
   close(L.maintPerMile(180000), (4800 + 5000) / 50000);
-  assert.equal(L.maintBracket(37218).label, "0–50k mi");
+  assert.equal(L.maintBracket(37218)!.label, "0–50k mi");
 });
 
 test("no Edmunds, CarEdge, fleet curve or annual-mileage assumption in the maintenance code path", async () => {
@@ -352,7 +354,7 @@ test("odometer six digits: only a full entry counts; a full reading sets the You
   assert.deepEqual(L.odometerFromDigits(["0", "3", "7", "2", "1", "8"]), { value: 37218, state: "full" });
   const partial = L.odometerFromDigits(["1", "5", "0", "", "", ""]);
   assert.equal(partial.state, "partial");
-  close(L.maintPerMile(partial.value), 0.072, 1e-9); // partial ignored → 0–50k
+  assert.equal(L.maintPerMile(partial.value), 0); // partial is ignored: no bracket, no fallback
   const full = L.odometerFromDigits(["1", "5", "0", "0", "0", "0"]);
   close(L.maintPerMile(full.value), 0.17); // 150,000 → 100–150k bracket
 });
@@ -410,4 +412,46 @@ test("shop & deliver estimate: items × min/item + drop-offs × min/drop-off + d
   assert.equal(L.chooseJobMinutes(0, 0, 12, "Favor", 0).source, "estimate");
   assert.equal(L.chooseJobMinutes(30, 0, 12, "Favor", 10).minutes, 30, "app time still first");
   assert.equal(L.chooseJobMinutes(0, 41, 12, "Favor", 10).minutes, 41, "average still second");
+});
+
+test("variants: Camry 2022 options come from EPA with distinct MPG; hybrid 2022; EV kWh; tag on the model name; unknown car has none", () => {
+  const v = L.carVariants("Toyota", "Camry", 2022);
+  assert.deepEqual(v.map((x) => [x.tag, x.comb]), [["LE/SE FWD", 32], ["XLE/XSE FWD", 31], ["LE/SE AWD", 29], ["XLE/XSE AWD", 28], ["FWD", 26], ["XSE FWD", 26], ["TRD FWD", 25]]);
+  assert.deepEqual([v[0].city, v[0].hwy], [28, 39]);
+  const h = L.carVariants("Toyota", "Camry (hybrid)", 2022);
+  assert.deepEqual(h.map((x) => [x.tag, x.comb]), [["Hybrid LE", 52], ["Hybrid SE/XLE/XSE", 46]]);
+  assert.equal(L.carDisplayName("Camry (hybrid)", h[0]), "Camry Hybrid LE");
+  assert.equal(L.carDisplayName("Camry", null), "Camry");
+  const ev = L.carVariants("Tesla", "Model 3", 2023);
+  assert.ok(ev.length >= 2 && ev.every((x) => x.kwh > 0));
+  assert.equal(L.carVariants("Nobody", "Nothing", 2022).length, 0);
+  // every catalog car's variants are distinct options (no two share label and mpg) and its listed mpg is one of them
+  let withVariants = 0;
+  for (const c of L.CAR_CATALOG) {
+    const vs = L.carVariants(c.make, c.model, c.year);
+    if (!vs.length) continue;
+    withVariants++;
+    assert.equal(new Set(vs.map((x) => x.label + "|" + x.comb)).size, vs.length, `${c.year} ${c.make} ${c.model} duplicate options`);
+    if (c.mpg !== null) assert.ok(vs.some((x) => Math.abs(x.comb - c.mpg!) <= 1), `${c.year} ${c.make} ${c.model} mpg ${c.mpg} not in variants`);
+  }
+  assert.ok(withVariants > 3400, `${withVariants} cars have variants`);
+});
+
+test("odometer junk filter: blur, digits, non-numeric, lower than last saved, outlier for age", () => {
+  const base = { raw: "75,412", blur: 500, lastSaved: null, carYear: 2022, thisYear: 2026 };
+  assert.deepEqual(L.checkOdometerReading(base), { ok: true, value: 75412, reasons: [] });
+  assert.match(L.checkOdometerReading({ ...base, blur: 5 }).reasons[0], /too blurry/);
+  assert.match(L.checkOdometerReading({ ...base, raw: "9999999" }).reasons[0], /at most 6/);
+  assert.match(L.checkOdometerReading({ ...base, raw: "12A45" }).reasons[0], /isn't a number/);
+  assert.match(L.checkOdometerReading({ ...base, raw: "" }).reasons[0], /No number/);
+  assert.match(L.checkOdometerReading({ ...base, raw: "0" }).reasons[0], /0 miles/);
+  assert.match(L.checkOdometerReading({ ...base, lastSaved: 80000 }).reasons[0], /lower than your last saved odometer, 80,000 mi/);
+  assert.equal(L.checkOdometerReading({ ...base, lastSaved: 75412 }).ok, true, "equal to the last saved is fine");
+  assert.match(L.checkOdometerReading({ ...base, raw: "250000" }).reasons[0], /too high for a 2022/);
+  assert.equal(L.checkOdometerReading({ ...base, raw: "200000" }).ok, true, "5 model years × 40k");
+  assert.ok(L.checkOdometerReading({ ...base, blur: 5, raw: "999999" }).reasons.length >= 2, "all reasons are listed");
+  // blur metric: flat image scores 0, a sharp edge scores high
+  const flat = new Array(64).fill(100); assert.equal(L.laplacianVariance(flat, 8, 8), 0);
+  const edge = flat.map((_, i) => (i % 8 < 4 ? 0 : 255)); assert.ok(L.laplacianVariance(edge, 8, 8) > L.ODO_BLUR_MIN);
+  const src = L.checkOdometerReading.toString(); assert.doesNotMatch(src, /fetch|XMLHttp/, "no network calls");
 });

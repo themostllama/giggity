@@ -15,6 +15,8 @@ before(async () => {
   b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox"] });
   p = await b.newPage(); await p.setViewport({ width: 390, height: 800 });
   p.on("pageerror", (e) => errs.push(String(e)));
+  // Headless Chrome has no TextDetector, so stub the browser's on-device text reader: it "sees" whatever window.__ocr says. Blur and value checks stay real.
+  await p.evaluateOnNewDocument(() => { window.TextDetector = class { async detect() { return [{ rawValue: String(window.__ocr ?? "") }]; } }; });
   await p.goto("file:///tmp/giggity-test/index.html");
 });
 after(async () => { await b?.close(); });
@@ -28,7 +30,20 @@ const typeOdo = async (reading) => {
   for (let i = 0; i < 6; i++) { const box = `[data-odo-digit="${i}"]`; await p.click(box); await p.keyboard.press(digits[i]); }
 };
 // Car picker cascade: type into Make, type into Model, pick Year.
-const pickCar = async (make, model, year, odo) => { await type("make", make); await type("model", model); await sel("Year", year); if (odo) await typeOdo(odo); };
+const FIX = new URL("./fixtures/", import.meta.url).pathname;
+// Own or finance: the odometer is read-only and fills from a photo (OCR stubbed above). Rent keeps the typed boxes.
+const photoRead = async (reading, fixture = "odo-sharp.png") => {
+  const run = () => p.$eval("[data-odo-run]", (e) => Number(e.getAttribute("data-odo-run")));
+  const before = await run();
+  await p.evaluate((r) => { window.__ocr = r; }, String(reading));
+  const input = await p.$("input[data-odo-photo]"); await input.uploadFile(FIX + fixture);
+  await p.waitForFunction((n) => Number(document.querySelector("[data-odo-run]").getAttribute("data-odo-run")) > n, { timeout: 5000 }, before);
+};
+const pickCar = async (make, model, year, odo) => {
+  await type("make", make); await type("model", model); await sel("Year", year);
+  if (!odo) return;
+  if (await p.$("input[data-odo-photo]")) { await photoRead(Number(odo)); await click("Accept"); } else await typeOdo(odo);
+};
 const entryOrder = () => p.evaluate(() => { const box = document.querySelector("[data-vehicle-entry]"); return box ? [...box.querySelectorAll("select,input")].map((e) => ({ label: e.getAttribute("aria-label"), value: e.value })) : null; });
 const text = () => p.evaluate(() => document.body.innerText);
 const metric = (l) => p.evaluate((l) => document.querySelector(`[data-metric="${l}"] b`)?.textContent, l);
@@ -145,12 +160,19 @@ test("vehicle entry dropdowns on both tabs: Make, Model, Year after both, Odomet
     const modelOpts = await p.$$eval('#giggity-models option', (os) => os.map((o) => o.value).filter(Boolean));
     assert.ok(modelOpts.includes("Sentra") && !modelOpts.includes("Civic"), `${tab}: models filtered by make`);
     await type("model", "Sentra");
-    assert.deepEqual((await entryOrder()).map((e) => e.label), ["make", "model", "Year", ...[0, 1, 2, 3, 4, 5].map((i) => `Odometer digit ${i + 1}`)], `${tab}: Year and the six odometer boxes after Make and Model`);
+    assert.deepEqual((await entryOrder()).map((e) => e.label), ["make", "model", "Year", ...(tab === "Rent or Lease" ? [0, 1, 2, 3, 4, 5].map((i) => `Odometer digit ${i + 1}`) : [])], `${tab}: Year after Make and Model; rent keeps the odometer beside the year, own shows it as its own step once a year is picked`);
     const yearOpts = await p.$$eval('select[aria-label="Year"] option', (os) => os.map((o) => o.value).filter(Boolean));
     assert.deepEqual(yearOpts, ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016"], `${tab}: years available for Nissan Sentra`);
     assert.ok((await entryOrder()).every((e) => e.value === "" || e.label === "make" || e.label === "model"), "nothing prefilled");
     await sel("Year", "2025");
-    await typeOdo("37218");
+    assert.equal((await p.$$("[data-odo-digit]")).length, 6, `${tab}: six odometer boxes after the year`);
+    assert.ok(await p.$("[data-car-display]"), "car display line"); assert.ok(await p.$("[data-variant-skip]"), "Not listed / skip chip always there");
+    if (tab === "Own or Finance") {
+      await photoRead(37218);
+      assert.equal((await p.$$('input[aria-label="$g"]')).length, 0, "own: next step blocked until the reading is accepted");
+      assert.match(await text(), /We read: 37,218 mi\. Is that right\?/);
+      await click("Accept");
+    } else await typeOdo("37218");
     await type("$g", "3.09");
     const t = await text();
     assert.equal(await p.$eval('input[aria-label="mpg (editable)"]', (e) => e.value), "34", `${tab}: mpg filled`);
@@ -216,7 +238,9 @@ test("cascade: no model before make, no year/odometer before model; placeholder 
     await type("model", "Sentra");
     c = await controls();
     assert.ok(c.includes("Year"), "year after model");
-    assert.equal(c.filter((x) => /Odometer digit/.test(x)).length, 6, "six odometer boxes appear with year");
+    await sel("Year", "2025");
+    c = await controls();
+    assert.equal(c.filter((x) => /Odometer digit/.test(x)).length, 6, "six odometer boxes appear once a year is picked");
     const years = await p.$$eval('select[aria-label="Year"] option', (os) => os.map((o) => o.value).filter(Boolean));
     assert.deepEqual(years, ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016"]);
   }
@@ -238,7 +262,7 @@ test("EV pick auto-switches to ¢/kWh and prefills kWh/mile; gas cars unchanged;
   for (const tab of ["Own or Finance", "Rent or Lease"]) {
     await p.reload(); await click(tab);
     assert.equal((await p.$$('input[type="checkbox"],[role="checkbox"],[role="switch"]')).length, 0, "no checkbox");
-    await pickCar("Tesla", "Model 3", "2025");
+    await pickCar("Tesla", "Model 3", "2025", "037218");
     assert.equal((await p.$$('input[aria-label="$g"]')).length, 0, "no $g for EV");
     assert.equal((await p.$$('input[aria-label="mpg (editable)"]')).length, 0, "no mpg for EV");
     assert.equal((await p.$$('input[aria-label="Gas discount ¢/gallon (optional)"]')).length, 0, "no gas discount for EV");
@@ -247,11 +271,11 @@ test("EV pick auto-switches to ¢/kWh and prefills kWh/mile; gas cars unchanged;
     await type("Electricity ¢/kWh", "15");
     assert.match(await text(), /3\.7¢/, "g = 0.15 × 0.2464");
     if (tab === "Own or Finance") {
-      assert.equal(await p.$eval('input[aria-label="m ($/mile, editable)"]', (e) => e.value), "0.0720", "EV: same YourMechanic bracket (blank odometer → 0–50k)");
+      assert.equal(await p.$eval('input[aria-label="m ($/mile, editable)"]', (e) => e.value), "0.0720", "EV: same YourMechanic bracket (37,218 mi)");
       assert.match(await text(), /YourMechanic odometer bracket 0–50k mi/);
     }
     // switch to a gas car: back to gas inputs
-    await pickCar("Nissan", "Sentra", "2025");
+    await pickCar("Nissan", "Sentra", "2025", "037218");
     assert.ok(await p.$('input[aria-label="$g"]'), "gas car: $g back");
     assert.equal(await p.$eval('input[aria-label="mpg (editable)"]', (e) => e.value), "34");
     assert.equal((await p.$$('input[aria-label="Electricity ¢/kWh"]')).length, 0);
@@ -259,33 +283,73 @@ test("EV pick auto-switches to ¢/kWh and prefills kWh/mile; gas cars unchanged;
   assert.deepEqual(errs, []);
 });
 
-test("odometer boxes: digit advances; letters and symbols rejected; partial ignored; full counts; empty skips", async () => {
+test("own odometer: read-only boxes filled from the photo; blurry, junk, lower-than-saved and too-high readings are thrown out with a reason", async () => {
   await p.reload(); await click("Own or Finance");
-  await pickCar("Nissan", "Sentra", "2020");
+  await pickCar("Nissan", "Sentra", "2025");
   assert.equal((await p.$$("[data-odo-digit]")).length, 6);
-  assert.equal(await p.$eval("[data-odo-digit]", (e) => e.getAttribute("inputmode")), "numeric");
+  assert.ok(await p.$$eval("[data-odo-digit]", (es) => es.every((e) => e.readOnly)), "boxes are read-only");
   const mval = () => p.$eval('input[aria-label="m ($/mile, editable)"]', (e) => e.value);
-  const blankM = await mval();
-  assert.ok(parseFloat(blankM) > 0, "blank odometer still gives m");
-  await p.click('[data-odo-digit="0"]');
-  await p.keyboard.press("1");
-  assert.equal(await focusIdx(), 1, "digit advances");
-  await p.keyboard.press("a"); await p.keyboard.press("-"); await p.keyboard.press(".");
-  assert.equal(await odoVals(), "1", "letters/symbols not entered");
-  assert.equal(await focusIdx(), 1, "letters/symbols don't advance");
-  assert.match(await p.$eval("[data-odometer-boxes]", (e) => e.innerText), /enter all 6 digits/);
-  assert.equal(await mval(), blankM, "partial entry ignored: 0–50k bracket");
-  assert.equal(blankM, "0.0720", "blank odometer → 0–50k bracket");
-  for (const k of "50000") await p.keyboard.press(k);
-  assert.equal(await odoVals(), "150000");
-  assert.equal(await mval(), "0.1700", "full 150,000 → YourMechanic 100–150k bracket 17.0¢");
-  // backspace moves back
-  await p.click('[data-odo-digit="5"]');
-  await p.keyboard.press("Backspace");
-  assert.equal(await odoVals(), "15000");
-  await p.keyboard.press("Backspace");
-  assert.equal(await focusIdx(), 4, "backspace on empty box moves back");
-  assert.equal(await odoVals(), "1500");
+  assert.equal(await mval(), "", "no reading: no m, no 0–50k fallback");
+  assert.equal((await p.$$('input[aria-label="$g"]')).length, 0, "next step blocked");
+  assert.match(await text(), /Your photo may be reviewed if you use it to earn referral points/);
+  assert.doesNotMatch(await text(), /dashboard|AI\b/i, "no AI dashboard check in the app");
+  assert.doesNotMatch(await text(), /See all|Hide all/, "see-all-cars button removed");
+  await p.click('[data-odo-digit="0"]'); await p.keyboard.press("1");
+  assert.equal(await odoVals(), "", "typing does nothing");
+  // blurry photo: real blur check throws it out even though the OCR stub reads a number
+  await photoRead(75412, "odo-blurry.png");
+  assert.match(await text(), /Retake required/); assert.match(await text(), /too blurry/);
+  assert.equal(await odoVals(), "");
+  // junk values
+  await photoRead("9999999"); assert.match(await text(), /9 digits|7 digits/);
+  await photoRead("ABC"); assert.match(await text(), /No number was found/);
+  await photoRead(299999); assert.match(await text(), /too high for a 2025/);
+  assert.equal(await mval(), "", "still no m after flagged readings");
+  // a good reading fills the boxes; Accept saves; m uses the YourMechanic bracket
+  await photoRead(75412);
+  assert.equal(await odoVals(), "075412");
+  assert.match(await text(), /We read: 75,412 mi\. Is that right\?/);
+  assert.equal(await mval(), "", "not accepted yet");
+  await click("Accept");
+  assert.equal(await mval(), "0.1380", "75,412 mi → 50–100k bracket 13.8¢");
+  assert.match(await text(), /Saved: 75,412 mi/);
+  // lower than the last saved reading
+  await photoRead(61030);
+  assert.match(await text(), /lower than your last saved odometer, 75,412 mi/);
+  await photoRead(76000); assert.match(await text(), /We read: 76,000 mi/);
+  assert.deepEqual(errs, []);
+});
+
+test("simulated sample photos run the same checks; Restore brings the saved profile back; year edit clears variant and photo; make edit clears all", async () => {
+  await p.reload(); await click("Own or Finance");
+  await pickCar("Toyota", "Camry", "2022");
+  assert.match(await p.$eval("[data-sim-option=clear]", (e) => e.closest("[data-odo-sim]").innerText), /Sample data · prototype: simulated/);
+  await p.click("[data-sim-option=clear]");
+  await p.waitForFunction(() => /We read: 75,412/.test(document.body.innerText));
+  await p.click("[data-variant-option='0']");
+  assert.match(await p.$eval("[data-car-display]", (e) => e.innerText), /^2022 Toyota Camry LE\/SE FWD$/);
+  await click("Accept");
+  await p.click("[data-sim-option=blur]"); await p.waitForFunction(() => /too blurry/.test(document.body.innerText));
+  await p.click("[data-sim-option=lower]"); await p.waitForFunction(() => /lower than your last saved/.test(document.body.innerText));
+  await p.click("[data-sim-option=junk]"); await p.waitForFunction(() => /digits/.test(document.body.innerText));
+  assert.equal((await p.$$('input[aria-label="$g"]')).length, 0, "flagged: blocked");
+  await click("Restore");
+  assert.equal(await odoVals(), "075412"); assert.match(await text(), /Saved: 75,412 mi/);
+  assert.equal(await p.$eval('input[aria-label="$g"]', (e) => e.value), "");
+  await type("$g", "3.09");
+  // year edit: clears variant, odometer photo and reading; gas price stays
+  await sel("Year", "2023");
+  assert.equal(await odoVals(), ""); assert.equal(await p.$("[data-odo-image]"), null);
+  assert.doesNotMatch(await p.$eval("[data-car-display]", (e) => e.innerText), /LE\/SE/);
+  assert.equal((await p.$$('input[aria-label="$g"]')).length, 0, "blocked again until a new accepted reading");
+  await click("Restore");
+  assert.equal(await p.$eval('select[aria-label="Year"]', (e) => e.value), "2022");
+  assert.match(await p.$eval("[data-car-display]", (e) => e.innerText), /LE\/SE FWD/);
+  assert.equal(await p.$eval('input[aria-label="$g"]', (e) => e.value), "3.09", "gas price unchanged by the year edit");
+  // model edit clears everything after it, including gas price
+  await type("model", "Corolla");
+  assert.equal(await odoVals(), ""); assert.equal(await p.$eval('input[data-cascade="model"]', (e) => e.value), "Corolla");
+  assert.equal((await p.$$('input[aria-label="$g"]')).length, 0);
   assert.deepEqual(errs, []);
 });
 
